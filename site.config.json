@@ -3,6 +3,7 @@
   "siteUrl": "https://sfrstays.co.uk",
   "email": "sfrstaysltd@gmail.com",
   "phone": "",
+  "whatsapp": "",
   "instagramUrl": "https://www.instagram.com/sfr_stays/",
   "instagramHandle": "@sfr_stays",
   "instagramWidgetUrl": "",
@@ -11,7 +12,6 @@
   "welcomePerk": "[Welcome hamper — confirm]",
   "takeoverDate": "2027-01-05",
   "sleeps": 8,
-  "formEndpoint": "",
   "icalProxy": "",
   "icalFeeds": [
     { "name": "Booking.com", "url": "" },
