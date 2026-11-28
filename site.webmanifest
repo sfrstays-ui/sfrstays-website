@@ -1,0 +1,28 @@
+{
+  "name": "SFR Stays",
+  "short_name": "SFR Stays",
+  "description": "Strachan Luxury Lodge, Royal Deeside. Family-run stays from SFR Stays Ltd.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#1E3A2F",
+  "theme_color": "#1E3A2F",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
