@@ -8,7 +8,7 @@
   "instagramHandle": "@sfr_stays",
   "instagramWidgetUrl": "",
   "discountCode": "STRACHAN10",
-  "discountText": "Book direct, save 10%",
+  "discountText": "Book direct for our best price — at least 10% under Booking.com or Airbnb",
   "welcomePerk": "[Welcome hamper — confirm]",
   "takeoverDate": "2027-01-05",
   "sleeps": 8,
@@ -66,7 +66,7 @@
       "photo": "images/stay/28.jpg",
       "alt": "Living room sofas and the stove",
       "occasion": "Christmas and Hogmanay",
-      "note": "[confirm with owner] whether STRACHAN10 applies to these weeks"
+      "note": "[confirm with owner] a tree or a hamper. The festive rate is on the rates table."
     },
     {
       "id": "ski",
