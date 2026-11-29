@@ -1,5 +1,5 @@
 {
-  "_help": "Edit offers, the Instagram widget and the direct-booking settings here. Refresh to see offer and widget changes. Restart or rebuild after changing siteUrl. Any discount besides STRACHAN10 is marked for the owner to confirm.",
+  "_help": "Edit offers, the Instagram widget and the direct-booking settings here. Refresh to see offer and widget changes. Restart or rebuild after changing siteUrl.",
   "siteUrl": "https://sfrstays.co.uk",
   "email": "sfrstaysltd@gmail.com",
   "phone": "07546 379089",
@@ -7,9 +7,9 @@
   "instagramUrl": "https://www.instagram.com/sfr_stays/",
   "instagramHandle": "@sfr_stays",
   "instagramWidgetUrl": "",
-  "discountCode": "STRACHAN10",
-  "discountText": "Book direct for our best price — at least 10% under Booking.com or Airbnb",
-  "welcomePerk": "[Welcome hamper — confirm]",
+  "discountCode": "",
+  "discountText": "Book direct with the family: no booking fees, a reply from real people.",
+  "welcomePerk": "Welcome hamper",
   "takeoverDate": "2027-01-05",
   "sleeps": 8,
   "icalProxy": "",
@@ -22,11 +22,11 @@
       "id": "burns",
       "title": "Burns Night",
       "when": "24–26 January 2027",
-      "hook": "Coorie in for the bard. A winter weekend on the Dee, with a nod to haggis, neeps and a dram. The hamper itself is still being settled.",
+      "hook": "Coorie in for the bard. A winter weekend on the Dee, with a nod to haggis, neeps and a dram. A welcome hamper can be added, price on request.",
       "photo": "images/stay/03.jpg",
       "alt": "Dining table set inside the lodge",
       "occasion": "Burns Night",
-      "note": "[confirm with owner]"
+      "note": ""
     },
     {
       "id": "valentines",
@@ -36,7 +36,7 @@
       "photo": "images/stay/06.jpg",
       "alt": "A bedroom with soft light and a made-up bed",
       "occasion": "Valentine’s",
-      "note": "[confirm with owner]"
+      "note": ""
     },
     {
       "id": "golf",
@@ -46,7 +46,7 @@
       "photo": "images/royal-deeside.jpg",
       "alt": "A castle above the River Dee, with hills behind",
       "occasion": "Royal Deeside golf week",
-      "note": "[confirm with owner]"
+      "note": ""
     },
     {
       "id": "gathering",
@@ -56,17 +56,17 @@
       "photo": "images/stay/18.jpg",
       "alt": "Sunset over snowy hills from the lodge balcony",
       "occasion": "Braemar Gathering 2027",
-      "note": "[confirm with owner]"
+      "note": ""
     },
     {
       "id": "festive",
       "title": "Christmas & Hogmanay",
       "when": "The long stay at the end of 2027",
-      "hook": "Eight around the table, the flame-effect fire on, the year turning. A tree and a hamper can be part of it. These weeks are not the ones we plan to discount.",
+      "hook": "Eight around the table, the flame-effect fire on, the year turning. A welcome hamper can be added, price on request.",
       "photo": "images/stay/28.jpg",
       "alt": "Living room sofas and the flame-effect fire",
       "occasion": "Christmas and Hogmanay",
-      "note": "[confirm with owner] a tree or a hamper. The festive rate is on the rates table."
+      "note": ""
     },
     {
       "id": "ski",
@@ -76,17 +76,7 @@
       "photo": "images/stay/13.jpg",
       "alt": "Hot tub on the deck",
       "occasion": "Glenshee ski base",
-      "note": "[confirm with owner]"
-    },
-    {
-      "id": "winter-3-for-2",
-      "title": "Three nights, pay for two",
-      "when": "Quiet winter midweeks",
-      "hook": "The shape of a shoulder-season offer: stay three nights in the quiet months and pay for two. It is not switched on until we confirm the dates it covers.",
-      "photo": "images/hero-hot-tub-960.jpg",
-      "alt": "Hot tub at sunset with snow on the hills",
-      "occasion": "Winter three nights, pay for two",
-      "note": "[confirm with owner]"
+      "note": ""
     }
   ]
 }
