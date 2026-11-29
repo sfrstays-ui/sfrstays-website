@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <script type="module" crossorigin src="assets/main-BC_AGMOt.js"></script>
-  <link rel="stylesheet" crossorigin href="assets/main-8nOK-pY_.css">
+  <script type="module" crossorigin src="assets/main-mp-C-jK0.js"></script>
+  <link rel="stylesheet" crossorigin href="assets/main-Df5a1kUu.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,8 +55,18 @@
         <input type="hidden" name="occasion" id="occasion" value="">
         <p id="prefill-note" class="field-hint" hidden></p>
         <div class="form-grid">
-          <div><label for="check_in">Arrive</label><input id="check_in" name="check_in" type="date" min="2027-01-05" required autocomplete="off"><p class="field-error" id="check_in-error" hidden></p></div>
-          <div><label for="check_out">Depart</label><input id="check_out" name="check_out" type="date" min="2027-01-06" required autocomplete="off"><p class="field-error" id="check_out-error" hidden></p></div>
+          <div class="date-field">
+            <label class="date-kicker" id="check-in-label" for="check_in">Arrive</label>
+            <button class="date-face" type="button" aria-labelledby="check-in-label"><span data-date-label>Add date</span></button>
+            <input id="check_in" name="check_in" type="date" min="2027-01-05" required autocomplete="off" aria-labelledby="check-in-label">
+            <p class="field-error" id="check_in-error" hidden></p>
+          </div>
+          <div class="date-field">
+            <label class="date-kicker" id="check-out-label" for="check_out">Depart</label>
+            <button class="date-face" type="button" aria-labelledby="check-out-label"><span data-date-label>Add date</span></button>
+            <input id="check_out" name="check_out" type="date" min="2027-01-06" required autocomplete="off" aria-labelledby="check-out-label">
+            <p class="field-error" id="check_out-error" hidden></p>
+          </div>
           <div id="price-estimate" class="price-estimate" hidden>
             <p class="price-estimate-kicker">Estimate – we confirm by email</p>
             <p class="price-estimate-text" data-estimate-text></p>
