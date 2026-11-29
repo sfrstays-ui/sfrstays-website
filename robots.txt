@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /arrival.html
 
 Sitemap: https://sfrstays.co.uk/sitemap.xml

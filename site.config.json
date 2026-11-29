@@ -1,10 +1,11 @@
 {
-  "_help": "Edit offers, the Instagram widget and the direct-booking settings here. Refresh to see offer and widget changes. Restart or rebuild after changing siteUrl.",
+  "_help": "Edit offers, the Instagram widget and the direct-booking settings here. takeoverDate sets the first bookable day and the 'Bookings open from' month on the booking page. Refresh to see offer and widget changes. Restart or rebuild after changing siteUrl.",
   "siteUrl": "https://sfrstays.co.uk",
   "email": "sfrstaysltd@gmail.com",
   "phone": "07546 379089",
   "whatsapp": "07546 379089",
   "instagramUrl": "https://www.instagram.com/sfr_stays/",
+  "tastyCakesInstagram": "https://www.instagram.com/tastycakesabz/",
   "instagramHandle": "@sfr_stays",
   "instagramWidgetUrl": "",
   "discountCode": "",
@@ -23,7 +24,7 @@
       "title": "Burns Night",
       "when": "24–26 January 2027",
       "hook": "Settle in for a winter weekend on the Dee, with haggis, neeps and a dram. A welcome hamper can be added, and the price is confirmed on request.",
-      "photo": "images/stay/03.jpg",
+      "photo": "images/lodge/lodge-02-800.jpg",
       "alt": "Dining table set inside the lodge",
       "occasion": "Burns Night",
       "note": ""
@@ -33,7 +34,7 @@
       "title": "Valentine’s",
       "when": "A long weekend around 14 February",
       "hook": "A long weekend for two, with the hot tub, the hills, and supper whenever you want it. Flowers and fizz can be waiting when you arrive.",
-      "photo": "images/stay/06.jpg",
+      "photo": "images/lodge/lodge-10-800.jpg",
       "alt": "A bedroom with soft light and a made-up bed",
       "occasion": "Valentine’s",
       "note": ""
@@ -53,7 +54,7 @@
       "title": "Braemar Gathering",
       "when": "Friday 3 – Sunday 5 September 2027",
       "hook": "The Highland games at Braemar fall on the first Saturday in September. Stay in the valley and drive up for the day.",
-      "photo": "images/stay/18.jpg",
+      "photo": "images/lodge/lodge-01-800.jpg",
       "alt": "Sunset over snowy hills from the lodge balcony",
       "occasion": "Braemar Gathering 2027",
       "note": ""
@@ -62,9 +63,9 @@
       "id": "festive",
       "title": "Christmas & Hogmanay",
       "when": "The long stay at the end of 2027",
-      "hook": "Christmas and Hogmanay for eight, with the flame-effect fire, a long table, and the hot tub between the days.",
-      "photo": "images/stay/28.jpg",
-      "alt": "Living room sofas and the flame-effect fire",
+      "hook": "Christmas and Hogmanay for eight, with the electric stove-effect fire, a long table, and the hot tub between the days.",
+      "photo": "images/lodge/lodge-18-800.jpg",
+      "alt": "Living room sofas and the electric stove-effect fire",
       "occasion": "Christmas and Hogmanay",
       "note": ""
     },
@@ -73,7 +74,7 @@
       "title": "Glenshee and the hot tub",
       "when": "Whenever the hill has snow",
       "hook": "The slopes at Glenshee are about an hour away, and your own hot tub is waiting when you get home.",
-      "photo": "images/stay/13.jpg",
+      "photo": "images/lodge/lodge-01-800.jpg",
       "alt": "Hot tub on the deck",
       "occasion": "Glenshee ski base",
       "note": ""
