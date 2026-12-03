@@ -26,79 +26,100 @@
       place-items: center;
       padding: 1.5rem 1rem 2rem;
     }
-    main { width: min(22rem, 100%); text-align: center; }
+    main { width: min(24rem, 100%); text-align: center; }
     .mark { width: 48px; height: auto; }
     h1 {
-      margin: 0.8rem 0 0.25rem;
+      margin: 0.8rem 0 0.35rem;
       font-size: 1.7rem;
       font-weight: 500;
       letter-spacing: -0.03em;
       color: var(--pine);
     }
-    p { margin: 0; color: var(--muted); }
-    .dots {
+    .sub { margin: 0 0 1.4rem; color: var(--muted); line-height: 1.4; }
+    form { text-align: left; }
+    label { display: block; margin-bottom: 0.4rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pine); font-weight: 500; }
+    .field {
       display: flex;
-      justify-content: center;
-      gap: 0.85rem;
-      margin: 1.6rem 0 0.7rem;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff;
+      border: 1px solid rgba(30, 58, 47, 0.28);
+      border-radius: 14px;
+      padding: 0.2rem 0.35rem 0.2rem 0.85rem;
     }
-    .dots span {
-      width: 0.85rem;
-      height: 0.85rem;
-      border-radius: 50%;
-      border: 1.5px solid var(--pine);
-      background: transparent;
-    }
-    .dots span.on { background: var(--pine); }
-    .dots.shake { animation: shake 0.35s ease; }
+    .field.shake { animation: shake 0.35s ease; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-    .note { min-height: 1.4rem; color: #6d2b22; font-size: 0.95rem; }
-    .pad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      margin-top: 1.1rem;
-    }
-    button {
-      min-height: 64px;
+    input {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
       border: 0;
-      border-radius: 16px;
-      background: var(--pine);
-      color: var(--cream);
+      background: transparent;
       font: inherit;
-      font-size: 1.45rem;
-      font-weight: 500;
-      cursor: pointer;
-      touch-action: manipulation;
+      font-size: 1.05rem;
+      color: var(--ink);
     }
-    button:active { background: var(--pine-deep); }
-    button.ghost { background: transparent; color: var(--pine); }
+    input:focus { outline: none; }
+    .toggle {
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--pine);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .note { min-height: 1.4rem; margin: 0.55rem 0 0; color: #6d2b22; font-size: 0.95rem; }
+    .unlock {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 0.85rem;
+      border: 0;
+      border-radius: 999px;
+      background: #1e3a2f;
+      color: #f4efe6;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .unlock:disabled { opacity: 0.7; cursor: default; }
+    .unlock:not(:disabled):active { background: var(--pine-deep); }
   </style>
 </head>
 <body>
   <main>
     <img class="mark" src="../images/mark-pine.svg" width="48" height="36" alt="">
     <h1>Owner access</h1>
-    <p>Enter the four-digit code.</p>
-    <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <p class="note" id="note" role="status"></p>
-    <div class="pad" id="pad"></div>
+    <p class="sub">Enter your password to open the Booking Manager.</p>
+    <form id="gate">
+      <label for="password">Password</label>
+      <div class="field" id="field">
+        <input id="password" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+        <button class="toggle" type="button" id="toggle" aria-pressed="false">Show</button>
+      </div>
+      <p class="note" id="note" role="status"></p>
+      <button class="unlock" type="submit" id="unlock">Unlock</button>
+    </form>
   </main>
   <script>
-    const payload = {"iter":150000,"salt":"A2VGpfLHCfkT7BRLixLG4A==","iv":"olFP44vbcKbe1S8Y","ct":"7XPfft3e9uDCA33EbKpBYHzmtoWhpybWU2VPb29WjpGbp1mbuIdH4qLHB90g97+fcWp4GuaYoC/VclmaRzSI+U1pzgfXM5iqL0Id8iEFX5V31GyT9SQATOnfGFHy09yRCVWcYJWTa8n8SseYUzGEDYwAzEP0M0abVovOpovhO/fI0aYicFLhDMkUGJXsxpWJmf/yaN10UVnkplwWB8zYWyMG4mvx6g4Cb+lErK77xPOCdjthgKDfIoMIjSeVCymzY/7CExg="};
-    const dots = document.getElementById("dots");
+    const payload = {"iter":310000,"salt":"j98PhmyBd9Grhsf/HObxGQ==","iv":"rY5igJODwHHKmLoP","ct":"J3wqJAW8uKPiefzdWXgEsGZjfeUOvTdvoEqsobRslZ2SP/wpNodcnyqgPMlycP4K5NTazbjTNw9bXBU8xODbhMnHZPQeJCzY9n7wlN9LXBg6Sboi0upp+47UrYS8CoTF0OzOJiyhExmOfjVs0JdVvvbf0YRAzo//dcJiw2ZV3zU2zCZAO41qM4LF8exGVO194WOrS6nFHmgJL8od8ml5Pp7z2XYouKYvku3ucr3xVc+SxgWAbObcWUl9fKQqa9S4N5NK4dU="};
+    const form = document.getElementById("gate");
+    const field = document.getElementById("field");
+    const input = document.getElementById("password");
+    const toggle = document.getElementById("toggle");
     const note = document.getElementById("note");
-    const pad = document.getElementById("pad");
-    let pin = "";
+    const unlock = document.getElementById("unlock");
     let busy = false;
-
-    function paint() {
-      [...dots.children].forEach((dot, index) => dot.classList.toggle("on", index < pin.length));
-    }
 
     function fromBase64(value) {
       const binary = atob(value);
@@ -108,22 +129,34 @@
     }
 
     function shake() {
-      pin = "";
-      paint();
-      note.textContent = "Incorrect PIN";
-      dots.classList.remove("shake");
-      void dots.offsetWidth;
-      dots.classList.add("shake");
+      input.value = "";
+      note.textContent = "Incorrect password";
+      field.classList.remove("shake");
+      void field.offsetWidth;
+      field.classList.add("shake");
+      input.focus();
     }
 
-    async function submit() {
-      if (busy || pin.length !== 4) return;
+    toggle.addEventListener("click", () => {
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      toggle.textContent = hidden ? "Hide" : "Show";
+      toggle.setAttribute("aria-pressed", hidden ? "true" : "false");
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      const password = input.value;
+      if (!password) return;
       busy = true;
+      unlock.disabled = true;
+      unlock.textContent = "Checking…";
       note.textContent = "";
       try {
         const baseKey = await crypto.subtle.importKey(
           "raw",
-          new TextEncoder().encode(pin),
+          new TextEncoder().encode(password),
           "PBKDF2",
           false,
           ["deriveKey"],
@@ -146,53 +179,8 @@
       } catch {
         shake();
         busy = false;
-      }
-    }
-
-    function press(digit) {
-      if (busy || pin.length >= 4) return;
-      note.textContent = "";
-      pin += digit;
-      paint();
-      if (pin.length === 4) submit();
-    }
-
-    function backspace() {
-      if (busy || !pin) return;
-      pin = pin.slice(0, -1);
-      paint();
-    }
-
-    for (const digit of ["1", "2", "3", "4", "5", "6", "7", "8", "9"]) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = digit;
-      button.addEventListener("click", () => press(digit));
-      pad.append(button);
-    }
-    const blank = document.createElement("span");
-    pad.append(blank);
-    const zero = document.createElement("button");
-    zero.type = "button";
-    zero.textContent = "0";
-    zero.addEventListener("click", () => press("0"));
-    pad.append(zero);
-    const undo = document.createElement("button");
-    undo.type = "button";
-    undo.className = "ghost";
-    undo.setAttribute("aria-label", "Delete");
-    undo.textContent = "⌫";
-    undo.addEventListener("click", backspace);
-    pad.append(undo);
-
-    window.addEventListener("keydown", (event) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if (/^[0-9]$/.test(event.key)) {
-        event.preventDefault();
-        press(event.key);
-      } else if (event.key === "Backspace") {
-        event.preventDefault();
-        backspace();
+        unlock.disabled = false;
+        unlock.textContent = "Unlock";
       }
     });
   </script>
