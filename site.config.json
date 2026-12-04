@@ -1,5 +1,5 @@
 {
-  "_help": "Edit offers, the Instagram widget and the direct-booking settings here. takeoverDate sets the first bookable day and the 'Bookings open from' month on the booking page. Refresh to see offer and widget changes. Restart or rebuild after changing siteUrl.",
+  "_help": "Edit offers, the Instagram widget and the direct-booking settings here. Refresh to see offer and widget changes. Restart or rebuild after changing siteUrl.",
   "siteUrl": "https://sfrstays.co.uk",
   "email": "sfrstaysltd@gmail.com",
   "phone": "07546 379089",
@@ -11,7 +11,6 @@
   "discountCode": "",
   "discountText": "Book direct with the family: no booking fees, a reply from real people.",
   "welcomePerk": "",
-  "takeoverDate": "2027-01-05",
   "sleeps": 8,
   "icalProxy": "",
   "icalFeeds": [
