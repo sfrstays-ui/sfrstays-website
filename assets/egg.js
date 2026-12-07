@@ -1,6 +1,6 @@
 (function () {
-  const TAP_WINDOW_MS = 3000;
-  const TAPS_NEEDED = 5;
+  const TAP_WINDOW_MS = 2000;
+  const TAPS_NEEDED = 3;
   const HOME_DELAY_MS = 400;
   const arrivalUrl = new URL("arrival.html", document.baseURI).href;
 
