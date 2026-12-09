@@ -31,7 +31,7 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary"><div class="nav-links"><a href="lodge.html">The Lodge</a><a href="book.html#extras">Little Extras</a><a href="guide.html#explore">Explore Deeside</a><a href="weddings.html">Weddings</a><a href="golf.html">Golf</a><a href="celebrations.html" class="nav-quiet">Celebrations</a><a href="reviews.html">Reviews</a><a href="faq.html" class="nav-quiet">FAQ</a><a href="contact.html" class="nav-quiet">Contact</a><a class="menu-check" href="book.html#enquiry">Check dates</a></div><div class="nav-sheet"><div class="nav-cards">
 <a class="nav-card" href="lodge.html"><img src="images/lodge/lodge-13-800.jpg" alt="" width="570" height="380" loading="lazy"><span><strong>Lodge</strong><small>Four bedrooms for eight, with views across Deeside</small></span></a>
 <a class="nav-card" href="guide.html#hot-tub"><img src="images/lodge/lodge-01-800.jpg" alt="The hot tub on the deck at sunset, with snowy hills beyond" width="570" height="380" loading="lazy"><span><strong>Hot tub</strong><small>Unwind under open skies, with views across the hills</small></span></a>
-<a class="nav-card" href="book.html#extras"><img src="images/lodge/lodge-08-800.jpg" alt="" width="900" height="600" loading="lazy"><span><strong>Little extras</strong><small>A cake, a breakfast hamper or a treat for the dog</small></span></a>
+<a class="nav-card" href="book.html#extras"><img src="images/lodge/lodge-08-800.jpg" alt="" width="900" height="600" loading="lazy"><span><strong>Little extras</strong><small>A cake, a Scottish breakfast or a treat for the dog</small></span></a>
 <a class="nav-card" href="guide.html#explore"><img src="images/places/crathes-castle-800.jpg" alt="Crathes Castle" width="800" height="533" loading="lazy"><span><strong>Explore Deeside</strong><small>Castles, walks and places to eat nearby</small></span></a>
 <a class="nav-card" href="lodge.html#gallery"><img src="images/lodge/lodge-18-800.jpg" alt="" width="570" height="380" loading="lazy"><span><strong>Gallery</strong><small>A look through the lodge, room by room</small></span></a>
 <a class="nav-card" href="book.html#enquiry"><img src="images/lodge/lodge-02-800.jpg" alt="The dining table for eight, with white stags and the Highland cow" width="570" height="380" loading="lazy"><span><strong>Book</strong><small>From £300 a night, booked with the family</small></span></a>
@@ -139,10 +139,12 @@
             <label class="extra"><input type="checkbox" name="extras" value="Celebration setup (price on request)"> Celebration setup (price on request)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Birthday cake from Tasty Cakes ABZ (price on request)"> Birthday cake from Tasty Cakes ABZ (price on request)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Hot tub night in"> Hot tub night in, £45</label>
-            <label class="extra"><input type="checkbox" name="extras" value="Deeside breakfast hamper"> Deeside breakfast hamper, £55</label>
+            <label class="extra"><input type="checkbox" name="extras" value="Full Scottish breakfast (£12 per person, min 2)"> Full Scottish breakfast (£12 per person, min 2)</label>
+            <label class="extra"><input type="checkbox" name="extras" value="Stocked fridge (price on request)"> Stocked fridge (price on request)</label>
+            <label class="extra"><input type="checkbox" name="extras" value="Something else (details in message)"> Something else (details in message)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Pampered pooch pack"> Pampered pooch pack, £30</label>
-            <label for="extra_note">Something else</label>
-            <textarea id="extra_note" name="extra_note" rows="3" placeholder="A later check-out, the fridge stocked, help with tee times, or anything else"></textarea>
+            <label for="extra_note">Something else: details</label>
+            <textarea id="extra_note" name="extra_note" rows="3" placeholder="A later check-out, help with tee times, or anything else"></textarea>
           </fieldset>
           <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" inputmode="text" required><p class="field-error" id="name-error" hidden></p></div>
           <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required oninput="this.form.elements._replyto.value=this.value"><p class="field-error" id="email-error" hidden></p></div>
@@ -236,10 +238,33 @@
             <img src="images/extras/breakfast-hamper-800.jpg" srcset="images/extras/breakfast-hamper-800.jpg 800w, images/extras/breakfast-hamper-1080.jpg 1080w" sizes="(max-width: 700px) 100vw, 46vw" width="800" height="600" alt="A wicker basket of eggs with rustic bread" loading="lazy">
           </picture>
           <div class="package-body">
-            <h3>Deeside breakfast hamper</h3>
-            <p>Bacon, sausages, eggs, bread, butter, jam and juice for the house, in the fridge when you get here.</p>
-            <p class="package-price">£55</p>
-            <button type="button" class="btn" data-add-extra="Deeside breakfast hamper" data-extra-key="breakfast-hamper">Add to my enquiry</button>
+            <h3>Full Scottish breakfast</h3>
+            <p>Full Scottish breakfast with local Deeside produce: butcher’s sausages and bacon, black pudding and haggis, Lorne sausage, tattie scones, free-range eggs, beans, mushrooms and tomatoes, plus fresh bread, butter, jam, juice, tea and coffee, waiting in the fridge when you arrive.</p>
+            <p class="package-price">£12 per person <small class="price-note">(minimum 2 guests)</small></p>
+            <button type="button" class="btn" data-add-extra="Full Scottish breakfast (£12 per person, min 2)" data-extra-key="breakfast-hamper">Add to my enquiry</button>
+          </div>
+        </article>
+        <article class="package">
+          <picture>
+            <source type="image/webp" srcset="images/lodge/lodge-06-800.webp 800w, images/lodge/lodge-06-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 46vw">
+            <img src="images/lodge/lodge-06-800.jpg" srcset="images/lodge/lodge-06-800.jpg 800w, images/lodge/lodge-06-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 46vw" width="800" height="1067" alt="The U-shaped kitchen, with its cupboards and worktops" loading="lazy">
+          </picture>
+          <div class="package-body">
+            <h3>Stocked fridge</h3>
+            <p>Arriving late or don’t want to shop? Send us your list and we’ll have the fridge and cupboards stocked before you get here. Shop cost plus a small fee.</p>
+            <p class="package-price">Price on request</p>
+            <button type="button" class="btn" data-add-extra="Stocked fridge (price on request)" data-extra-key="stocked-fridge">Add to my enquiry</button>
+          </div>
+        </article>
+        <article class="package">
+          <picture>
+            <source type="image/webp" srcset="images/lodge/lodge-18-800.webp 800w, images/lodge/lodge-18-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 46vw">
+            <img src="images/lodge/lodge-18-800.jpg" srcset="images/lodge/lodge-18-800.jpg 800w, images/lodge/lodge-18-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 46vw" width="800" height="1067" alt="The living room, with sofas, the television and the electric stove" loading="lazy">
+          </picture>
+          <div class="package-body">
+            <h3>Something else?</h3>
+            <p>A later check-out, help booking tee times, or anything else that would make your stay. Tell us when you enquire and we’ll see what we can do.</p>
+            <button type="button" class="btn" data-add-extra="Something else (details in message)" data-extra-key="something-else">Tell us when you enquire</button>
           </div>
         </article>
         <article class="package">
@@ -252,7 +277,6 @@
           </div>
         </article>
       </div>
-      <p>Need something else — a later check-out, the fridge stocked, or help with tee times? <a href="#enquiry">Tell us when you enquire</a> and we’ll see what we can do.</p>
     </div>
   </section>
 </main>
