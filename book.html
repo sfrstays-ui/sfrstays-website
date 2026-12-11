@@ -124,15 +124,8 @@
             <input type="radio" name="pets" id="pets-yes" value="Yes">
             <label for="pets-yes">Yes</label>
           </fieldset>
-          <div id="dog-count" hidden>
-            <label for="dogs">Dogs</label>
-            <div class="stepper">
-              <button type="button" data-dog="-1" aria-label="Fewer dogs">−</button>
-              <input id="dogs" name="dogs" type="number" min="1" max="2" value="1" inputmode="numeric">
-              <button type="button" data-dog="1" aria-label="More dogs">+</button>
-            </div>
-          </div>
-          <p class="field-hint">Dogs £25 each per stay, maximum two. Please keep them off beds and sofas. A Pampered pooch pack is £30 on top.</p>
+          <input type="hidden" id="dogs" name="dogs" value="1" disabled>
+          <p class="field-hint">Dog-friendly lodge: a dog is £25 per stay. Please keep your dog off beds and sofas.</p>
           <fieldset class="extras" id="extra-choices">
             <legend>Little extras</legend>
             <p class="field-hint">We’ll confirm it by email, and nothing is added until you agree the price. <a href="#extras">See what’s included</a>.</p>
@@ -142,7 +135,6 @@
             <label class="extra"><input type="checkbox" name="extras" value="Full Scottish breakfast (£12 per person, min 2)"> Full Scottish breakfast (£12 per person, min 2)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Stocked fridge (price on request)"> Stocked fridge (price on request)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Something else (details in message)"> Something else (details in message)</label>
-            <label class="extra"><input type="checkbox" name="extras" value="Pampered pooch pack"> Pampered pooch pack, £30</label>
             <label for="extra_note">Something else: details</label>
             <textarea id="extra_note" name="extra_note" rows="3" placeholder="A later check-out, help with tee times, or anything else"></textarea>
           </fieldset>
@@ -179,7 +171,7 @@
           <li>£330 a night, Friday and Saturday</li>
           <li>Two nights is the minimum</li>
           <li>Cleaning included</li>
-          <li>£25 per dog, two at most</li>
+          <li>Dog-friendly lodge</li>
           <li>A 25% deposit secures your dates; the balance is due 6 weeks before arrival.</li>
         </ul>
         <a class="btn btn-book" href="#enquiry">Check dates</a>
@@ -265,15 +257,6 @@
             <h3>Something else?</h3>
             <p>A later check-out, help booking tee times, or anything else that would make your stay. Tell us when you enquire and we’ll see what we can do.</p>
             <button type="button" class="btn" data-add-extra="Something else (details in message)" data-extra-key="something-else">Tell us when you enquire</button>
-          </div>
-        </article>
-        <article class="package">
-          <img src="images/family-dog-800.jpg" alt="Our family Labrador on the beach" width="800" height="590" loading="lazy">
-          <div class="package-body">
-            <h3>Pampered pooch pack</h3>
-            <p>Tasty treats, a chew, a squeaky toy and a towel to take home. On top of the £25 dog fee.</p>
-            <p class="package-price">£30</p>
-            <button type="button" class="btn" data-add-extra="Pampered pooch pack" data-extra-key="pooch-pack">Add to my enquiry</button>
           </div>
         </article>
       </div>
