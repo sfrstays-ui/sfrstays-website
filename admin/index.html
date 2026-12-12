@@ -94,13 +94,72 @@
     }
     .unlock:disabled { opacity: 0.7; cursor: default; }
     .unlock:not(:disabled):active { background: var(--pine-deep); }
+    [hidden] { display: none !important; }
+    .bio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      min-height: 56px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--pine-deep);
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .bio svg { width: 24px; height: 24px; flex: none; }
+    .bio:disabled { opacity: 0.7; cursor: default; }
+    .bio:not(:disabled):active { filter: brightness(0.93); }
+    .bio-hint { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.85rem; }
+    .or { display: flex; align-items: center; gap: 0.75rem; margin: 1.3rem 0 1rem; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: rgba(30, 58, 47, 0.2); }
+    .bio-msg { min-height: 1.4rem; margin: 0.7rem 0 0; color: #6d2b22; font-size: 0.95rem; }
+    .linkbtn {
+      display: inline-block;
+      margin-top: 1.1rem;
+      padding: 0.6rem 0.75rem;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .secondary {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 0.7rem;
+      border: 1px solid rgba(30, 58, 47, 0.28);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--pine);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .offer h2 { margin: 0 0 0.4rem; font-size: 1.25rem; font-weight: 500; color: var(--pine); }
+    .offer p { margin: 0 0 1.1rem; color: var(--muted); line-height: 1.4; }
   </style>
 </head>
 <body>
   <main>
     <img class="mark" src="../images/mark-pine.svg" width="48" height="36" alt="">
     <h1>Owner access</h1>
-    <p class="sub">Enter your password to open the Booking Manager.</p>
+    <p class="sub" id="sub">Enter your password to open the Booking Manager.</p>
+    <section id="bio" hidden>
+      <button class="bio" type="button" id="bioBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3.5c0 2.2-.6 4.2-1.7 6"/><path d="M8 14.5c0 2.3-.5 4-1.4 5.5"/><path d="M16 12v2.5c0 1.8-.3 3.4-.9 4.8"/><path d="M5 11a7 7 0 0 1 13.5-2.6"/><path d="M8.5 6.2A6 6 0 0 1 18 11v.5"/><path d="M12 8a3 3 0 0 0-3 3v3"/></svg><span id="bioLabel">Sign in with fingerprint</span></button>
+      <p class="bio-hint">Or Face ID on iPhone</p>
+      <p class="bio-msg" id="bioMsg" role="status"></p>
+      <div class="or">or use your password</div>
+    </section>
     <form id="gate">
       <label for="password">Password</label>
       <div class="field" id="field">
@@ -110,6 +169,15 @@
       <p class="note" id="note" role="status"></p>
       <button class="unlock" type="submit" id="unlock">Unlock</button>
     </form>
+    <section class="offer" id="offer" hidden>
+      <h2 id="offerTitle">Use fingerprint next time?</h2>
+      <p id="offerText">Skip the password on this phone. You will use your fingerprint or Face ID instead. Your password still works any time.</p>
+      <button class="unlock" type="button" id="offerYes">Turn on fingerprint</button>
+      <button class="secondary" type="button" id="offerNo">Not now</button>
+      <p class="bio-msg" id="offerMsg" role="status"></p>
+      <button class="linkbtn" type="button" id="offerNever">Don't ask again on this device</button>
+    </section>
+    <button class="linkbtn" type="button" id="forget" hidden>Forget this device</button>
   </main>
   <script>
     const payload = {"iter":310000,"salt":"j98PhmyBd9Grhsf/HObxGQ==","iv":"rY5igJODwHHKmLoP","ct":"J3wqJAW8uKPiefzdWXgEsGZjfeUOvTdvoEqsobRslZ2SP/wpNodcnyqgPMlycP4K5NTazbjTNw9bXBU8xODbhMnHZPQeJCzY9n7wlN9LXBg6Sboi0upp+47UrYS8CoTF0OzOJiyhExmOfjVs0JdVvvbf0YRAzo//dcJiw2ZV3zU2zCZAO41qM4LF8exGVO194WOrS6nFHmgJL8od8ml5Pp7z2XYouKYvku3ucr3xVc+SxgWAbObcWUl9fKQqa9S4N5NK4dU="};
@@ -175,14 +243,254 @@
         );
         const url = new TextDecoder().decode(plain);
         if (!url.startsWith("https://script.google.com/macros/s/")) throw new Error("unexpected");
-        window.location.replace(url);
+        unlockedUrl = url;
       } catch {
         shake();
         busy = false;
         unlock.disabled = false;
         unlock.textContent = "Unlock";
+        return;
+      }
+      if (canOfferPasskey()) {
+        showOffer();
+      } else {
+        window.location.replace(unlockedUrl);
       }
     });
+
+    /* ---------- Fingerprint / Face ID (WebAuthn passkey + PRF) ---------- */
+    const STORE = "sfr-admin-passkey";
+    const SKIP = "sfr-admin-passkey-skip";
+    const PRF_SALT = new TextEncoder().encode("sfrstays-admin-owner-access-v1");
+    const URL_PREFIX = "https://script.google.com/macros/s/";
+    const bio = document.getElementById("bio");
+    const bioBtn = document.getElementById("bioBtn");
+    const bioLabel = document.getElementById("bioLabel");
+    const bioMsg = document.getElementById("bioMsg");
+    const forgetBtn = document.getElementById("forget");
+    const sub = document.getElementById("sub");
+    const offer = document.getElementById("offer");
+    const offerTitle = document.getElementById("offerTitle");
+    const offerText = document.getElementById("offerText");
+    const offerYes = document.getElementById("offerYes");
+    const offerNo = document.getElementById("offerNo");
+    const offerNever = document.getElementById("offerNever");
+    const offerMsg = document.getElementById("offerMsg");
+    let unlockedUrl = "";
+    let pendingCredId = null;
+
+    function toBase64(bytes) {
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function store(name, value) {
+      try {
+        if (value === null) localStorage.removeItem(name);
+        else localStorage.setItem(name, value);
+        return true;
+      } catch { return false; }
+    }
+
+    function savedPasskey() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORE) || "null");
+        if (data && data.id && data.iv && data.ct) return data;
+      } catch { /* ignore */ }
+      return null;
+    }
+
+    function supportsPasskeys() {
+      return !!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get);
+    }
+
+    async function platformReady() {
+      if (!supportsPasskeys()) return false;
+      try {
+        if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== "function") return false;
+        return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      } catch { return false; }
+    }
+
+    let platformOk = false;
+    function canOfferPasskey() {
+      return platformOk && !savedPasskey() && localStorage.getItem(SKIP) !== "1";
+    }
+
+    async function wrapKey(secret, usage) {
+      const base = await crypto.subtle.importKey("raw", secret, "HKDF", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: new TextEncoder().encode("sfrstays-admin-url") },
+        base,
+        { name: "AES-GCM", length: 256 },
+        false,
+        [usage],
+      );
+    }
+
+    async function readSecret(credId) {
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rpId: window.location.hostname,
+          allowCredentials: [{ type: "public-key", id: credId }],
+          userVerification: "required",
+          timeout: 60000,
+          extensions: { prf: { eval: { first: PRF_SALT } } },
+        },
+      });
+      const prf = assertion && assertion.getClientExtensionResults().prf;
+      const first = prf && prf.results && prf.results.first;
+      if (!first) throw new Error("no-prf");
+      return first;
+    }
+
+    function failKind(err) {
+      if (err && err.name === "NotAllowedError") return "cancelled";
+      if (err && err.name === "InvalidStateError") return "cancelled";
+      return "unsupported";
+    }
+
+    async function saveWith(credId, secret) {
+      const key = await wrapKey(secret, "encrypt");
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(unlockedUrl));
+      const ok = store(STORE, JSON.stringify({ v: 1, id: toBase64(credId), iv: toBase64(iv), ct: toBase64(new Uint8Array(ct)) }));
+      if (!ok) throw new Error("storage");
+    }
+
+    function goOn() { window.location.replace(unlockedUrl); }
+
+    function showOffer() {
+      form.hidden = true;
+      bio.hidden = true;
+      sub.hidden = true;
+      forgetBtn.hidden = true;
+      offer.hidden = false;
+      offerYes.focus();
+    }
+
+    async function finishEnrol() {
+      offerMsg.textContent = "";
+      offerYes.disabled = true;
+      try {
+        const secret = await readSecret(pendingCredId);
+        await saveWith(pendingCredId, secret);
+        goOn();
+      } catch (err) {
+        offerYes.disabled = false;
+        offerMsg.textContent = failKind(err) === "cancelled"
+          ? "No problem, that was cancelled. Tap to try again, or carry on with your password."
+          : "This phone can't do fingerprint sign-in here, so you'll keep using your password.";
+        if (failKind(err) !== "cancelled") offerYes.hidden = true;
+      }
+    }
+
+    offerYes.addEventListener("click", async () => {
+      if (pendingCredId) { finishEnrol(); return; }
+      offerMsg.textContent = "";
+      offerYes.disabled = true;
+      try {
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            rp: { name: "SFR Stays", id: window.location.hostname },
+            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "owner", displayName: "SFR Stays owner" },
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" },
+            attestation: "none",
+            timeout: 60000,
+            extensions: { prf: { eval: { first: PRF_SALT } } },
+          },
+        });
+        const prf = cred.getClientExtensionResults().prf;
+        if (!prf || (!prf.enabled && !(prf.results && prf.results.first))) throw new Error("no-prf");
+        const credId = new Uint8Array(cred.rawId);
+        const first = prf.results && prf.results.first;
+        if (first) {
+          await saveWith(credId, first);
+          goOn();
+          return;
+        }
+        // Some phones only hand over the secret on a second, separate check.
+        pendingCredId = credId;
+        offerTitle.textContent = "One more tap";
+        offerText.textContent = "Your phone is set up. Confirm once more with your fingerprint or Face ID to finish.";
+        offerYes.textContent = "Confirm fingerprint";
+        offerYes.disabled = false;
+      } catch (err) {
+        offerYes.disabled = false;
+        offerMsg.textContent = failKind(err) === "cancelled"
+          ? "No problem, that was cancelled. Tap to try again, or carry on with your password."
+          : "This phone can't do fingerprint sign-in here, so you'll keep using your password.";
+        if (failKind(err) !== "cancelled") offerYes.hidden = true;
+      }
+    });
+
+    offerNo.addEventListener("click", goOn);
+    offerNever.addEventListener("click", () => { store(SKIP, "1"); goOn(); });
+
+    function forgetDevice() {
+      store(STORE, null);
+      store(SKIP, null);
+      bio.hidden = true;
+      forgetBtn.hidden = true;
+      bioMsg.textContent = "";
+      sub.hidden = false;
+      input.focus();
+    }
+    forgetBtn.addEventListener("click", forgetDevice);
+
+    bioBtn.addEventListener("click", async () => {
+      const saved = savedPasskey();
+      if (!saved || bioBtn.disabled) return;
+      bioMsg.textContent = "";
+      bioBtn.disabled = true;
+      bioLabel.textContent = "Checking…";
+      try {
+        const secret = await readSecret(fromBase64(saved.id));
+        const key = await wrapKey(secret, "decrypt");
+        let plain;
+        try {
+          plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(saved.iv) }, key, fromBase64(saved.ct));
+        } catch {
+          const stale = new Error("stale");
+          stale.name = "StaleError";
+          throw stale;
+        }
+        const url = new TextDecoder().decode(plain);
+        if (!url.startsWith(URL_PREFIX)) throw new Error("unexpected");
+        window.location.replace(url);
+        return;
+      } catch (err) {
+        if (err && err.name === "NotAllowedError") {
+          bioMsg.textContent = "Fingerprint cancelled. You can use your password instead.";
+        } else {
+          store(STORE, null);
+          bio.hidden = true;
+          forgetBtn.hidden = true;
+          sub.hidden = false;
+          note.textContent = "Fingerprint isn't working on this phone any more. Use your password, and you can turn it on again after.";
+        }
+      }
+      bioBtn.disabled = false;
+      bioLabel.textContent = "Sign in with fingerprint";
+    });
+
+    (async () => {
+      platformOk = await platformReady();
+      if (savedPasskey()) {
+        if (!platformOk) {
+          bioMsg.textContent = "";
+          return;
+        }
+        sub.hidden = true;
+        bio.hidden = false;
+        forgetBtn.hidden = false;
+      }
+    })();
   </script>
 </body>
 </html>
+
