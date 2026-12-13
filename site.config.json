@@ -14,10 +14,17 @@
   "sleeps": 8,
   "icalProxy": "",
   "icalFeeds": [
-    { "name": "Booking.com", "url": "" },
-    { "name": "Airbnb", "url": "" }
+    {
+      "name": "Booking.com",
+      "url": ""
+    },
+    {
+      "name": "Airbnb",
+      "url": ""
+    }
   ],
-  "offers": [
+  "offers": [],
+  "offersArchived": [
     {
       "id": "burns",
       "title": "Burns Night",
@@ -78,5 +85,6 @@
       "occasion": "Glenshee ski base",
       "note": ""
     }
-  ]
+  ],
+  "_offersNote": "Seasonal offers (Burns Night, Valentine’s, golf, Braemar Gathering, Christmas & Hogmanay, Glenshee) are paused. To bring them back, move items from offersArchived into offers, and restore the What’s on section in plan.html."
 }
