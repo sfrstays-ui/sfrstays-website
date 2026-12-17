@@ -30,3 +30,18 @@
 /* hero3: Guests dropdown with chevron (17 Dec 2026) */
 .bookbar .guests select{width:100%;min-height:48px;border:1px solid rgba(30,58,47,.45);background-color:#fff;font:inherit;font-size:16px;color:var(--ink);padding:.2rem 2rem .2rem .75rem;-webkit-appearance:none;-moz-appearance:none;appearance:none;border-radius:0;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231e3a2f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;background-size:12px 8px}
 .bookbar .guests select::-ms-expand{display:none}
+
+/* hero4: breathing room between SFR STAYS and the WhatsApp icon on narrow screens (17 Dec 2026) */
+@media (max-width:560px){
+.site-header .wrap{width:calc(100% - 1rem)}
+.header-bar{gap:.5rem}
+.brand{flex-shrink:0}
+.brand img{width:20px}
+.wordmark{font-size:.64rem;letter-spacing:.1em}
+.header-tools{gap:.25rem}
+.header-wa{width:31px;height:31px;min-width:31px}
+.header-tools .ig{width:30px;height:30px;min-width:30px}
+.header-wa svg{width:16px;height:16px}
+.header-tools .btn-book{padding-inline:.5rem;font-size:.62rem;letter-spacing:.04em;min-height:32px}
+.nav-toggle{width:34px;min-width:34px;height:34px;min-height:34px}
+}
