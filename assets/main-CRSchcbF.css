@@ -5,7 +5,8 @@
 .bookbar .guests input[type=number]::-webkit-inner-spin-button,.bookbar .guests input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @media (max-width:899px){
 .cine-media picture img.cine-cover,.cine-media img.cine-slide{top:-42%;bottom:auto;height:156%}
-.cine-media img.cine-slide{object-position:62% 50%}
+.cine-media picture img.cine-cover{object-position:62% 50%}
+.cine-media img.cine-slide{object-position:center 22%}
 .cine-copy{padding-bottom:15.5rem}
 .cine h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
 .cine-sub{font-size:1.08rem;margin-top:.8rem}
@@ -19,3 +20,13 @@
 @media (max-width:899px){
 .cine-copy:before{background:linear-gradient(to bottom,#0a140f00,#0a140f8c 16vh,#0a140f59 30vh,#0a140f40 60%,#0a140f73)}
 }
+
+/* hero3: lodge exterior opens first (17 Dec 2026) */
+@media (min-width:900px){
+.cine-media picture img.cine-cover{object-position:center 42%}
+.cine-media img.cine-slide{object-position:center 22%}
+}
+
+/* hero3: Guests dropdown with chevron (17 Dec 2026) */
+.bookbar .guests select{width:100%;min-height:48px;border:1px solid rgba(30,58,47,.45);background-color:#fff;font:inherit;font-size:16px;color:var(--ink);padding:.2rem 2rem .2rem .75rem;-webkit-appearance:none;-moz-appearance:none;appearance:none;border-radius:0;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231e3a2f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;background-size:12px 8px}
+.bookbar .guests select::-ms-expand{display:none}
