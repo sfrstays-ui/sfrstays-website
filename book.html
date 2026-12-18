@@ -19,7 +19,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=rates11"></script>
+  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=dogs1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
   <script src="./assets/egg.js" defer></script>
 </head>
@@ -127,8 +127,15 @@
             <input type="radio" name="pets" id="pets-yes" value="Yes">
             <label for="pets-yes">Yes</label>
           </fieldset>
-          <input type="hidden" id="dogs" name="dogs" value="1" disabled>
-          <p class="field-hint">Dog-friendly lodge: a dog is £25 per stay. Please keep your dog off beds and sofas.</p>
+          <div id="dog-count" hidden>
+            <label for="dogs">Dogs</label>
+            <div class="stepper">
+              <button type="button" data-dog="-1" aria-label="Fewer dogs">−</button>
+              <input id="dogs" name="dogs" type="number" min="1" max="2" value="1" inputmode="numeric">
+              <button type="button" data-dog="1" aria-label="More dogs">+</button>
+            </div>
+          </div>
+          <p class="field-hint">Dog-friendly lodge: £25 per dog, maximum 2 dogs. Please keep your dog off beds and sofas.</p>
           <fieldset class="extras" id="extra-choices">
             <legend>Little extras</legend>
             <p class="field-hint">We’ll confirm it by email, and nothing is added until you agree the price. <a href="#extras">See what’s included</a>.</p>
@@ -178,7 +185,7 @@
           <li>Seasonal prices on other dates, shown on the calendar</li>
           <li>Two nights is the minimum, three in August and at Christmas and New Year</li>
           <li>Cleaning included</li>
-          <li>Dog-friendly lodge</li>
+          <li>Dogs £25 per dog, maximum 2 dogs</li>
           <li>A 25% deposit secures your dates. The balance is due 6 weeks before arrival.</li>
         </ul>
         <a class="btn btn-book" href="#enquiry">Check dates</a>
