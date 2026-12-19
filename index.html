@@ -302,22 +302,25 @@
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=copy2"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
   <script src="./assets/egg.js" defer></script>
-  <script>
-  /* Check dates: with dates chosen, go to the enquiry as before. With no dates, open the booking calendar on the current month with today marked. */
-  (function init() {
-    var form = document.getElementById("bookbar");
-    if (!form) { document.addEventListener("DOMContentLoaded", init); return; }
-    form.addEventListener("submit", function (e) {
-      var a = document.getElementById("bar-arrival"), d = document.getElementById("bar-departure"), g = document.getElementById("bar-guests");
-      if ((a && a.value) || (d && d.value)) return;
-      e.preventDefault();
-      var q = new URLSearchParams();
-      if (g && g.value) q.set("guests", g.value);
-      q.set("open", "today");
-      window.location.href = "book.html?" + q.toString() + "#calendar";
-    });
-  })();
-  </script>
+  <style>
+  /* Homepage: single Check Availability & Prices button in place of the booking bar (19 Dec 2026) */
+  .book-cta-slot { background: transparent; border-top: 0; padding: .6rem .75rem calc(.75rem + env(safe-area-inset-bottom)); pointer-events: none; }
+  .book-cta { display: flex; justify-content: center; padding: 0; }
+  .book-cta-btn { white-space: nowrap; pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 26rem; min-height: 56px; padding: 0 1.6rem; border: 1px solid var(--gold, #c9a96e); border-radius: 999px; background: var(--pine, #1e3a2f); color: var(--cream, #f4efe6); font-size: .95rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; box-shadow: 0 10px 28px rgba(15, 28, 22, .28); }
+  .book-cta-btn:hover, .book-cta-btn:focus-visible { background: #27493b; color: var(--cream, #f4efe6); }
+  @media (max-width: 899px) {
+    body:has(.book-cta-slot) { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+    .book-cta-slot { background: linear-gradient(to top, rgba(244, 239, 230, .96) 55%, rgba(244, 239, 230, 0)); padding-top: 1.4rem; }
+  }
+  @media (max-width: 359px) {
+    .book-cta-btn { font-size: .82rem; letter-spacing: .08em; padding: 0 1rem; }
+  }
+  @media (min-width: 900px) {
+    .book-cta-slot { margin-top: -6.2rem; padding: 0 0 2.4rem; }
+    .book-cta { justify-content: flex-start; }
+    .book-cta-btn { width: auto; min-width: 22rem; min-height: 60px; font-size: 1rem; }
+  }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -361,24 +364,11 @@
         <p class="cine-sub">Four bedrooms and a private hot tub. Sleeps eight, four miles from Banchory.</p>
       </div>
     </section>
-    <div class="bookbar-slot">
-      <form class="bookbar wrap" id="bookbar" action="book.html#enquiry" method="get">
-        <div class="date-field">
-          <span class="date-kicker" id="bar-arrival-label">Arrive</span>
-          <button class="date-face" type="button" aria-labelledby="bar-arrival-label bar-arrival-value"><span id="bar-arrival-value" data-date-label>Add date</span></button>
-          <input id="bar-arrival" name="check_in" type="date" autocomplete="off" aria-labelledby="bar-arrival-label">
-        </div>
-        <div class="date-field">
-          <span class="date-kicker" id="bar-departure-label">Depart</span>
-          <button class="date-face" type="button" aria-labelledby="bar-departure-label bar-departure-value"><span id="bar-departure-value" data-date-label>Add date</span></button>
-          <input id="bar-departure" name="check_out" type="date" autocomplete="off" aria-labelledby="bar-departure-label">
-        </div>
-        <div class="guests">
-          <label for="bar-guests">Guests</label>
-          <select id="bar-guests" name="guests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
-        </div>
-        <button class="btn go" type="submit">Check dates</button>
-      </form>
+    <div class="bookbar-slot book-cta-slot">
+      <div class="book-cta wrap">
+        <a class="btn book-cta-btn" href="book.html?open=today#calendar">Check Availability &amp; Prices</a>
+      </div>
+    </div>
     </div>
 
     <div class="wrap">
