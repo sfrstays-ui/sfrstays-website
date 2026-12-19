@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /arrival.html
 Disallow: /admin/
+Disallow: /junior-ceo.html
 
 Sitemap: https://sfrstays.co.uk/sitemap.xml

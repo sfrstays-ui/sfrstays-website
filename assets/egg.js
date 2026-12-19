@@ -90,9 +90,101 @@
     });
   }
 
+  // Chief Cabin Boss doorway on the opening page (homepage only):
+  // press and hold for 2 seconds on the subtle gold star in the bottom-right of the hero,
+  // or on the top-left SFR Stays logo / the footer "SFR Stays" mark as a backup.
+  // Letting go early, moving more than 10px, scrolling or a cancelled touch stops the hold.
+  // A normal single tap on the logo still goes to the homepage as usual.
+  // On other pages the logo and footer keep the existing arrival-page egg.
+  const HOLD_MS = 2000;
+  const MOVE_LIMIT_PX = 10;
+  const juniorUrl = "junior-ceo.html";
+
+  function onHomePage() {
+    const path = (location.pathname || "").replace(/\/+$/, "") || "/";
+    return path === "/" || /\/index\.html$/i.test(path);
+  }
+
+  function noSelect(el) {
+    el.style.webkitUserSelect = "none";
+    el.style.userSelect = "none";
+    el.style.webkitTouchCallout = "none";
+    el.style.webkitTapHighlightColor = "transparent";
+  }
+
+  function attachHold(el, isLink) {
+    if (!el) return;
+    let timer = null;
+    let startX = 0;
+    let startY = 0;
+    let active = false;
+    let fired = false;
+    let heldClick = false;
+    noSelect(el);
+
+    function stop() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      active = false;
+      el.classList.remove("is-holding");
+    }
+
+    el.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      stop();
+      fired = false;
+      heldClick = false;
+      active = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      el.classList.add("is-holding");
+      timer = setTimeout(function () {
+        timer = null;
+        if (!active) return;
+        active = false;
+        fired = true;
+        heldClick = true;
+        el.classList.remove("is-holding");
+        location.assign(new URL(juniorUrl, document.baseURI).href);
+      }, HOLD_MS);
+    });
+
+    el.addEventListener("pointermove", function (e) {
+      if (!active) return;
+      if (Math.abs(e.clientX - startX) > MOVE_LIMIT_PX || Math.abs(e.clientY - startY) > MOVE_LIMIT_PX) stop();
+    });
+    el.addEventListener("pointerup", stop);
+    el.addEventListener("pointercancel", stop);
+    el.addEventListener("pointerleave", function () { if (active) stop(); });
+    window.addEventListener("scroll", function () { if (active) stop(); }, { passive: true });
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    el.addEventListener("selectstart", function (e) { e.preventDefault(); });
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    if (isLink) {
+      // Swallow only the click that ends a completed hold, so it never follows the logo link.
+      el.addEventListener("click", function (e) {
+        if (heldClick || fired) {
+          heldClick = false;
+          fired = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+  }
+
   function init() {
-    attachEgg(document.querySelector("header a.brand"), true);
-    attachEgg(document.querySelector(".footer-brand"), false);
+    const brand = document.querySelector("header a.brand");
+    const footer = document.querySelector(".footer-brand");
+    const star = document.querySelector("[data-cabin-star]");
+    if (onHomePage()) {
+      attachHold(star, false);
+      attachHold(brand, true);
+      attachHold(footer, false);
+    } else {
+      attachEgg(brand, true);
+      attachEgg(footer, false);
+    }
   }
 
   if (document.readyState === "loading") {

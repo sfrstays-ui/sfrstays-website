@@ -301,7 +301,7 @@
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=copy2"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
-  <script src="./assets/egg.js" defer></script>
+  <script src="./assets/egg.js?v=hold1" defer></script>
   <style>
   /* Homepage: single Check Availability & Prices button in place of the booking bar (19 Dec 2026) */
   .book-cta-slot { background: transparent; border-top: 0; padding: .6rem .75rem calc(.75rem + env(safe-area-inset-bottom)); pointer-events: none; }
@@ -416,6 +416,17 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   })();
   </script>
+  <style>
+  /* Subtle little four-point gold star, bottom-right of the opening hero (19 Dec 2026).
+     Press and hold it for 2 seconds to open the private Chief Cabin Boss PIN screen. */
+  .cb-star { position: absolute; right: 0; bottom: 0; z-index: 6; width: 44px; height: 44px; display: grid; place-items: center; cursor: default; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .cb-star svg { width: 13px; height: 13px; display: block; opacity: .6; transition: opacity .35s ease, filter .35s ease, transform .35s ease; pointer-events: none; }
+  .cb-star.is-holding svg { opacity: 1; transform: scale(1.25); filter: drop-shadow(0 0 4px rgba(201, 169, 110, .95)) drop-shadow(0 0 12px rgba(227, 201, 154, .8)); }
+  header a.brand.is-holding img, .footer-brand.is-holding { filter: drop-shadow(0 0 6px rgba(201, 169, 110, .9)); }
+  .footer-brand.is-holding { color: #e3c99a; transition: color .35s ease; }
+  @media (max-width: 899px) { .cb-star { bottom: calc(92px + env(safe-area-inset-bottom)); } }
+  @media (min-width: 900px) { .cb-star { right: 10px; bottom: 10px; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -478,6 +489,7 @@
       </div>
     </div>
       </div>
+      <span class="cb-star" data-cabin-star aria-hidden="true"><svg viewBox="0 0 14 14" focusable="false"><path fill="#C9A96E" d="M7 0 L8.63 5.37 L14 7 L8.63 8.63 L7 14 L5.37 8.63 L0 7 L5.37 5.37 Z"/></svg></span>
     </section>
     </div>
 

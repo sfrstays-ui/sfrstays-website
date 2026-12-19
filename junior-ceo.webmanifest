@@ -1,0 +1,14 @@
+{
+  "name": "Cabin Boss",
+  "short_name": "Cabin Boss",
+  "start_url": "./junior-ceo.html",
+  "scope": "./junior-ceo.html",
+  "display": "standalone",
+  "background_color": "#12241C",
+  "theme_color": "#12241C",
+  "lang": "en-GB",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
