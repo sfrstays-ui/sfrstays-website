@@ -22,6 +22,38 @@
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=copy2"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
   <script src="./assets/egg.js" defer></script>
+  <style>
+  /* Today marker on the availability calendar (pine ring with a gold halo) */
+  #calendar, #diary { scroll-margin-top: 5rem; }
+  .day.is-today { box-shadow: inset 0 0 0 2px var(--pine, #1e3a2f), inset 0 0 0 3px var(--gold, #c9a96e); }
+  .day.is-today .day-num { font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold, #c9a96e); text-underline-offset: 2px; }
+  .day.is-today.is-arrival, .day.is-today.is-departure, .day.is-today.is-in { box-shadow: inset 0 0 0 2px var(--pine, #1e3a2f); }
+  </style>
+  <script>
+  /* When opened from Check dates without dates (?open=today#calendar), land on the calendar once it has rendered, with today in view. */
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get("open") !== "today" && window.location.hash !== "#calendar") return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var go = function () {
+      var cal = document.getElementById("calendar");
+      if (!cal) return;
+      cal.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    };
+    var grid = document.getElementById("cal-grid");
+    if (!grid) return;
+    var done = false;
+    var obs = new MutationObserver(function () {
+      if (done || !grid.querySelector(".day")) return;
+      done = true; obs.disconnect();
+      requestAnimationFrame(function () { setTimeout(go, 60); });
+    });
+    obs.observe(grid, { childList: true });
+    if (grid.querySelector(".day")) { done = true; obs.disconnect(); setTimeout(go, 60); }
+    setTimeout(function () { if (!done) { done = true; obs.disconnect(); go(); } }, 4000);
+  })();
+  </script>
 </head>
 <body class="book-page">
   <a class="skip-link" href="#main">Skip to content</a>

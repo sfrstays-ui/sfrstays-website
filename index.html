@@ -302,6 +302,22 @@
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=copy2"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
   <script src="./assets/egg.js" defer></script>
+  <script>
+  /* Check dates: with dates chosen, go to the enquiry as before. With no dates, open the booking calendar on the current month with today marked. */
+  (function init() {
+    var form = document.getElementById("bookbar");
+    if (!form) { document.addEventListener("DOMContentLoaded", init); return; }
+    form.addEventListener("submit", function (e) {
+      var a = document.getElementById("bar-arrival"), d = document.getElementById("bar-departure"), g = document.getElementById("bar-guests");
+      if ((a && a.value) || (d && d.value)) return;
+      e.preventDefault();
+      var q = new URLSearchParams();
+      if (g && g.value) q.set("guests", g.value);
+      q.set("open", "today");
+      window.location.href = "book.html?" + q.toString() + "#calendar";
+    });
+  })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -346,16 +362,16 @@
       </div>
     </section>
     <div class="bookbar-slot">
-      <form class="bookbar wrap" action="book.html#enquiry" method="get">
+      <form class="bookbar wrap" id="bookbar" action="book.html#enquiry" method="get">
         <div class="date-field">
           <span class="date-kicker" id="bar-arrival-label">Arrive</span>
           <button class="date-face" type="button" aria-labelledby="bar-arrival-label bar-arrival-value"><span id="bar-arrival-value" data-date-label>Add date</span></button>
-          <input id="bar-arrival" name="check_in" type="date" required autocomplete="off" aria-labelledby="bar-arrival-label">
+          <input id="bar-arrival" name="check_in" type="date" autocomplete="off" aria-labelledby="bar-arrival-label">
         </div>
         <div class="date-field">
           <span class="date-kicker" id="bar-departure-label">Depart</span>
           <button class="date-face" type="button" aria-labelledby="bar-departure-label bar-departure-value"><span id="bar-departure-value" data-date-label>Add date</span></button>
-          <input id="bar-departure" name="check_out" type="date" required autocomplete="off" aria-labelledby="bar-departure-label">
+          <input id="bar-departure" name="check_out" type="date" autocomplete="off" aria-labelledby="bar-departure-label">
         </div>
         <div class="guests">
           <label for="bar-guests">Guests</label>
