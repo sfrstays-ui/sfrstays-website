@@ -279,3 +279,54 @@ main .btn-book:not(.site-header *){border:1px solid rgba(201,169,110,.75);border
 }
 .plan-eating{display:block;padding:.3rem 1.1rem .9rem}
 .plan-eating summary{margin-top:0}
+
+/* Accordion rows: make every expandable <summary> clearly tappable (chevron on the right, rotates when open).
+   Footer columns (.footer-col) are headings, not toggles, so they are left alone. */
+details:not(.footer-col) > summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.9rem;
+  min-height:52px;
+  padding:.55rem .9rem .55rem 1rem;
+  margin:.15rem 0;
+  color:var(--pine,#1e3a2f);
+  font-weight:500;
+  background:#fff;
+  border:1px solid rgba(201,169,110,.6);
+  border-radius:14px;
+  box-shadow:0 1px 2px rgba(18,36,28,.05);
+  -webkit-tap-highlight-color:rgba(201,169,110,.28);
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+details:not(.footer-col) > summary::-webkit-details-marker{display:none}
+details:not(.footer-col) > summary::marker{content:""}
+details:not(.footer-col) > summary::after{
+  content:"";
+  flex:0 0 auto;
+  width:.62rem;height:.62rem;
+  margin-right:.15rem;
+  border-right:2.5px solid var(--pine,#1e3a2f);
+  border-bottom:2.5px solid var(--pine,#1e3a2f);
+  border-radius:1px;
+  transform:translateY(-.14rem) rotate(45deg);
+  transition:transform .22s ease;
+}
+details:not(.footer-col)[open] > summary::after{transform:translateY(.14rem) rotate(-135deg)}
+details:not(.footer-col)[open] > summary{background:#fbf8f3;border-color:rgba(201,169,110,.9)}
+@media (hover:hover){
+  details:not(.footer-col) > summary:hover{background:#fbf8f3;border-color:#c9a96e;box-shadow:0 3px 10px rgba(18,36,28,.08)}
+}
+details:not(.footer-col) > summary:active{background:rgba(201,169,110,.18)}
+details:not(.footer-col) > summary:focus-visible{outline:2px solid #c9a96e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  details:not(.footer-col) > summary,details:not(.footer-col) > summary::after{transition:none}
+}
+/* Keep open accordion content comfortably inset under its row */
+.section details:not(.footer-col)[open] > :not(summary){margin-left:.25rem;margin-right:.25rem}
+/* Plan page "Eating out" already sits inside a card: keep the card as the frame, no second box */
+details.plan-eating > summary{background:transparent;border:0;box-shadow:none;padding-left:.15rem;padding-right:.15rem;margin:0}
+details.plan-eating[open] > summary{background:transparent}
+@media (hover:hover){details.plan-eating > summary:hover{background:transparent;box-shadow:none}}
