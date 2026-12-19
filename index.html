@@ -315,10 +315,14 @@
   @media (max-width: 359px) {
     .book-cta-btn { font-size: .82rem; letter-spacing: .08em; padding: 0 1rem; }
   }
+  /* Desktop: the button now sits inside the hero writing, just under the subtitle in the sky, clear of the lodge (19 Dec 2026) */
   @media (min-width: 900px) {
-    .book-cta-slot { margin-top: -6.2rem; padding: 0 0 2.4rem; }
+    .cine .book-cta-slot { position: relative; top: auto; bottom: auto; margin: 2rem 0 0; padding: 0; }
+    .cine .book-cta { width: auto; max-width: none; margin: 0; padding: 0; justify-content: flex-start; }
     .book-cta { justify-content: flex-start; }
     .book-cta-btn { width: auto; min-width: 22rem; min-height: 60px; font-size: 1rem; }
+    .cine { align-items: flex-start; }
+    .cine-copy { padding-top: clamp(8.5rem, 19vh, 11rem); padding-bottom: 0; }
   }
   </style>
   <style>
@@ -339,6 +343,79 @@
     .cine-copy:before { display: none; }
   }
   </style>
+  <style>
+  /* Homepage hero carousel: five slides with a slow crossfade (19 Dec 2026).
+     Slide 1 (frosty lodge) stays the eager cover; the others load lazily after the page load and fade in one at a time. */
+  .cine-media picture:has(> img.cine-slide) { z-index: 0; }
+  .cine-media img.cine-slide { opacity: 0; animation: none !important; transition: opacity 1.8s ease-in-out; }
+  .cine-media img.cine-slide.is-on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .cine-media img.cine-slide { display: block; transition: none; } }
+  </style>
+  <script>
+  /* Hero carousel: crossfade through the slides. Extra slides are only fetched once the page has loaded, so the first paint stays fast. */
+  (function () {
+    var start = function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".cine-media img.cine-slide"));
+      if (!slides.length) return;
+      var mobile = window.matchMedia("(max-width: 899px)");
+      var place = function () {
+        slides.forEach(function (img) {
+          var p = mobile.matches ? img.getAttribute("data-pos-m") : img.getAttribute("data-pos-d");
+          if (p) img.style.objectPosition = p;
+        });
+      };
+      place();
+      if (mobile.addEventListener) mobile.addEventListener("change", place);
+      var load = function (img) {
+        var pic = img.parentNode;
+        if (pic && pic.tagName === "PICTURE") {
+          Array.prototype.forEach.call(pic.querySelectorAll("source"), function (so) { if (!so.srcset && so.getAttribute("data-srcset")) so.srcset = so.getAttribute("data-srcset"); });
+        }
+        if (!img.getAttribute("src") && img.getAttribute("data-src")) {
+          if (img.getAttribute("data-srcset")) img.srcset = img.getAttribute("data-srcset");
+          img.src = img.getAttribute("data-src");
+        }
+      };
+      var ready = function (img) {
+        load(img);
+        if (img.complete && img.naturalWidth) return Promise.resolve();
+        return new Promise(function (res) { img.addEventListener("load", res, { once: true }); img.addEventListener("error", res, { once: true }); });
+      };
+      var HOLD = 6000;
+      var i = -1; /* -1 = cover */
+      var step = function () {
+        if (document.hidden) { setTimeout(step, 1500); return; }
+        var next = i + 1;
+        if (next >= slides.length) {
+          slides.forEach(function (sl) { sl.classList.remove("is-on"); });
+          i = -1;
+          setTimeout(step, HOLD);
+          return;
+        }
+        ready(slides[next]).then(function () {
+          slides[next].classList.add("is-on");
+          var prev = i;
+          i = next;
+          if (prev >= 0) setTimeout(function () { slides[prev].classList.remove("is-on"); }, 1900);
+          if (slides[next + 1]) load(slides[next + 1]);
+          setTimeout(step, HOLD + 1800);
+        });
+      };
+      /* keep sources out of the preload scanner until the page has loaded */
+      slides.forEach(function (img) {
+        var pic = img.parentNode;
+        if (pic && pic.tagName === "PICTURE") {
+          Array.prototype.forEach.call(pic.querySelectorAll("source"), function (so) { if (so.srcset) { so.setAttribute("data-srcset", so.srcset); so.removeAttribute("srcset"); } });
+        }
+        if (img.getAttribute("srcset")) { img.setAttribute("data-srcset", img.getAttribute("srcset")); img.removeAttribute("srcset"); }
+        img.setAttribute("data-src", img.getAttribute("src")); img.removeAttribute("src");
+      });
+      var go = function () { setTimeout(step, HOLD); };
+      if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -373,20 +450,35 @@
           <source type="image/webp" srcset="images/lodge/lodge-43-800.webp 800w, images/lodge/lodge-43-1600.webp 1600w" sizes="100vw">
           <img class="cine-cover" src="images/lodge/lodge-43-1600.jpg" srcset="images/lodge/lodge-43-800.jpg 800w, images/lodge/lodge-43-1600.jpg 1600w" sizes="100vw" width="1200" height="1600" alt="The lodge and a birch tree on a frosty morning" fetchpriority="high">
         </picture>
-        <img class="cine-slide" src="images/lodge/lodge-01-1600.webp" srcset="images/lodge/lodge-01-800.webp 800w, images/lodge/lodge-01-1600.webp 1600w" sizes="100vw" alt="The hot tub on the deck at sunset, with snowy hills beyond" width="1280" height="1600" loading="lazy">
+        <picture>
+          <source type="image/webp" data-srcset="images/lodge/lodge-01-800.webp 800w, images/lodge/lodge-01-1600.webp 1600w" sizes="100vw">
+          <img class="cine-slide" data-pos-d="center 22%" data-pos-m="center 22%" data-src="images/lodge/lodge-01-1600.jpg" data-srcset="images/lodge/lodge-01-800.jpg 800w, images/lodge/lodge-01-1600.jpg 1600w" sizes="100vw" alt="The hot tub on the deck at sunset, with snowy hills beyond" width="1280" height="1600" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/webp" data-srcset="images/lodge/sunbeams-800.webp 800w, images/lodge/sunbeams-1600.webp 1600w" sizes="100vw">
+          <img class="cine-slide" data-pos-d="center 30%" data-pos-m="center 30%" data-src="images/lodge/sunbeams-1600.jpg" data-srcset="images/lodge/sunbeams-800.jpg 800w, images/lodge/sunbeams-1600.jpg 1600w" sizes="100vw" alt="Sun breaking through the clouds over the hills across the valley" width="1200" height="1600" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/webp" data-srcset="images/lodge/lodge-xmas-800.webp 800w, images/lodge/lodge-xmas-1600.webp 1600w" sizes="100vw">
+          <img class="cine-slide" data-pos-d="center 40%" data-pos-m="58% 40%" data-src="images/lodge/lodge-xmas-1600.jpg" data-srcset="images/lodge/lodge-xmas-800.jpg 800w, images/lodge/lodge-xmas-1600.jpg 1600w" sizes="100vw" alt="The living room at Christmas, with the lit tree, the electric stove and garland" width="1600" height="1600" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/webp" data-srcset="images/lodge/lodge-60-800.webp 800w, images/lodge/lodge-60-1600.webp 1600w" sizes="100vw">
+          <img class="cine-slide" data-pos-d="center 45%" data-pos-m="center 45%" data-src="images/lodge/lodge-60-1600.jpg" data-srcset="images/lodge/lodge-60-800.jpg 800w, images/lodge/lodge-60-1600.jpg 1600w" sizes="100vw" alt="The dining table for eight, with the Highland cow and hills through the tall windows" width="1200" height="1600" decoding="async">
+        </picture>
       </div>
       <div class="cine-scrim" aria-hidden="true"></div>
       <div class="cine-copy">
         <p class="score"><a href="reviews.html">★ 9.4 on Booking.com · 4.97 on Airbnb</a></p>
         <h1>A family-run lodge on Royal Deeside</h1>
         <p class="cine-sub">Four bedrooms and a private hot tub. Sleeps eight, four miles from Banchory.</p>
-      </div>
-    </section>
     <div class="bookbar-slot book-cta-slot">
       <div class="book-cta wrap">
         <a class="btn book-cta-btn" href="book.html?open=today#calendar">Check Availability &amp; Prices</a>
       </div>
     </div>
+      </div>
+    </section>
     </div>
 
     <div class="wrap">
