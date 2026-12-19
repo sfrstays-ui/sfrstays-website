@@ -114,16 +114,9 @@
       ex.priced.forEach(function (e) { total += e.amount; rows.push('<div class="lq-row"><span>' + e.label + '</span><strong>' + money(e.amount) + '</strong></div>'); });
       if (ex.por.length) rows.push('<p class="lq-note">Price on request, confirmed by email: ' + ex.por.join(", ") + '.</p>');
     }
-    var deposit = Math.round(total * 25) / 100;
-    var balance = Math.round((total - deposit) * 100) / 100;
-    var due = addDays(cin, -42);
     rows.push('<div class="lq-row lq-total"><span>Total <small>cleaning included</small></span><strong>' + money(total) + '</strong></div>');
-    if (due > today()) {
-      rows.push('<div class="lq-row lq-deposit"><span>25% deposit now <small>by bank transfer, to secure your dates</small></span><strong>' + money(deposit) + '</strong></div>');
-      rows.push('<div class="lq-row"><span>Balance <small>due by ' + longDate(due) + ' (6 weeks before arrival)</small></span><strong>' + money(balance) + '</strong></div>');
-    } else {
-      rows.push('<div class="lq-row lq-deposit"><span>Pay in full <small>booking within 6 weeks of arrival</small></span><strong>' + money(total) + '</strong></div>');
-    }
+    rows.push('<div class="lq-row lq-payfull"><span>Pay in full <small>by bank transfer (BACS) within 24 hours, to confirm</small></span><strong>' + money(total) + '</strong></div>');
+    rows.push('<p class="lq-note">Your dates are only locked in once full payment lands, and release automatically after 24 hours if unpaid.</p>');
     rows.push('<p class="lq-note">Estimate. We confirm your exact price by email.</p>');
     box.innerHTML = '<p class="lq-kicker">Your quote</p>' + rows.join("");
     box.hidden = false;
@@ -216,8 +209,8 @@
       s.dataset.branded = "1";
       var h2 = s.querySelector("h2"); if (h2) h2.textContent = "Thank you — we've got your enquiry!";
       var ps = s.querySelectorAll("p");
-      if (ps[0]) ps[0].textContent = "We'll be right back to you with your confirmed quote and simple bank-transfer deposit details.";
-      if (ps[1]) ps[1].textContent = "Your dates are held only when our reply confirms them. If you'd like, you can also send the same enquiry on WhatsApp.";
+      if (ps[0]) ps[0].textContent = "We'll be right back to you with your confirmed quote and simple bank-transfer payment details.";
+      if (ps[1]) ps[1].textContent = "Your dates are only confirmed once full payment is received. If you'd like, you can also send the same enquiry on WhatsApp.";
       var wa = s.querySelector(".wa-send"); if (wa) { wa.textContent = "Also send on WhatsApp (optional)"; wa.target = "_blank"; }
       s.classList.add("form-success-branded");
     }

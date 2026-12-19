@@ -147,7 +147,7 @@ input,select,textarea,.date-face{border-radius:8px}
 .lq-deal strong{color:var(--pine)}
 .lq-saving{display:inline-block;margin:.45rem 0 .1rem;padding:.2rem .6rem;border-radius:999px;background:var(--gold);color:var(--pine-deep);font-size:.82rem;font-weight:500}
 .lq-total{border-top:2px solid var(--pine);border-bottom:0;margin-top:.2rem;padding-top:.55rem;font-size:1.1rem}
-.lq-deposit strong{color:var(--gold-deep)}
+.lq-payfull strong{color:var(--gold-deep)}
 .lq-note{margin:.45rem 0 0;font-size:.82rem;color:#4a564f;line-height:1.35}
 
 #cal-enquire.btn{display:inline-flex;width:calc(100% - 2rem);margin:0;background:var(--pine);color:var(--warm-white);border:1px solid var(--pine);border-radius:10px;padding:.2rem 1.1rem;min-height:48px;letter-spacing:.1em;box-shadow:inset 0 -2px 0 var(--gold)}
