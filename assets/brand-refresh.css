@@ -1,0 +1,281 @@
+/* SFR Stays · boutique Highland pine & gold refresh for inner pages (preview).
+   Loaded only by inner pages, after the shared stylesheet. index.html does not load it. */
+:root{--stone:#f5f0e7;--warm-white:#fbf8f3;--gold-line:rgba(201,169,110,.55)}
+
+/* ---------- Page canvas ---------- */
+html,body{background:var(--stone)}
+
+/* ---------- Deep-pine header ---------- */
+.site-header{color:var(--warm-white);border-bottom:1px solid var(--gold-line)}
+.site-header:before{background:linear-gradient(180deg,#12241c 0%,#1e3a2f 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
+.site-header .brand,.site-header .wordmark,.site-header .ig,.site-header .nav-toggle,.site-header .header-phone,.site-header .site-nav a{color:var(--warm-white)}
+.site-header .ig{color:var(--gold)}
+.site-header .mark-on-light{display:none}
+.site-header .mark-on-dark{display:block}
+.site-header .header-wa{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(201,169,110,.7)}
+.site-header .header-tools .btn-book{background:var(--gold);color:var(--pine-deep)}
+.site-header .header-tools .btn-book:hover{background:#fff;color:var(--pine)}
+.site-header .site-nav a[aria-current=page]{box-shadow:inset 0 -1px 0 var(--gold)}
+.site-header :focus-visible{outline-color:var(--gold)}
+
+/* Menu open: keep the existing light header over the cream menu sheet */
+body.nav-open .site-header{color:var(--pine);border-bottom-color:var(--line)}
+body.nav-open .site-header:before{background:#f4efe6}
+body.nav-open .site-header .brand,body.nav-open .site-header .wordmark,body.nav-open .site-header .ig,body.nav-open .site-header .nav-toggle,body.nav-open .site-header .header-phone{color:var(--pine)}
+body.nav-open .site-header .mark-on-dark{display:none}
+body.nav-open .site-header .mark-on-light{display:block}
+body.nav-open .site-header .header-wa{background:#1e3a2f;color:#f4efe6;box-shadow:none}
+body.nav-open .site-header .header-tools .btn-book{background:#1e3a2f;color:#f4efe6}
+
+/* ---------- Page intro band (continues the pine header) ---------- */
+.page-intro.wrap{width:100%;max-width:none;margin:0;padding:2.2rem max(1.25rem,calc((100% - 1180px)/2)) 2.4rem;background:linear-gradient(180deg,#1e3a2f 0%,#16301f 60%,#12241c 100%);color:var(--warm-white);border-bottom:2px solid var(--gold);position:relative}
+.page-intro .kicker{color:var(--gold);display:flex;align-items:center;gap:.7rem;margin-bottom:.85rem}
+.page-intro .kicker:before{content:"";width:1.8rem;height:1px;background:var(--gold);flex:0 0 auto}
+.page-intro h1{color:#fff}
+.page-intro .lede{color:rgba(251,248,243,.9)}
+.page-intro .lodge-name{color:var(--gold)}
+.page-intro a{color:var(--gold)}
+.page-intro .glance dt{color:#4a564f}
+.page-intro .glance dd{color:var(--pine)}
+.page-intro .glance div{border-color:rgba(201,169,110,.45);box-shadow:0 8px 20px #0a140f26}
+.page-intro .btn{color:var(--warm-white);border-bottom-color:var(--gold)}
+.page-intro .score-card,.page-intro .score-tiles li{color:var(--ink);background:#fff;border-color:rgba(201,169,110,.45);box-shadow:0 8px 20px #0a140f26}
+.page-intro .score-card{border-color:rgba(201,169,110,.45);box-shadow:0 8px 20px #0a140f26}
+.page-intro :focus-visible{outline-color:var(--gold)}
+@media(max-width:800px){
+  .page-intro.wrap{padding:1.6rem max(1.25rem,calc((100% - 1180px)/2)) 1.8rem}
+  .book-page .page-intro.wrap{padding-bottom:1.6rem}
+  /* Lodge: on phones the photo comes first; move the branded intro above it so the pine band stays continuous */
+  .lodge-top .page-intro{order:-2}
+  .lodge-top .band-lodge{order:-1;margin:.9rem auto 0;width:calc(100% - 2.5rem);border-radius:16px;box-shadow:0 14px 34px #12241c26}
+}
+@media(min-width:801px){
+  .lodge-top .band-lodge{margin-top:1.4rem}
+}
+
+/* ---------- Kickers & headings on the canvas ---------- */
+.kicker{color:var(--gold-deep)}
+.page-intro .kicker{color:var(--gold)}
+h1,h2,h3{color:var(--pine-deep)}
+.page-intro h1,.site-footer h2,.site-footer h3,.book-band h2{color:inherit}
+
+/* ---------- Cards ---------- */
+.cal-panel{background:#fff;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 18px 44px #12241c1f;overflow:hidden;max-width:640px}
+.cal-panel .cal-status{margin:0;border-left:0;border-bottom:1px solid rgba(201,169,110,.35);background:#fbf8f3;padding:.95rem 1.15rem;font-size:1rem;box-shadow:inset 3px 0 0 var(--gold)}
+#calendar{padding:0 0 1.1rem}
+.cal-toolbar{background:linear-gradient(180deg,#1e3a2f,#12241c);color:var(--warm-white);padding:.7rem .8rem;border-bottom:2px solid var(--gold);margin-bottom:.9rem}
+.cal-toolbar h2{color:#fff;font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.01em}
+.cal-toolbar .icon-btn{border:1px solid rgba(201,169,110,.75);border-radius:10px;color:var(--gold);background:rgba(255,255,255,.04);font-size:1.5rem}
+.cal-toolbar .icon-btn:hover{background:var(--gold);color:var(--pine-deep)}
+.cal-toolbar :focus-visible{outline-color:var(--gold)}
+#cal-grid,.legend,.cal-minstay,#cal-summary,#calendar>p{margin-left:1rem;margin-right:1rem}
+.cal-dow{color:#4a564f;font-weight:500}
+.day{background:#fff;border:1px solid rgba(30,58,47,.16);border-radius:9px;color:var(--pine-deep);transition:background .15s ease,border-color .15s ease}
+.day:not(.is-past):not(.is-booked):hover{border-color:var(--gold);background:#fbf8f3}
+.day.is-past{background:#f1ece3;border-color:rgba(30,58,47,.08);color:#8a8478}
+.day.is-booked{background:repeating-linear-gradient(-45deg,#e9e3d8,#e9e3d8 5px,#d8d0c2 5px,#d8d0c2 9px);border-color:rgba(30,58,47,.1);color:#4a443b}
+.day.is-changeover:before{background:repeating-linear-gradient(-45deg,#e9e3d8,#e9e3d8 5px,#d8d0c2 5px,#d8d0c2 9px);border-radius:9px 0 0 0}
+.day.is-arrival,.day.is-departure,.day.is-in{background:var(--gold);border-color:#a8864c;color:var(--pine-deep)}
+.day.is-arrival .day-rate,.day.is-departure .day-rate,.day.is-in .day-rate{color:var(--pine-deep)}
+.day.is-today{background:#fbf3e2;box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 3.5px var(--pine)!important}
+.day.is-today .day-num{color:var(--pine-deep);text-decoration-color:var(--gold-deep)}
+.swatch{border-radius:3px}
+.swatch-stay{background:var(--gold);border-color:#a8864c}
+.legend{color:var(--muted)}
+#cal-summary{color:var(--pine)}
+
+.form-card{background:#fff;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 14px 36px #12241c17;padding:1.4rem 1.2rem 1.5rem}
+.book-summary{background:#fff;border-color:rgba(201,169,110,.5);box-shadow:0 14px 36px #12241c17}
+.trust-strip li{background:#fff;border-color:rgba(201,169,110,.45);box-shadow:0 6px 16px #12241c0f}
+.book-note{background:#fff;border:1px solid rgba(201,169,110,.45)}
+.rates-plain{background:var(--stone);border-left:3px solid var(--gold);border-radius:10px;padding:.8rem 1rem}
+.score-card{border-color:rgba(201,169,110,.45);box-shadow:0 8px 20px #12241c12}
+.quote{background:#fff;border:1px solid rgba(201,169,110,.4);border-radius:16px;padding:1.2rem 1.2rem 1.1rem;box-shadow:0 8px 22px #12241c12}
+.lodge-card{background:#fff;border:1px solid rgba(201,169,110,.4)}
+input,select,textarea,.date-face{border-radius:8px}
+.stepper{border-radius:8px;overflow:hidden}
+.choice label{border-radius:8px}
+
+/* ---------- Buttons ---------- */
+.btn-send{background:var(--pine);border-radius:10px;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.btn-send:hover{background:var(--gold);color:var(--pine-deep);box-shadow:inset 0 0 0 1px var(--gold-deep)}
+#cal-enquire.btn{background:var(--pine);color:var(--warm-white);border:0;border-radius:10px;padding:.2rem 1.1rem;min-height:46px}
+#cal-enquire.btn:hover{background:var(--gold);color:var(--pine-deep)}
+.package .btn:hover{background:var(--gold);color:var(--pine-deep)}
+
+/* ---------- Footer top gold hairline ---------- */
+.site-footer{background:linear-gradient(180deg,#1e3a2f,#12241c);border-top:2px solid var(--gold)}
+.footer-brand{color:var(--gold)}
+
+/* ---------- Mobile bottom dock: pine & gold ---------- */
+@media(max-width:767px){
+  .dock{background:linear-gradient(180deg,#1e3a2f,#12241c);border-top:2px solid var(--gold)}
+  .dock-go{background:var(--gold);color:var(--pine-deep);border-radius:8px;font-weight:500}
+  .dock-wa{border-color:rgba(201,169,110,.8);color:var(--warm-white);border-radius:8px}
+  .dock-icon{border-color:rgba(201,169,110,.8);color:var(--gold);border-radius:8px}
+  .dock :focus-visible{outline-color:var(--gold)}
+}
+
+/* availability.html has no .cal-panel wrapper: card the calendar column itself */
+.cal-layout>div:has(>#calendar){background:#fff;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 18px 44px #12241c1f;overflow:hidden;max-width:640px}
+.cal-layout>div:has(>#calendar)>.cal-status{margin:0;border-left:0;border-bottom:1px solid rgba(201,169,110,.35);background:#fbf8f3;padding:.95rem 1.15rem;font-size:1rem;box-shadow:inset 3px 0 0 var(--gold)}
+.cal-layout>aside{background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:18px;box-shadow:0 10px 26px #12241c14;padding:1.1rem 1.15rem 1.2rem}
+.cal-layout>aside h2{font-size:1.5rem;margin-bottom:.4rem}
+
+/* ---------- Booking upgrades (offer, live quote, next available, confirmation) ---------- */
+.intro-trust{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem .6rem}
+.intro-trust li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid rgba(201,169,110,.7);border-radius:999px;color:var(--warm-white);font-size:.86rem;letter-spacing:.01em;background:rgba(255,255,255,.05)}
+.intro-trust li:before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--gold);flex:0 0 auto}
+
+.offer-callout{max-width:640px;margin:0 0 1rem;padding:.95rem 1.1rem 1rem;border-radius:16px;background:linear-gradient(135deg,#12241c,#1e3a2f);color:var(--warm-white);border:1px solid var(--gold);box-shadow:0 12px 30px #12241c26;position:relative;overflow:hidden}
+.offer-callout:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.28),rgba(201,169,110,0) 70%)}
+.offer-kicker{margin:0 0 .3rem;color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.offer-title{margin:0;color:#fff;font-size:clamp(1.1rem,2.4vw,1.35rem);font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.offer-sub{margin:.3rem 0 0;color:rgba(251,248,243,.88);font-size:.92rem;line-height:1.4}
+
+.next-available{display:block;margin:.8rem 1rem 0;padding:.55rem 1rem;min-height:44px;border:1px solid var(--gold);border-radius:10px;background:#fbf3e2;color:var(--pine-deep);font:inherit;font-size:.92rem;font-weight:500;cursor:pointer}
+.next-available[hidden]{display:none}
+.next-available:hover{background:var(--gold)}
+
+.live-quote{margin:.9rem 1rem 0;padding:.9rem 1rem .8rem;border-radius:14px;background:var(--stone);border:1px solid rgba(201,169,110,.55)}
+.live-quote[hidden]{display:none}
+.lq-kicker{margin:0 0 .5rem;color:var(--gold-deep);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.lq-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.38rem 0;border-bottom:1px dashed rgba(30,58,47,.16);font-size:.98rem;color:var(--ink)}
+.lq-row span{min-width:0}
+.lq-row small{display:block;color:#4a564f;font-size:.8rem;line-height:1.3}
+.lq-row strong{white-space:nowrap;font-weight:600;color:var(--pine-deep)}
+.lq-deal strong{color:var(--pine)}
+.lq-saving{display:inline-block;margin:.45rem 0 .1rem;padding:.2rem .6rem;border-radius:999px;background:var(--gold);color:var(--pine-deep);font-size:.82rem;font-weight:500}
+.lq-total{border-top:2px solid var(--pine);border-bottom:0;margin-top:.2rem;padding-top:.55rem;font-size:1.1rem}
+.lq-deposit strong{color:var(--gold-deep)}
+.lq-note{margin:.45rem 0 0;font-size:.82rem;color:#4a564f;line-height:1.35}
+
+#cal-enquire.btn{display:inline-flex;width:calc(100% - 2rem);margin:0;background:var(--pine);color:var(--warm-white);border:1px solid var(--pine);border-radius:10px;padding:.2rem 1.1rem;min-height:48px;letter-spacing:.1em;box-shadow:inset 0 -2px 0 var(--gold)}
+#cal-enquire.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--pine-deep);box-shadow:none}
+#calendar>p:has(#cal-enquire){margin-top:.9rem}
+
+.rates-after-send{margin-top:1.1rem}
+#extra_note[hidden],label[for='extra_note'][hidden]{display:none}
+
+.form-success-branded{background:linear-gradient(180deg,#1e3a2f,#12241c);color:var(--warm-white);border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:18px;padding:1.5rem 1.25rem 1.5rem;box-shadow:0 16px 40px #12241c2e;max-width:36rem}
+.form-success-branded h2{color:#fff}
+.form-success-branded p{color:rgba(251,248,243,.92)}
+.form-success-branded .success-links a{border-radius:10px}
+.form-success-branded .success-links a.wa-send{background:transparent;color:var(--warm-white);border:1px solid var(--gold)}
+.form-success-branded .success-links a.wa-send:hover{background:var(--gold);color:var(--pine-deep)}
+.form-success-branded .success-links a:not(.wa-send){background:var(--gold);color:var(--pine-deep)}
+.form-success-branded :focus-visible{outline-color:var(--gold)}
+
+[hidden]{display:none!important}
+
+/* ================= Polish pass (19 Dec 2026) ================= */
+
+/* ---------- Filled pine-and-gold CTA buttons ---------- */
+main .btn:not(.btn-book):not(.book-cta-btn):not(#cal-enquire){
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  min-height:46px;padding:.55rem 1.35rem;border-radius:10px;
+  background:var(--pine);color:var(--warm-white);
+  border:1px solid rgba(201,169,110,.85);border-bottom:1px solid rgba(201,169,110,.85);
+  box-shadow:0 6px 16px #12241c1f;
+  letter-spacing:.14em;text-decoration:none;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+main .btn:not(.btn-book):not(.book-cta-btn):not(#cal-enquire):hover{background:var(--gold);color:var(--pine-deep);border-color:var(--gold);box-shadow:none}
+/* Buttons sitting on the dark pine intro band: gold fill so they stand out */
+.page-intro .btn:not(.btn-book){background:var(--gold);color:var(--pine-deep);border-color:var(--gold)}
+.page-intro .btn:not(.btn-book):hover{background:#fff;border-color:#fff;color:var(--pine)}
+main .btn-book:not(.site-header *){border:1px solid rgba(201,169,110,.75);border-radius:10px;padding:.55rem 1.3rem;min-height:46px;letter-spacing:.12em}
+.book-band .btn-book{border-color:rgba(201,169,110,.9)}
+
+/* ---------- Sleek dark-pine glass tiles (Lodge stats, Reviews scores) ---------- */
+.page-intro .glance{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.2rem}
+.page-intro .glance div{
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,169,110,.35);border-radius:10px;
+  box-shadow:none;padding:.6rem .7rem .65rem;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.page-intro .glance dt{color:var(--gold);font-size:.64rem;letter-spacing:.16em;font-weight:500}
+.page-intro .glance dd{color:var(--warm-white);font-size:1.2rem;font-weight:500;letter-spacing:-.01em;margin-top:.15rem}
+@media(min-width:801px){
+  .page-intro .glance{grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;max-width:960px}
+  .page-intro .glance div{padding:.7rem .85rem .75rem}
+}
+.page-intro .score-card,.page-intro .score-tiles li{
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,169,110,.35);box-shadow:none;color:var(--warm-white);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.page-intro .score-card{border-radius:12px}
+.page-intro .score-tiles li{border-radius:10px}
+.page-intro .score-num,.page-intro .score-tiles strong{color:#fff}
+.page-intro .score-meta{color:rgba(251,248,243,.82)}
+.page-intro .score-tag{color:var(--gold)}
+.page-intro .score-tiles span{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+@media(min-width:801px){
+  .page-intro .score-board{gap:.7rem}
+  .page-intro .score-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+}
+
+/* ---------- Warm cards on the stone canvas ---------- */
+.warm-grid{display:grid;grid-template-columns:1fr;gap:.8rem;margin:1.1rem 0 0;padding:0;list-style:none}
+@media(min-width:640px){.warm-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.warm-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.warm-grid.cols-4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.warm-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.warm-card{
+  position:relative;background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:16px;
+  padding:1.05rem 1.1rem 1.1rem;box-shadow:0 8px 22px #12241c0d;min-width:0;
+  display:flex;flex-direction:column;gap:.35rem}
+.warm-card:before{content:"";position:absolute;left:1.1rem;top:0;width:2.2rem;height:2px;background:var(--gold);border-radius:0 0 2px 2px}
+.warm-card h3,.warm-card .wc-title{margin:.15rem 0 0;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;color:var(--pine-deep);line-height:1.25}
+.warm-card p{margin:0;line-height:1.5}
+.warm-card .wc-kicker{margin:.1rem 0 0;color:var(--gold-deep);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.warm-card .wc-meta{color:var(--gold-deep);font-size:.86rem;font-weight:500;letter-spacing:.02em}
+.warm-card .wc-actions{margin-top:auto;padding-top:.55rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.warm-card a.wc-link{color:var(--pine);text-decoration:underline;text-decoration-color:rgba(201,169,110,.8);text-underline-offset:3px}
+.btn-small{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.4rem 1rem;border-radius:9px;
+  background:var(--pine);color:var(--warm-white)!important;border:1px solid rgba(201,169,110,.85);
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important;font-weight:500}
+.btn-small:hover{background:var(--gold);color:var(--pine-deep)!important;border-color:var(--gold)}
+.btn-small.is-outline{background:transparent;color:var(--pine)!important;border-color:var(--pine)}
+.btn-small.is-outline:hover{background:var(--pine);color:var(--warm-white)!important}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;margin:1.1rem 0 0}
+.cta-row .btn{margin-top:0}
+.soft-note{margin:1.2rem 0 0;padding:.75rem 1rem;border-left:2px solid var(--gold);background:rgba(255,255,255,.55);border-radius:0 10px 10px 0;color:#4a564f;font-size:.92rem}
+
+/* Feature cards with a photo on top */
+.warm-card.has-photo{padding:0;overflow:hidden}
+.warm-card.has-photo:before{display:none}
+.warm-card.has-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.warm-card.has-photo .wc-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+
+/* House rules card (FAQ) */
+.rules-card{background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:18px;padding:1.1rem 1.15rem 1.15rem;box-shadow:0 10px 26px #12241c0f;max-width:52rem}
+.rules-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.rules-card li{position:relative;padding:.6rem 0 .6rem 1.7rem;border-bottom:1px solid rgba(201,169,110,.22);line-height:1.45}
+.rules-card li:last-child{border-bottom:0}
+.rules-card li:before{content:"";position:absolute;left:.15rem;top:1.05rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.18)}
+.rules-card + p{margin-top:1rem}
+
+/* Guide: combined practical card */
+.guide-practical{background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:18px;padding:.4rem 1.15rem .6rem;box-shadow:0 10px 26px #12241c0f}
+.guide-practical .gp-item{padding:.85rem 0;border-bottom:1px solid rgba(201,169,110,.22)}
+.guide-practical .gp-item:last-child{border-bottom:0}
+.guide-practical h2{margin:0 0 .3rem;font-size:1.2rem}
+.guide-practical p{margin:0}
+
+/* Contact cards */
+.contact-cards{display:grid;gap:.7rem;margin:0 0 1rem;padding:0;list-style:none}
+.contact-card{display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:14px;padding:.85rem 1rem;box-shadow:0 8px 20px #12241c0d;text-decoration:none!important;color:var(--pine-deep)!important;min-height:64px;transition:border-color .15s ease,transform .15s ease}
+.contact-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.contact-card .cc-icon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:var(--gold)}
+.contact-card .cc-icon svg{width:21px;height:21px}
+.contact-card .cc-label{display:block;color:var(--gold-deep);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.contact-card .cc-value{display:block;font-size:1.08rem;font-weight:500;letter-spacing:-.01em;overflow-wrap:anywhere}
+.contact-social{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 1rem}
+.contact-social a{display:inline-flex;align-items:center;min-height:38px;padding:.3rem .9rem;border:1px solid rgba(201,169,110,.6);border-radius:999px;color:var(--pine);text-decoration:none;font-size:.9rem;background:#fff}
+
+/* Golf breakfast card: photo beside the text on wider screens */
+@media(min-width:700px){
+  .feature-wide{flex-direction:row;align-items:stretch}
+  .warm-card.feature-wide img{width:40%;aspect-ratio:auto;align-self:stretch;object-fit:cover}
+  .warm-card.feature-wide .wc-body{justify-content:center;padding:1.3rem 1.4rem}
+}
+.plan-eating{display:block;padding:.3rem 1.1rem .9rem}
+.plan-eating summary{margin-top:0}
