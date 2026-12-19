@@ -321,6 +321,24 @@
     .book-cta-btn { width: auto; min-width: 22rem; min-height: 60px; font-size: 1rem; }
   }
   </style>
+  <style>
+  /* Homepage hero: writing moved up into the sky so the whole lodge shows below it (19 Dec 2026).
+     Warm white text over a soft dark-pine top scrim that fades out before the lodge. */
+  .cine h1, .cine-sub, .cine .score, .cine .score a { color: #fbf8f3; text-shadow: 0 1px 2px rgba(10, 20, 15, .55), 0 2px 16px rgba(10, 20, 15, .45); }
+  @media (max-width: 899px) {
+    .cine { align-items: flex-start; }
+    .cine-copy { padding-top: calc(4.75rem + env(safe-area-inset-top)); padding-bottom: 0; }
+    .cine-copy:before { display: none; }
+    .cine-scrim { background: linear-gradient(180deg, rgba(16, 34, 27, .66) 0%, rgba(16, 34, 27, .52) 24%, rgba(16, 34, 27, .30) 38%, rgba(16, 34, 27, .08) 48%, rgba(16, 34, 27, 0) 56%); }
+  }
+  @media (max-width: 899px) and (max-height: 700px) {
+    .cine-copy { padding-top: calc(4.1rem + env(safe-area-inset-top)); }
+  }
+  @media (min-width: 900px) {
+    .cine-scrim { background: linear-gradient(180deg, rgba(16, 34, 27, .58) 0%, rgba(16, 34, 27, .40) 26%, rgba(16, 34, 27, .16) 46%, rgba(16, 34, 27, 0) 60%), linear-gradient(90deg, rgba(16, 34, 27, .30), rgba(16, 34, 27, .10) 46%, rgba(16, 34, 27, 0) 70%); }
+    .cine-copy:before { display: none; }
+  }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
