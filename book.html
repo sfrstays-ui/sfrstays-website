@@ -19,7 +19,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=greynote1"></script>
+  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=cake1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
   <link rel="stylesheet" href="./assets/brand-refresh.css?v=swipe1">
   <script src="./assets/egg.js" defer></script>
@@ -56,6 +56,18 @@
     setTimeout(function () { if (!done) { done = true; obs.disconnect(); go(); } }, 4000);
   })();
   </script>
+<style>
+.extra-row{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .45rem}
+.extra-row .extra{flex:0 1 auto}
+.extras .extra-row{border-bottom:1px solid var(--line)}
+.extras .extra-row .extra{border-bottom:0}
+@media(max-width:520px){.extra-row .extra-cake{margin-left:2.6rem;margin-top:-.35rem;padding-bottom:.55rem}}
+.extra-cake{display:inline-flex;align-items:center;gap:.3rem;font-size:.92em;text-decoration:none;color:inherit}
+.extra-cake span:not(.extra-cake-paren){text-decoration:underline;text-underline-offset:2px}
+.extra-cake picture{display:inline-flex}
+.extra-cake img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.extra-cake-paren{opacity:.75}
+</style>
 </head>
 <body class="book-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -175,10 +187,9 @@
             <legend>Little extras</legend>
             <p class="field-hint">We’ll confirm it by email, and nothing is added until you agree the price. <a href="#extras">See what’s included</a>.</p>
             <label class="extra"><input type="checkbox" name="extras" value="Celebration setup (price on request)"> Celebration setup (price on request)</label>
-            <label class="extra"><input type="checkbox" name="extras" value="Birthday cake from Tasty Cakes ABZ (price on request)"> Birthday cake from Tasty Cakes ABZ (price on request)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Full Scottish breakfast (£12 per person, min 2)"> Full Scottish breakfast (£12 per person, min 2)</label>
             <label class="extra"><input type="checkbox" name="extras" value="Stocked fridge (price on request)"> Stocked fridge (price on request)</label>
-            <label class="extra"><input type="checkbox" name="extras" value="Something else (details in message)"> Something else (details in message)</label>
+            <div class="extra-row"><label class="extra"><input type="checkbox" name="extras" value="Something else (details in message)"> Something else (details in message)</label> <a class="extra-cake" data-tasty-cakes href="https://www.instagram.com/tasty_cakes_abz/" target="_blank" rel="noopener" aria-label="Cakes by Tasty Cakes ABZ on Instagram"><span class="extra-cake-paren">(</span><picture><source type="image/webp" srcset="images/tasty-cakes-abz-logo.webp"><img src="images/tasty-cakes-abz-logo.jpg" alt="" width="26" height="26"></picture><span>Tasty Cakes ABZ</span><span class="extra-cake-paren">)</span></a></div>
             <label for="extra_note">Something else: details</label>
             <textarea id="extra_note" name="extra_note" rows="3" placeholder="A later check-out, help with tee times, or anything else"></textarea>
           </fieldset>
