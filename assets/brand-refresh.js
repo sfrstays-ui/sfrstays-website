@@ -1,7 +1,8 @@
 /* SFR Stays · booking upgrades preview (book.html & availability.html).
    Adds: live quote breakdown under the calendar, Winter Midweek 3-Night Deal, "Next available" jump,
    hides "Something else" details until ticked, moves rates below Send enquiry, and a branded
-   confirmation screen with an optional WhatsApp button (no automatic WhatsApp redirect). */
+   confirmation screen with an optional WhatsApp button (no automatic WhatsApp redirect).
+   Swipe left/right on the calendar grid changes month, same as the arrows. */
 (function () {
   "use strict";
   var DEAL_PRICE = 650, DEAL_NIGHTS = 3, DOG_FEE = 25, BREAKFAST_PP = 12;
@@ -267,6 +268,61 @@
     return [toIso(m[1]), toIso(m[2])];
   }
 
+  /* ---------- Swipe the calendar between months (touch) ---------- */
+  /* Swipe left = next month, swipe right = previous month, by pressing the same arrow buttons,
+     so the month limits and everything else behave exactly as the arrows do. */
+  function setupCalendarSwipe() {
+    var cal = document.getElementById("calendar");
+    var grid = document.getElementById("cal-grid");
+    if (!cal || !grid || cal.getAttribute("data-swipe") === "on") return;
+    cal.setAttribute("data-swipe", "on");
+    var MIN_DX = 45, MAX_MS = 1500;
+    var startX = 0, startY = 0, startT = 0, tracking = false, moved = false, suppressClick = false, suppressTimer = null;
+
+    function armSuppress() {
+      suppressClick = true;
+      clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(function () { suppressClick = false; }, 500);
+    }
+    grid.addEventListener("touchstart", function (e) {
+      suppressClick = false;
+      clearTimeout(suppressTimer);
+      if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+      var t = e.touches[0];
+      startX = t.clientX; startY = t.clientY; startT = Date.now();
+      tracking = true; moved = false;
+    }, { passive: true });
+    grid.addEventListener("touchmove", function (e) {
+      if (!tracking || !e.touches || !e.touches.length) return;
+      var t = e.touches[0];
+      if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) moved = true;
+    }, { passive: true });
+    grid.addEventListener("touchend", function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - startX, dy = t.clientY - startY;
+      if (!moved) return;                                   // a tap: leave it to the normal click
+      if (Math.abs(dx) >= MIN_DX && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - startT <= MAX_MS) {
+        armSuppress();
+        var btn = document.getElementById(dx < 0 ? "cal-next" : "cal-prev");
+        if (btn && !btn.disabled) btn.click();
+      } else if (Math.abs(dx) > 10) {
+        armSuppress();                                      // a drag that is not a clean swipe should not pick a date
+      }
+    }, { passive: true });
+    grid.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+    cal.addEventListener("click", function (e) {
+      if (!suppressClick) return;
+      if (!e.target || !e.target.closest || !e.target.closest("#cal-grid")) return;
+      suppressClick = false;
+      clearTimeout(suppressTimer);
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  }
+
   function init() {
     var cal = document.getElementById("calendar");
     var isBook = !!document.getElementById("enquiry-form");
@@ -308,5 +364,6 @@
       if (isBook) { setupExtraNote(); moveRates(); setupConfirmation(); }
     });
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarSwipe); else setupCalendarSwipe();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

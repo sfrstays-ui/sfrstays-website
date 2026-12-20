@@ -336,3 +336,6 @@ details.plan-eating[open] > summary{background:transparent}
 
 /* Space between "Choose your nights" and the winter offer card */
 #diary .book-primary > h2{margin-bottom:1.1rem}
+
+/* Let the calendar grid take horizontal swipes (change month) while vertical page scroll still works */
+#cal-grid{touch-action:pan-y pinch-zoom}
