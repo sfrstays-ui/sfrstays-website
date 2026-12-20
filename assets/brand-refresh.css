@@ -330,3 +330,6 @@ details:not(.footer-col) > summary:focus-visible{outline:2px solid #c9a96e;outli
 details.plan-eating > summary{background:transparent;border:0;box-shadow:none;padding-left:.15rem;padding-right:.15rem;margin:0}
 details.plan-eating[open] > summary{background:transparent}
 @media (hover:hover){details.plan-eating > summary:hover{background:transparent;box-shadow:none}}
+
+/* Hide the calendar status box when it has nothing to say */
+.cal-status:empty{display:none}
