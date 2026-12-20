@@ -47,6 +47,9 @@
   /* Winter Midweek Deal: January to March only. Sunday to Thursday night charged at the £240 winter rate. */
   function isWinterMidweek(s) { var d = dow(s), m = Number(s.slice(5, 7)); return m >= 1 && m <= 3 && d !== 5 && d !== 6 && rate(s) === 240; }
   function dealApplies(nights) { return nights.length === DEAL_NIGHTS && nights.every(isWinterMidweek); }
+  /* Minimum stay, mirroring the site (main bundle): 3 nights if any night is in August or over Christmas/New Year, otherwise 2. */
+  function minStay(nights) { return nights.some(function (n) { return n.slice(5, 7) === "08" || festive(n); }) ? 3 : 2; }
+  function minStayMsg(m) { return m >= 3 ? "Three nights is the minimum for these dates." : "Two nights is the minimum."; }
 
   function loadBooked() {
     return fetch(new URL("availability.json?v=" + Date.now(), document.baseURI), { cache: "no-store" })
@@ -96,6 +99,13 @@
     if (!box) return;
     if (!cin || !cout || cout <= cin) { box.hidden = true; box.innerHTML = ""; return; }
     var nights = nightsBetween(cin, cout);
+    var need = minStay(nights);
+    if (nights.length < need) {
+      // Below the minimum stay: show the minimum-stay message only, never a bookable price.
+      box.innerHTML = '<p class="lq-kicker">Your quote</p><p class="lq-note lq-minstay">' + minStayMsg(need) + ' Please choose a later departure date.</p>';
+      box.hidden = false;
+      return;
+    }
     var lodging = nights.reduce(function (a, n) { return a + rate(n); }, 0);
     var deal = dealApplies(nights);
     var rows = [];
@@ -120,6 +130,36 @@
     rows.push('<p class="lq-note">Estimate. We confirm your exact price by email.</p>');
     box.innerHTML = '<p class="lq-kicker">Your quote</p>' + rows.join("");
     box.hidden = false;
+  }
+
+  /* Older estimate line (main bundle) under the form / calendar: keep it to one price with the quote.
+     - When the Winter Midweek 3-Night Deal applies, show the £650 deal (plus any dog fee) instead of the standard £720.
+     - Below the minimum stay, show the minimum-stay message only, with no price. */
+  function syncEstimate(est, cin, cout, dogs) {
+    if (!est || est.hidden || !cin || !cout || cout <= cin) return;
+    var nights = nightsBetween(cin, cout);
+    if (!nights.length) return;
+    var text = est.querySelector("[data-estimate-text]"), note = est.querySelector("[data-estimate-note]");
+    if (!text) return;
+    var need = minStay(nights), want = null, hideNote = false;
+    if (nights.length < need) {
+      want = minStayMsg(need); hideNote = true;
+    } else if (dealApplies(nights)) {
+      var d = Math.max(0, Math.min(2, dogs || 0));
+      var dealTag = " · Winter Midweek 3-Night Deal";
+      var base = text.textContent;
+      if (base.slice(-dealTag.length) === dealTag) base = base.slice(0, -dealTag.length);
+      var m = base.match(/^(.*?, .*?): £[\d,.]+(.*)$/);
+      if (m) want = m[1] + ": " + money(DEAL_PRICE + d * DOG_FEE) + m[2] + dealTag;
+    }
+    if (want !== null && text.textContent !== want) text.textContent = want;
+    if (hideNote && note && !note.hidden) note.hidden = true;
+  }
+  function watchEstimate(est, getState) {
+    if (!est) return;
+    var run = function () { var st = getState(); syncEstimate(est, st[0], st[1], st[2]); };
+    new MutationObserver(run).observe(est, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    run();
   }
 
   function formDates() {
@@ -254,6 +294,11 @@
           });
           document.querySelectorAll("[name='pets'], [name='extras']").forEach(function (el) { el.addEventListener("change", refresh); });
           document.querySelectorAll("[data-step], [data-dog]").forEach(function (el) { el.addEventListener("click", function () { setTimeout(refresh, 0); }); });
+        }
+        if (isBook) {
+          watchEstimate(document.getElementById("price-estimate"), function () { var d = formDates(); return [d[0], d[1], dogCount()]; });
+        } else {
+          watchEstimate(document.getElementById("stay-estimate"), function () { var d = availDates(); return [d[0], d[1], 0]; });
         }
         var grid = document.getElementById("cal-grid");
         if (grid) new MutationObserver(function () { setTimeout(refresh, 0); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
