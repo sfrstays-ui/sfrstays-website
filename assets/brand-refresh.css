@@ -333,3 +333,6 @@ details.plan-eating[open] > summary{background:transparent}
 
 /* Hide the calendar status box when it has nothing to say */
 .cal-status:empty{display:none}
+
+/* Space between "Choose your nights" and the winter offer card */
+#diary .book-primary > h2{margin-bottom:1.1rem}
