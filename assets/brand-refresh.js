@@ -226,10 +226,11 @@
       if (on && focus) note.focus({ preventScroll: true });
     }
     box.addEventListener("change", function () { sync(box.checked); });
-    document.querySelectorAll("[data-extra-key='something-else']").forEach(function (b) {
+    document.querySelectorAll("[data-extra-key='something-else'], [data-extra-key='birthday-cake']").forEach(function (b) {
       b.addEventListener("click", function () { box.checked = true; setTimeout(function () { sync(false); }, 0); });
     });
     sync(false);
+    setTimeout(function () { sync(false); }, 0);
   }
 
   /* ---------- Move rates below Send enquiry ---------- */
@@ -253,7 +254,33 @@
       if (ps[0]) ps[0].textContent = "We'll be right back to you with your confirmed quote and simple bank-transfer payment details.";
       if (ps[1]) ps[1].textContent = "Your dates are only confirmed once full payment is received. If you'd like, you can also send the same enquiry on WhatsApp.";
       var wa = s.querySelector(".wa-send"); if (wa) { wa.textContent = "Also send on WhatsApp (optional)"; wa.target = "_blank"; }
+      if (!s.querySelector(".success-social")) {
+        var social = document.createElement("p");
+        social.className = "success-social";
+        social.append("Follow us ");
+        function socialLink(href, label, path) {
+          var a = document.createElement("a");
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.setAttribute("aria-label", label);
+          if (label === "Instagram") {
+            a.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>' + label + '</span>';
+          } else {
+            a.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="' + path + '"/></svg><span>' + label + '</span>';
+          }
+          return a;
+        }
+        social.append(
+          socialLink("https://www.instagram.com/sfr_stays/", "Instagram", "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5.2A3.8 3.8 0 1 0 15.8 12 3.8 3.8 0 0 0 12 8.2z"),
+          socialLink("https://www.facebook.com/people/SFR-Stays/61594440633052/", "Facebook", "M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z")
+        );
+        var links = s.querySelector(".success-links");
+        if (links) links.insertAdjacentElement("beforebegin", social);
+        else s.append(social);
+      }
       s.classList.add("form-success-branded");
+      s.scrollIntoView({behavior:"smooth", block:"center"});
     }
     new MutationObserver(function () {
       var s = host.querySelector(".form-success"); if (s) dress(s);

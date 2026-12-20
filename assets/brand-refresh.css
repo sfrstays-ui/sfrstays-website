@@ -339,3 +339,11 @@ details.plan-eating[open] > summary{background:transparent}
 
 /* Let the calendar grid take horizontal swipes (change month) while vertical page scroll still works */
 #cal-grid{touch-action:pan-y pinch-zoom}
+
+.form-success-branded .success-social{margin:1rem 0 .2rem}
+.form-success-branded .success-social a{color:var(--gold);text-decoration:underline}
+
+.form-success-branded .success-social{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:1rem 0 .4rem}
+.form-success-branded .success-social a{display:inline-flex;align-items:center;gap:.4rem;color:var(--gold);text-decoration:none;border:1px solid rgba(201,169,110,.7);border-radius:999px;padding:.35rem .75rem;min-height:40px}
+
+.form-success-branded .success-social a{padding:.32rem .62rem;font-size:.95rem}
