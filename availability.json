@@ -26,6 +26,8 @@
     "2027-02-13",
     "2027-02-26",
     "2027-02-27",
+    "2027-03-26",
+    "2027-03-27",
     "2027-04-12",
     "2027-04-13",
     "2027-04-14",
@@ -55,6 +57,6 @@
     "2027-10-02"
   ],
   "openFrom": "2026-12-17",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "_help": "booked lists nights that cannot be booked online. December 2026 is open on the website from 17 Dec 2026; only booked December nights are listed. Check-out days stay open."
 }
