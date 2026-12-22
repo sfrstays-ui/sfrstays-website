@@ -431,6 +431,14 @@
     .home-voices-link .btn,.home-cta .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55rem 1.35rem;border-radius:10px;background:#1e3a2f;color:#fbf8f3;border:1px solid rgba(201,169,110,.85);box-shadow:0 6px 16px #12241c1f;letter-spacing:.14em;text-decoration:none;transition:background .15s ease,color .15s ease}
     .home-voices-link .btn:hover,.home-cta .btn:hover{background:#c9a96e;color:#12241c;border-color:#c9a96e;box-shadow:none}
   </style>
+  <style>
+  /* Homepage opening photo on PC: the portrait frosty-lodge photo was framed at 42% down, so wide desktop screens
+     showed only the birch trees and sky with the roof at the bottom edge. 65% brings the whole lodge into view,
+     with the headline and button still in the sky above the roof (22 Dec 2026). Mobile framing is unchanged. */
+  @media (min-width: 900px) {
+    .cine-media picture img.cine-cover { object-position: center 65%; }
+  }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
