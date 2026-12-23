@@ -20,10 +20,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=flat270"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4">
-  <link rel="stylesheet" href="./assets/brand-refresh.css?v=swipe1">
+  <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix1">
+  <link rel="stylesheet" href="./assets/brand-refresh.css?v=swipe1fix1">
   <script src="./assets/egg.js" defer></script>
-  <script src="./assets/brand-refresh.js?v=flat270pay1" defer></script>
+  <script src="./assets/brand-refresh.js?v=flat270pay1fix1" defer></script>
   <style>
   /* Today marker on the availability calendar (pine ring with a gold halo) */
   #calendar, #diary { scroll-margin-top: 5rem; }
@@ -64,7 +64,9 @@
   </header>
   <section class="section">
     <div class="wrap cal-layout">
-      <div>
+      <div class="cal-col">
+      <div class="offer-callout" aria-label="Winter offer"><p class="offer-kicker">Winter offer · book direct</p><p class="offer-title">Winter Midweek Escape: £255 a night, Sunday to Thursday, January to March, two nights or more</p><p class="offer-sub">Save £15 a night on direct bookings. Cleaning included.</p></div>
+        <div class="cal-card">
         <p id="cal-status" class="cal-status" role="status">Checking the calendar…</p>
         <div id="calendar">
           <div class="cal-toolbar">
@@ -87,6 +89,7 @@
             <p class="price-estimate-note" data-estimate-note hidden></p>
           </div>
           <p><a id="cal-enquire" class="btn" href="book.html#enquiry" hidden>Enquire for these dates</a></p>
+        </div>
         </div>
       </div>
       <aside>
@@ -114,6 +117,7 @@
             <a href="book.html#extras">Little extras</a>
             <a href="reviews.html">Reviews</a>
             <a href="book.html#enquiry">Book direct</a>
+            <a href="availability.html">Check availability</a>
           </div>
         </details>
         <details class="footer-col" open>

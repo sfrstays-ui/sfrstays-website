@@ -45,3 +45,6 @@
 .header-tools .btn-book{padding-inline:.5rem;font-size:.62rem;letter-spacing:.04em;min-height:32px}
 .nav-toggle{width:34px;min-width:34px;height:34px;min-height:34px}
 }
+
+/* 23 Dec 2026: responsive pictures keep the layout of the image inside them */
+picture:has(> img){display:contents}

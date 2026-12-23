@@ -117,8 +117,8 @@ input,select,textarea,.date-face{border-radius:8px}
 }
 
 /* availability.html has no .cal-panel wrapper: card the calendar column itself */
-.cal-layout>div:has(>#calendar){background:#fff;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 18px 44px #12241c1f;overflow:hidden;max-width:640px}
-.cal-layout>div:has(>#calendar)>.cal-status{margin:0;border-left:0;border-bottom:1px solid rgba(201,169,110,.35);background:#fbf8f3;padding:.95rem 1.15rem;font-size:1rem;box-shadow:inset 3px 0 0 var(--gold)}
+.cal-layout :is(div:has(>#calendar), .cal-card){background:#fff;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 18px 44px #12241c1f;overflow:hidden;max-width:640px}
+.cal-layout :is(div:has(>#calendar), .cal-card)>.cal-status{margin:0;border-left:0;border-bottom:1px solid rgba(201,169,110,.35);background:#fbf8f3;padding:.95rem 1.15rem;font-size:1rem;box-shadow:inset 3px 0 0 var(--gold)}
 .cal-layout>aside{background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:18px;box-shadow:0 10px 26px #12241c14;padding:1.1rem 1.15rem 1.2rem}
 .cal-layout>aside h2{font-size:1.5rem;margin-bottom:.4rem}
 
@@ -347,3 +347,13 @@ details.plan-eating[open] > summary{background:transparent}
 .form-success-branded .success-social a{display:inline-flex;align-items:center;gap:.4rem;color:var(--gold);text-decoration:none;border:1px solid rgba(201,169,110,.7);border-radius:999px;padding:.35rem .75rem;min-height:40px}
 
 .form-success-branded .success-social a{padding:.32rem .62rem;font-size:.95rem}
+
+/* 23 Dec 2026 fixes: offer card is in the HTML; availability calendar keeps the wide column */
+.cal-layout>div.cal-col{display:block;max-width:none;background:transparent;border:0;box-shadow:none;overflow:visible;min-width:0}
+.cal-layout>div.cal-col>.offer-callout{margin-bottom:1rem}
+.cal-layout .cal-col>.cal-card{background:#fff;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 18px 44px #12241c1f;overflow:hidden;max-width:640px}
+/* Reserve space for the calendar before its days are drawn, so the page does not jump while it loads */
+#cal-grid{min-height:258px}
+@media (max-width:379px){#cal-grid{min-height:237px}}
+@media (min-width:720px){#cal-grid{min-height:465px}}
+picture:has(> img){display:contents}

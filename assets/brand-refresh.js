@@ -169,6 +169,68 @@
     run();
   }
 
+  /* ---------- Typed dates that include a booked night (23 Dec 2026) ----------
+     Show the booked warning and no price straight away, not only when Send is pressed.
+     Leaving on the morning another guest arrives is still fine: only the nights between
+     arrival and departure are checked. */
+  var MSG_ARR_BOOKED = "That arrival date is booked. Please choose another date.";
+  var MSG_RANGE_BOOKED = "Those dates include a booked night. Please choose other dates.";
+  function typedBookedState() {
+    var d = formDates(), cin = d[0], cout = d[1];
+    if (!booked || !cin) return { arr: false, range: false };
+    if (booked.has(cin)) return { arr: true, range: false };
+    if (cout && cout > cin && nightsBetween(cin, cout).some(function (n) { return booked.has(n); })) return { arr: false, range: true };
+    return { arr: false, range: false };
+  }
+  function setBookedError(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (msg) {
+      if (el.textContent !== msg) el.textContent = msg;
+      if (el.hidden) el.hidden = false;
+      el.setAttribute("data-sfr-booked", "1");
+    } else if (el.getAttribute("data-sfr-booked") === "1") {
+      el.removeAttribute("data-sfr-booked");
+      if (el.textContent === MSG_ARR_BOOKED || el.textContent === MSG_RANGE_BOOKED) { el.textContent = ""; el.hidden = true; }
+    }
+  }
+  function applyTypedBooked() {
+    var st = typedBookedState();
+    setBookedError("check_in-error", st.arr ? MSG_ARR_BOOKED : "");
+    setBookedError("check_out-error", st.range ? MSG_RANGE_BOOKED : "");
+    if (!(st.arr || st.range)) return;
+    var est = document.getElementById("price-estimate");
+    if (est && !est.hidden) est.hidden = true;
+    var lq = document.getElementById("live-quote");
+    if (lq && !lq.hidden) lq.hidden = true;
+  }
+  function setupTypedBooked() {
+    var a = document.getElementById("check_in"), b = document.getElementById("check_out");
+    if (!a || !b) return;
+    ["input", "change", "blur"].forEach(function (ev) {
+      a.addEventListener(ev, function () { setTimeout(applyTypedBooked, 0); });
+      b.addEventListener(ev, function () { setTimeout(applyTypedBooked, 0); });
+    });
+    document.querySelectorAll("[name='pets'], [name='dogs'], [name='extras'], [data-step], [data-dog]").forEach(function (el) {
+      el.addEventListener("change", function () { setTimeout(applyTypedBooked, 0); });
+      el.addEventListener("click", function () { setTimeout(applyTypedBooked, 0); });
+    });
+    // The site's own code rewrites the estimate and errors after calendar taps or validation; re-apply after it.
+    var watch = function (el) {
+      if (!el) return;
+      new MutationObserver(function () { applyTypedBooked(); }).observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    };
+    watch(document.getElementById("price-estimate"));
+    watch(document.getElementById("check_in-error"));
+    watch(document.getElementById("check_out-error"));
+    var grid = document.getElementById("cal-grid");
+    if (grid) grid.addEventListener("click", function () { setTimeout(applyTypedBooked, 0); });
+    var form = document.getElementById("enquiry-form");
+    if (form) form.addEventListener("submit", function () { setTimeout(applyTypedBooked, 0); }, true);
+    applyTypedBooked();
+    setTimeout(applyTypedBooked, 500);
+  }
+
   function formDates() {
     var a = document.getElementById("check_in"), b = document.getElementById("check_out");
     return [a ? a.value : "", b ? b.value : ""];
@@ -420,8 +482,13 @@
       if (cal) {
         var anchor = document.querySelector(".cal-panel") || cal.closest(".cal-layout > div") || cal.parentElement;
         var host = anchor.parentElement;
-        var offer = offerCallout();
-        anchor.insertAdjacentElement("beforebegin", offer);
+        // The offer card is now in the page HTML (book.html, availability.html) so it paints straight away
+        // and the layout does not jump. Only build it here if the page does not already have one.
+        if (!document.querySelector(".offer-callout")) {
+          var offer = offerCallout();
+          if (anchor.parentElement && anchor.parentElement.classList.contains("cal-layout")) anchor.insertAdjacentElement("afterbegin", offer);
+          else anchor.insertAdjacentElement("beforebegin", offer);
+        }
         var box = quoteBox("live-quote");
         var enqP = document.getElementById("cal-enquire");
         if (enqP && enqP.parentElement) enqP.parentElement.insertAdjacentElement("afterend", box);
@@ -433,6 +500,7 @@
             d = availDates();
           }
           renderQuote(box, d[0], d[1], { form: isBook });
+          if (isBook) applyTypedBooked();
         };
         if (isBook) {
           ["check_in", "check_out", "guests", "dogs"].forEach(function (id) {
@@ -451,7 +519,7 @@
         refresh();
         setupNextAvailable();
       }
-      if (isBook) { setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); }
+      if (isBook) { setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); setupTypedBooked(); }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarSwipe); else setupCalendarSwipe();
