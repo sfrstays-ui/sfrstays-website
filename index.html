@@ -443,6 +443,28 @@
   @media (min-width: 900px) {
     .cine-media picture img.cine-cover { object-position: center 65%; }
   }
+
+  /* Homepage spacing and floating booking button (Steve, 23 Dec 2026) */
+  /* Photo grid: generous, even space above and below, and slightly wider gaps between the photos */
+  .home-photos { padding: 2.25rem 0 1.25rem; }
+  .home-photos .ig-grid { gap: .65rem; }
+  @media (min-width: 800px) {
+    .home-photos { padding: 2.75rem 0 1.75rem; }
+    .home-photos .ig-grid { gap: .8rem; }
+  }
+  /* Reviews section: "Read our guest reviews" centred, with a clear gap under the last review */
+  .home-voices-link { margin: 1.75rem 0 0; text-align: center; }
+  /* Floating "Check Availability & Prices": it sits inside .cine-copy (z-index 1), so later text with its own
+     z-index 1 (card captions .scene-copy, review cards) painted on top of it. Lift the hero's stacking level
+     above that content but below the header (z-index 40). */
+  .cine { z-index: 30; }
+  /* Hide the floating button while "Book direct with us" or the footer is on screen, and fade it instead of jumping */
+  @media (max-width: 899px) {
+    .book-cta-slot { transition: opacity .22s ease, visibility 0s linear 0s; }
+    .book-cta-slot.is-away { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease, visibility 0s linear .22s; }
+    .book-cta-slot.is-away .book-cta-btn { pointer-events: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .book-cta-slot, .book-cta-slot.is-away { transition: none; } }
   </style>
 </head>
 <body>
@@ -626,6 +648,28 @@
     
     <a class="dock-icon" data-dock="email" href="mailto:sfrstaysltd@gmail.com" aria-label="Email us"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.5 6.2h17v11.6h-17V6.2zm1.5 1.4v.3l7 4.4 7-4.4v-.3H5zm13.5 8.8V9.4l-6.3 4a1.2 1.2 0 0 1-1.4 0l-6.3-4v7H18.5z"/></svg></a>
   </aside>
+<script>
+  /* Floating booking button on phones: hide it while the "Book direct with us" section or the footer is on screen (23 Dec 2026) */
+  (function () {
+    var slot = document.querySelector(".book-cta-slot");
+    var targets = [document.querySelector(".home-cta"), document.querySelector(".site-footer")].filter(Boolean);
+    if (!slot || !targets.length) return;
+    var phone = window.matchMedia("(max-width: 899px)");
+    function update() {
+      var limit = window.innerHeight || document.documentElement.clientHeight;
+      var away = phone.matches && targets.some(function (t) { return t.getBoundingClientRect().top < limit; });
+      slot.classList.toggle("is-away", away);
+      if (away) slot.setAttribute("aria-hidden", "true"); else slot.removeAttribute("aria-hidden");
+      slot.querySelectorAll("a").forEach(function (a) { if (away) a.setAttribute("tabindex", "-1"); else a.removeAttribute("tabindex"); });
+    }
+    var queued = false;
+    function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    update();
+  })();
+  </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4b6d95b648234f01a3fe30626421853d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
