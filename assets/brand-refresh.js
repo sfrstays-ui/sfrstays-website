@@ -5,7 +5,7 @@
    Swipe left/right on the calendar grid changes month, same as the arrows. */
 (function () {
   "use strict";
-  var DEAL_PRICE = 650, DEAL_NIGHTS = 3, DOG_FEE = 25, BREAKFAST_PP = 12;
+  var DEAL_PRICE = 650, DEAL_NIGHTS = 3, DOG_FEE = 25, BREAKFAST_PP = 12, BALANCE_DAYS = 42;
 
   function iso(d) { return d.toISOString().slice(0, 10); }
   function parse(s) { var p = s.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
@@ -126,8 +126,19 @@
       if (ex.por.length) rows.push('<p class="lq-note">Price on request, confirmed by email: ' + ex.por.join(", ") + '.</p>');
     }
     rows.push('<div class="lq-row lq-total"><span>Total <small>cleaning included</small></span><strong>' + money(total) + '</strong></div>');
-    rows.push('<div class="lq-row lq-payfull"><span>Pay in full <small>by bank transfer (BACS) within 24 hours, to confirm</small></span><strong>' + money(total) + '</strong></div>');
-    rows.push('<p class="lq-note">Your dates are only locked in once full payment lands, and release automatically after 24 hours if unpaid.</p>');
+    // Payment: 25% by bank transfer within 48 hours of our quote books the dates; balance due six weeks
+    // (42 days) before arrival. Stays arriving within six weeks of today are paid in full to book.
+    var balanceDue = addDays(cin, -BALANCE_DAYS);
+    if (cin <= addDays(today(), BALANCE_DAYS)) {
+      rows.push('<div class="lq-row lq-payfull"><span>Pay in full to book <small>by bank transfer (BACS) within 48 hours of our quote, and before arrival</small></span><strong>' + money(total) + '</strong></div>');
+      rows.push('<p class="lq-note">As your stay starts within six weeks, it is paid in full to book. If it isn\'t paid within 48 hours of our quote, the dates are released.</p>');
+    } else {
+      var toBook = Math.round(total * 25) / 100;
+      var balance = Math.round((total - toBook) * 100) / 100;
+      rows.push('<div class="lq-row lq-payfull"><span>25% to book <small>by bank transfer (BACS) within 48 hours of our quote</small></span><strong>' + money(toBook) + '</strong></div>');
+      rows.push('<div class="lq-row lq-balance"><span>Balance <small>due by ' + longDate(balanceDue) + ', six weeks before arrival</small></span><strong>' + money(balance) + '</strong></div>');
+      rows.push('<p class="lq-note">If the 25% isn\'t paid within 48 hours of our quote, the dates are released.</p>');
+    }
     rows.push('<p class="lq-note">Estimate. We confirm your exact price by email.</p>');
     box.innerHTML = '<p class="lq-kicker">Your quote</p>' + rows.join("");
     box.hidden = false;
@@ -242,6 +253,63 @@
     rates.classList.add("rates-after-send");
   }
 
+  /* ---------- How did you hear about us? ----------
+     The enquiry email is sent as JSON built by the main bundle from a fixed list of fields, and the
+     WhatsApp version is built the same way, so the answer is added here: to the FormSubmit request
+     body, and to any WhatsApp or email link made from the form. */
+  var heardAnswer = "";
+  function readHeard() {
+    var sel = document.getElementById("heard_about");
+    return sel ? String(sel.value || "").trim() : "";
+  }
+  function withHeard(text) {
+    if (!heardAnswer || !text || text.indexOf("How did you hear about us:") !== -1) return text;
+    var line = "How did you hear about us: " + heardAnswer;
+    if (/\nMessage: /.test(text)) return text.replace(/\nMessage: /, "\n" + line + "\nMessage: ");
+    if (/\n\n/.test(text) && /^Name: /.test(text)) return text.replace(/\n\n/, "\n" + line + "\n\n");
+    return text + "\n" + line;
+  }
+  function patchLinks(root) {
+    if (!heardAnswer || !root || !root.querySelectorAll) return;
+    var links = [].slice.call(root.querySelectorAll("a[href^='https://wa.me/'], a[href^='mailto:']"));
+    if (root.matches && root.matches("a[href^='https://wa.me/'], a[href^='mailto:']")) links.push(root);
+    links.forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        var key = u.protocol === "mailto:" ? "body" : "text";
+        var t = u.searchParams.get(key);
+        if (!t || !/I'd like to book Tigh na Beinn|^Name: /.test(t)) return;
+        var nt = withHeard(t);
+        if (nt !== t) { u.searchParams.set(key, nt); a.href = u.toString(); }
+      } catch (e) {}
+    });
+  }
+  function setupHeardAbout() {
+    var form = document.getElementById("enquiry-form");
+    if (!form || typeof window.fetch !== "function") return;
+    form.addEventListener("submit", function () { heardAnswer = readHeard(); }, true);
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === "string" ? input : (input && input.url) || "";
+        if (url.indexOf("formsubmit.co") !== -1 && init && typeof init.body === "string") {
+          var answer = readHeard() || heardAnswer;
+          var body = JSON.parse(init.body);
+          if (body && typeof body === "object" && !Array.isArray(body)) {
+            body["How did you hear about us"] = answer || "Not given";
+            init = Object.assign({}, init, { body: JSON.stringify(body) });
+          }
+        }
+      } catch (e) {}
+      return nativeFetch.call(this, input, init);
+    };
+    var host = document.getElementById("enquiry") || document.body;
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) patchLinks(n); }); });
+      patchLinks(document);
+    }).observe(host.parentElement || host, { childList: true, subtree: true });
+  }
+
   /* ---------- Confirmation screen ---------- */
   function setupConfirmation() {
     var host = document.getElementById("enquiry");
@@ -252,7 +320,7 @@
       var h2 = s.querySelector("h2"); if (h2) h2.textContent = "Thank you — we've got your enquiry!";
       var ps = s.querySelectorAll("p");
       if (ps[0]) ps[0].textContent = "We'll be right back to you with your confirmed quote and simple bank-transfer payment details.";
-      if (ps[1]) ps[1].textContent = "Your dates are only confirmed once full payment is received. If you'd like, you can also send the same enquiry on WhatsApp.";
+      if (ps[1]) ps[1].textContent = "Your dates are booked once we receive 25% by bank transfer, or the full amount if your stay starts within six weeks. If you'd like, you can also send the same enquiry on WhatsApp.";
       var wa = s.querySelector(".wa-send"); if (wa) { wa.textContent = "Also send on WhatsApp (optional)"; wa.target = "_blank"; }
       if (!s.querySelector(".success-social")) {
         var social = document.createElement("p");
@@ -388,7 +456,7 @@
         refresh();
         setupNextAvailable();
       }
-      if (isBook) { setupExtraNote(); moveRates(); setupConfirmation(); }
+      if (isBook) { setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarSwipe); else setupCalendarSwipe();
