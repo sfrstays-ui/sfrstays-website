@@ -1,11 +1,11 @@
 /* SFR Stays · booking upgrades preview (book.html & availability.html).
-   Adds: live quote breakdown under the calendar, Winter Midweek 3-Night Deal, "Next available" jump,
+   Adds: live quote breakdown under the calendar, Winter Midweek Deal (£255 a night, 2 nights or more), "Next available" jump,
    hides "Something else" details until ticked, moves rates below Send enquiry, and a branded
    confirmation screen with an optional WhatsApp button (no automatic WhatsApp redirect).
    Swipe left/right on the calendar grid changes month, same as the arrows. */
 (function () {
   "use strict";
-  var DEAL_PRICE = 650, DEAL_NIGHTS = 3, DOG_FEE = 25, BREAKFAST_PP = 12, BALANCE_DAYS = 42;
+  var DEAL_NIGHTLY = 255, DOG_FEE = 25, BREAKFAST_PP = 12, BALANCE_DAYS = 42;
 
   function iso(d) { return d.toISOString().slice(0, 10); }
   function parse(s) { var p = s.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
@@ -35,19 +35,15 @@
     var t = today(); return s >= t && s <= addDays(t, 7);
   }
   function rate(s) {
-    if (s.slice(5) === "12-31") return 405;
-    if (braemar(s)) return 405;
-    if (offshore(s)) return 378;
-    var d = dow(s), wknd = d === 5 || d === 6;
-    if (festive(s)) return wknd ? 342 : 315;
-    var m = Number(s.slice(5, 7));
-    if (m === 7 || m === 8) return wknd ? 355 : 325;
-    if (m >= 4 && m <= 10) return wknd ? 324 : 297;
-    return wknd ? 285 : lastMinute(s) ? 220 : 240;
+    /* Flat direct prices all year (23 Dec 2026): £270 Sunday to Thursday, £297 Friday and Saturday. */
+    var d = dow(s);
+    return d === 5 || d === 6 ? 297 : 270;
   }
-  /* Winter Midweek Deal: January to March only. Sunday to Thursday night charged at the £240 winter rate. */
-  function isWinterMidweek(s) { var d = dow(s), m = Number(s.slice(5, 7)); return m >= 1 && m <= 3 && d !== 5 && d !== 6 && rate(s) === 240; }
-  function dealApplies(nights) { return nights.length === DEAL_NIGHTS && nights.every(isWinterMidweek); }
+  /* Winter Midweek Deal (23 Dec 2026): £255 a night for stays of 2 or more nights where every night is Sunday to Thursday
+     and in January to March (2 nights £510, 3 nights £765, 4 nights £1,020, 5 nights £1,275). Saving £15 a night against £270.
+     Any Friday or Saturday night, or any night outside January to March, means normal prices. */
+  function isWinterMidweek(s) { var d = dow(s), m = Number(s.slice(5, 7)); return m >= 1 && m <= 3 && d !== 5 && d !== 6; }
+  function dealPrice(nights) { return nights.length >= 2 && nights.every(isWinterMidweek) ? DEAL_NIGHTLY * nights.length : 0; }
   /* Minimum stay, mirroring the site (main bundle): 3 nights if any night is in August or over Christmas/New Year, otherwise 2. */
   function minStay(nights) { return nights.some(function (n) { return n.slice(5, 7) === "08" || festive(n); }) ? 3 : 2; }
   function minStayMsg(m) { return m >= 3 ? "Three nights is the minimum for these dates." : "Two nights is the minimum."; }
@@ -65,8 +61,8 @@
     el.className = "offer-callout";
     el.setAttribute("aria-label", "Winter offer");
     el.innerHTML = '<p class="offer-kicker">Winter offer · book direct</p>' +
-      '<p class="offer-title">Winter Midweek Escape: 3 nights (Sun–Thu) for £650</p>' +
-      '<p class="offer-sub">Save £70 on direct bookings. January to March, Sunday to Thursday nights.</p>';
+      '<p class="offer-title">Winter Midweek Escape: £255 a night, Sunday to Thursday, January to March, two nights or more</p>' +
+      '<p class="offer-sub">Save £15 a night on direct bookings. Cleaning included.</p>';
     return el;
   }
 
@@ -108,12 +104,12 @@
       return;
     }
     var lodging = nights.reduce(function (a, n) { return a + rate(n); }, 0);
-    var deal = dealApplies(nights);
+    var deal = dealPrice(nights);
     var rows = [];
     if (deal) {
-      rows.push('<div class="lq-row lq-deal"><span>Winter Midweek 3-Night Deal <small>3 nights, Sun–Thu · was ' + money(lodging) + '</small></span><strong>' + money(DEAL_PRICE) + '</strong></div>');
-      rows.push('<p class="lq-saving">Saving £' + (lodging - DEAL_PRICE) + ' on direct bookings</p>');
-      lodging = DEAL_PRICE;
+      rows.push('<div class="lq-row lq-deal"><span>Winter Midweek Deal <small>' + nights.length + ' nights at £255, Sun–Thu · was ' + money(lodging) + '</small></span><strong>' + money(deal) + '</strong></div>');
+      rows.push('<p class="lq-saving">Saving £' + (lodging - deal) + ' on direct bookings</p>');
+      lodging = deal;
     } else {
       rows.push('<div class="lq-row"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + '</small></span><strong>' + money(lodging) + '</strong></div>');
     }
@@ -145,7 +141,7 @@
   }
 
   /* Older estimate line (main bundle) under the form / calendar: keep it to one price with the quote.
-     - When the Winter Midweek 3-Night Deal applies, show the £650 deal (plus any dog fee) instead of the standard £720.
+     - When a Winter Midweek Deal applies, show the deal price (£255 a night, plus any dog fee) instead of the normal price.
      - Below the minimum stay, show the minimum-stay message only, with no price. */
   function syncEstimate(est, cin, cout, dogs) {
     if (!est || est.hidden || !cin || !cout || cout <= cin) return;
@@ -156,13 +152,12 @@
     var need = minStay(nights), want = null, hideNote = false;
     if (nights.length < need) {
       want = minStayMsg(need); hideNote = true;
-    } else if (dealApplies(nights)) {
+    } else if (dealPrice(nights)) {
       var d = Math.max(0, Math.min(2, dogs || 0));
-      var dealTag = " · Winter Midweek 3-Night Deal";
-      var base = text.textContent;
-      if (base.slice(-dealTag.length) === dealTag) base = base.slice(0, -dealTag.length);
+      var dealTag = " · Winter Midweek Deal";
+      var base = text.textContent.replace(/ · Winter Midweek Deal$/, "");
       var m = base.match(/^(.*?, .*?): £[\d,.]+(.*)$/);
-      if (m) want = m[1] + ": " + money(DEAL_PRICE + d * DOG_FEE) + m[2] + dealTag;
+      if (m) want = m[1] + ": " + money(dealPrice(nights) + d * DOG_FEE) + m[2] + dealTag;
     }
     if (want !== null && text.textContent !== want) text.textContent = want;
     if (hideNote && note && !note.hidden) note.hidden = true;
