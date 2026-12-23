@@ -465,6 +465,14 @@
     .book-cta-slot.is-away .book-cta-btn { pointer-events: none; }
   }
   @media (prefers-reduced-motion: reduce) { .book-cta-slot, .book-cta-slot.is-away { transition: none; } }
+  /* Homepage section titles "Gallery" and "Explore your stay": same look as "Book direct with us" (Steve, 23 Dec 2026).
+     Clear space above each title, a smaller gap between the title and its pictures. */
+  .home-title { margin: 0 0 1.1rem; text-align: center; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--ink); }
+  .home-title-cards { margin-top: 0; }
+  .home-photos { padding-bottom: 2.25rem; }
+  @media (min-width: 800px) { .home-title { margin-bottom: 1.35rem; } .home-photos { padding-bottom: 2.75rem; } }
+  /* "From £270 a night, cleaning included" centred above the review cards (Steve, 23 Dec 2026) */
+  .home-rates { text-align: center; }
   </style>
 </head>
 <body>
@@ -535,6 +543,7 @@
 
     <section class="home-photos" aria-label="A few photographs of the lodge">
       <div class="wrap">
+        <h2 class="home-title">Gallery</h2>
         <div class="ig-grid">
           <a href="lodge.html#gallery"><picture><source type="image/webp" srcset="images/lodge/lodge-61-480.webp 480w, images/lodge/lodge-61-640.webp 640w, images/lodge/lodge-61-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-61-480.jpg 480w, images/lodge/lodge-61-640.jpg 640w, images/lodge/lodge-61-800.jpg 800w" src="images/lodge/lodge-61-800.jpg" alt="The living room, with sofas, the television and the electric stove" width="800" height="1067" loading="lazy"></picture></a>
           <a href="lodge.html#gallery"><picture><source type="image/webp" srcset="images/lodge/lodge-48-480.webp 480w, images/lodge/lodge-48-640.webp 640w, images/lodge/lodge-48-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-48-480.jpg 480w, images/lodge/lodge-48-640.jpg 640w, images/lodge/lodge-48-800.jpg 800w" src="images/lodge/lodge-48-800.jpg" alt="The main bedroom, with the en suite beyond" width="800" height="1067" loading="lazy"></picture></a>
@@ -547,6 +556,7 @@
     </section>
 
     <div class="wrap">
+      <h2 class="home-title home-title-cards">Explore your stay</h2>
       <div class="scene-grid home-cards">
         <a class="scene" href="lodge.html"><picture><source type="image/webp" srcset="images/lodge/lodge-43-480.webp 480w, images/lodge/lodge-43-640.webp 640w, images/lodge/lodge-43-800.webp 800w" sizes="(max-width: 700px) 46vw, 25vw"><img sizes="(max-width: 700px) 46vw, 25vw" srcset="images/lodge/lodge-43-480.jpg 480w, images/lodge/lodge-43-640.jpg 640w, images/lodge/lodge-43-800.jpg 800w" src="images/lodge/lodge-43-800.jpg" alt="The lodge and a birch tree on a frosty morning" width="570" height="683" loading="lazy"></picture><span class="scene-copy"><strong>The lodge</strong><small>Tigh na Beinn · Four bedrooms, sleeps eight</small></span></a>
         <a class="scene" href="guide.html#hot-tub"><picture><source type="image/webp" srcset="images/lodge/lodge-01-480.webp 480w, images/lodge/lodge-01-640.webp 640w, images/lodge/lodge-01-800.webp 800w" sizes="(max-width: 700px) 46vw, 25vw"><img sizes="(max-width: 700px) 46vw, 25vw" srcset="images/lodge/lodge-01-480.jpg 480w, images/lodge/lodge-01-640.jpg 640w, images/lodge/lodge-01-800.jpg 800w" src="images/lodge/lodge-01-800.jpg" alt="The hot tub on the deck at sunset, with snowy hills beyond" width="570" height="683" loading="lazy"></picture><span class="scene-copy"><strong>Your private hot tub</strong><small>Open skies and hill views</small></span></a>
