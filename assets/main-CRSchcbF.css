@@ -48,3 +48,20 @@
 
 /* 23 Dec 2026: responsive pictures keep the layout of the image inside them */
 picture:has(> img){display:contents}
+
+/* 23 Dec 2026: full-width Check availability button under WhatsApp and Call in the phone menu */
+.nav-sheet .nav-avail{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--pine);border-radius:999px;text-decoration:none;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
+.nav-sheet .nav-avail:hover,.nav-sheet .nav-avail:focus-visible{background:var(--pine);color:#f4efe6}
+@media(min-width:981px){.nav-sheet .nav-avail{display:none}}
+
+/* 23 Dec 2026: phone menu opened after scrolling - keep the top bar (logo and close button) on screen
+   and stop the page behind from scrolling. body.nav-open{overflow:hidden} broke position:sticky, so the
+   header is fixed to the top of the screen while the menu is open; locking html stops background scroll. */
+@media (max-width:980px){
+body.nav-open .site-header,body.nav-open:has(.cine) .site-header:not(.is-solid){position:fixed;top:0;left:0;right:0}
+html:has(body.nav-open){overflow:hidden}
+}
+/* When the menu itself scrolls (e.g. phone held sideways), keep a solid bar behind the logo and close button */
+@media (max-width:980px){
+body.nav-open .header-bar:before{content:"";position:absolute;left:50%;margin-left:-50vw;width:100vw;top:0;bottom:0;background:var(--cream);z-index:50;pointer-events:none}
+}
