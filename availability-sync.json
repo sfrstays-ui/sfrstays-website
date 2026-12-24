@@ -2,9 +2,7 @@
   "_help": "Used by scripts/sync_availability.py. 'manual' lists nights blocked by hand on the website that are not a booking or a Booking.com block. Dates only.",
   "manual": [
     "2026-12-18",
-    "2026-12-19",
-    "2027-08-10",
-    "2027-08-11"
+    "2026-12-19"
   ],
   "generated": [
     "2026-12-18",

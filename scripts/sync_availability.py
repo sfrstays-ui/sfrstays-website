@@ -213,6 +213,10 @@ def main():
             manual -= hand_removed                  # reopened by hand on the website
             manual -= hand_removed & sources        # (no effect: sources keep it blocked)
 
+        # A hand-blocked night that a booking or block now covers is tracked by that source from now on,
+        # so it can reopen if that booking or block is later cancelled or removed.
+        manual -= sources
+
         desired = sources | manual
         # Keep past nights exactly as the website has them; only today onwards is managed.
         today_iso = today.isoformat()
