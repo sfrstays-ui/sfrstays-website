@@ -44,9 +44,9 @@
      Any Friday or Saturday night, or any night outside January to March, means normal prices. */
   function isWinterMidweek(s) { var d = dow(s), m = Number(s.slice(5, 7)); return m >= 1 && m <= 3 && d !== 5 && d !== 6; }
   function dealPrice(nights) { return nights.length >= 2 && nights.every(isWinterMidweek) ? DEAL_NIGHTLY * nights.length : 0; }
-  /* Minimum stay, mirroring the site (main bundle): 3 nights if any night is in August or over Christmas/New Year, otherwise 2. */
-  function minStay(nights) { return nights.some(function (n) { return n.slice(5, 7) === "08" || festive(n); }) ? 3 : 2; }
-  function minStayMsg(m) { return m >= 3 ? "Three nights is the minimum for these dates." : "Two nights is the minimum."; }
+  /* Minimum stay: 2 nights all year, with no exceptions (Steve, 24 Dec 2026), mirroring the site (main bundle). */
+  function minStay(nights) { return 2; }
+  function minStayMsg(m) { return "Two nights is the minimum."; }
 
   function loadBooked() {
     return fetch(new URL("availability.json?v=" + Date.now(), document.baseURI), { cache: "no-store" })
