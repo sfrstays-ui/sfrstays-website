@@ -473,6 +473,8 @@
   @media (min-width: 800px) { .home-title { margin-bottom: 1.35rem; } .home-photos { padding-bottom: 2.75rem; } }
   /* "From £270 a night, cleaning included" centred above the review cards (Steve, 23 Dec 2026) */
   .home-rates { text-align: center; }
+  /* Fourth review card fills the gap on two-column widths; phones keep the three cards (Steve, 24 Dec 2026) */
+  @media (max-width: 799px) { .quote-grid .quote-desktop-only { display: none; } }
   </style>
 </head>
 <body>
@@ -582,6 +584,7 @@
           <blockquote class="quote"><p>“Perfect. Genuinely cannot fault a single thing.”</p><footer>Roxanne, UK · Booking.com</footer></blockquote>
           <blockquote class="quote"><p>“Best hot tub lodge we have had. The views are completely unparalleled.”</p><footer>Scott, UK · Booking.com</footer></blockquote>
           <blockquote class="quote"><p>“We were a family of eight and had plenty of space, and having the hot tub was great.”</p><footer>Pat, UK · Booking.com</footer></blockquote>
+          <blockquote class="quote quote-desktop-only"><p>“Amazing from start to finish. So clean and spacious.”</p><footer>Rachel, UK · Booking.com</footer></blockquote>
         </div>
         <p class="home-voices-link"><a class="btn" href="reviews.html">Read our guest reviews</a></p>
       </div>
