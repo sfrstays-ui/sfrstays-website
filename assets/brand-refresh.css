@@ -357,3 +357,36 @@ details.plan-eating[open] > summary{background:transparent}
 @media (max-width:379px){#cal-grid{min-height:237px}}
 @media (min-width:720px){#cal-grid{min-height:465px}}
 picture:has(> img){display:contents}
+
+
+/* SFR SEO & direct-booking overhaul 2026-12-25 */
+.sfr-direct-strip{margin:1rem 0 1.35rem;padding:1rem 1.15rem;background:#fff;border:1px solid rgba(201,169,110,.55);border-radius:14px;box-shadow:0 8px 24px rgba(18,36,28,.06)}
+.sfr-direct-strip-title{margin:0 0 .5rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:500;color:#1e3a2f;line-height:1.2}
+.sfr-rate-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:.35rem 0 .65rem;padding:0;list-style:none}
+.sfr-rate-pills li{display:inline-flex;align-items:center;padding:.35rem .7rem;border-radius:999px;background:#f4efe6;border:1px solid rgba(30,58,47,.16);color:#1e3a2f;font-size:.86rem;font-weight:500;line-height:1.2}
+.sfr-rate-pills li strong{font-weight:600;margin-right:.28rem}
+.sfr-direct-perks{margin:.4rem 0 0;font-size:.9rem;line-height:1.5;color:#2b3b34}
+.sfr-direct-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.85rem;align-items:center}
+.sfr-wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid #1e3a2f;background:transparent;color:#1e3a2f;font-family:'Jost',sans-serif;font-size:.92rem;font-weight:500;text-decoration:none;transition:background .15s ease,color .15s ease}
+.sfr-wa-btn:hover,.sfr-wa-btn:focus-visible{background:#1e3a2f;color:#f4efe6}
+.sfr-quick-faq{margin:2rem 0 0;padding:1.25rem;background:#f4efe6;border:1px solid rgba(201,169,110,.45);border-radius:14px}
+.sfr-quick-faq h2{margin:0 0 .75rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;color:#1e3a2f}
+.sfr-quick-faq details{border-top:1px solid rgba(30,58,47,.14);padding:.65rem 0}
+.sfr-quick-faq details:last-of-type{border-bottom:1px solid rgba(30,58,47,.14)}
+.sfr-quick-faq summary{cursor:pointer;font-weight:500;color:#1e3a2f;font-size:.98rem;min-height:36px;display:flex;align-items:center;justify-content:space-between}
+.sfr-quick-faq p{margin:.4rem 0 .2rem;font-size:.93rem;line-height:1.55;color:#2b3b34}
+.sfr-crosslinks{margin-top:1.75rem;padding:1.25rem 1.25rem 1.35rem;border:1px solid rgba(30,58,47,.15);border-radius:14px;background:rgba(255,255,255,.72)}
+.sfr-crosslinks h2{margin:0 0 .45rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;color:#1e3a2f}
+.sfr-crosslinks p{margin:0 0 .85rem;font-size:.95rem;line-height:1.55;color:#2b3b34}
+.sfr-link-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.sfr-link-grid a{display:inline-flex;align-items:center;min-height:42px;padding:.4rem .85rem;border-radius:999px;border:1px solid rgba(30,58,47,.25);background:#fff;color:#1e3a2f;font-size:.88rem;font-weight:500;text-decoration:none}
+.sfr-link-grid a:hover,.sfr-link-grid a:focus-visible{border-color:#1e3a2f;background:#1e3a2f;color:#f4efe6}
+.sfr-seo-card{margin:1.5rem 0;padding:1.2rem 1.25rem;background:#fff;border-left:3px solid #c9a96e;border-radius:10px;box-shadow:0 6px 18px rgba(18,36,28,.05)}
+.sfr-seo-card h2{margin:0 0 .45rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;color:#1e3a2f}
+.sfr-seo-card p{margin:0 0 .5rem;font-size:.95rem;line-height:1.55;color:#2b3b34}
+.sfr-seo-card p:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .sfr-direct-strip{padding:.9rem .95rem}
+  .sfr-direct-actions .btn,.sfr-direct-actions .sfr-wa-btn{width:100%}
+  .sfr-rate-pills li{font-size:.82rem;padding:.32rem .6rem}
+}
