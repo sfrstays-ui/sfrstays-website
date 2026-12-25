@@ -48,9 +48,22 @@
   function minStay(nights) { return 2; }
   function minStayMsg(m) { return "Two nights is the minimum."; }
 
-  function loadBooked() {
-    return fetch(new URL("availability.json?v=" + Date.now(), document.baseURI), { cache: "no-store" })
+  /* Live booked dates from the Tigh na Beinn app first (5 second limit), then the saved availability.json if the live feed fails. */
+  var LIVE_BOOKED_URL = "https://tigh-na-beinn.apps.grok.bot/api/public/booked-dates.json";
+  function readBooked(url, timeoutMs) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl && timeoutMs ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
+    var opts = { cache: "no-store" };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts)
       .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && Array.isArray(j.booked) ? j : null; })
+      .catch(function () { return null; })
+      .then(function (j) { if (timer) clearTimeout(timer); return j; });
+  }
+  function loadBooked() {
+    return readBooked(LIVE_BOOKED_URL + "?v=" + Date.now(), 5000)
+      .then(function (j) { return j || readBooked(new URL("availability.json?v=" + Date.now(), document.baseURI).toString(), 0); })
       .then(function (j) { booked = new Set(j && Array.isArray(j.booked) ? j.booked : []); })
       .catch(function () { booked = new Set(); });
   }
