@@ -707,3 +707,18 @@ picture:has(> img){display:contents}
 .flagship-card:focus-visible{outline:3px solid #c9a96e;outline-offset:3px}
 @media (min-width:760px){.flagship-cards{gap:1.2rem}.flagship-card{aspect-ratio:21/8}.flagship-copy{padding:1.6rem 2rem 1.7rem}.flagship-copy small{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.flagship-card img{transition:none}}
+
+/* Lodge page: "Good to know" drop-down holding hot tub safety & house rules (Steve, 26 Dec 2026) */
+.lodge-goodtoknow{padding-top:.4rem}
+.gtk-details{background:#fffdf9;border:1px solid rgba(201,169,110,.55);border-radius:18px;box-shadow:0 8px 22px rgba(18,36,28,.07);scroll-margin-top:5.5rem}
+.section .gtk-details>summary{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:.1rem;position:relative;cursor:pointer;list-style:none;padding:1rem 3.2rem 1rem 1.15rem;min-height:56px}
+.gtk-details>summary::-webkit-details-marker{display:none}
+.gtk-details>summary:after{content:"";position:absolute;right:1.25rem;top:50%;width:.7rem;height:.7rem;border-right:2px solid #1e3a2f;border-bottom:2px solid #1e3a2f;transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+.gtk-details[open]>summary:after{transform:translateY(-30%) rotate(-135deg)}
+.gtk-kicker{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a6d3b}
+.gtk-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;line-height:1.15;color:#1e3a2f}
+.gtk-body{padding:.2rem 1.15rem 1.2rem;border-top:1px solid rgba(201,169,110,.3)}
+.gtk-body h2{margin:1rem 0 .2rem;font-size:1.45rem}
+.gtk-body p{line-height:1.5}
+
+.section .gtk-details>summary>.gtk-kicker,.section .gtk-details>summary>.gtk-title{align-self:flex-start!important;text-align:left}
