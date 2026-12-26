@@ -571,3 +571,36 @@ picture:has(> img){display:contents}
 .castle-body p{margin:.3rem 0}
 @media (min-width:760px){.castle-card{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.castle-photo{aspect-ratio:auto;min-height:230px}}
 @media (min-width:760px){.castle-photo{position:relative}.castle-photo picture{position:absolute;inset:0}.castle-photo img{position:absolute;inset:0}}
+
+/* Explore Deeside panels: modern spot cards (photo or monogram, drive-time pill, website + map pills) */
+.explore-panel .explore-panel-body ul.xp-grid{display:grid;grid-template-columns:1fr;gap:.7rem;margin:.35rem 0 .5rem;padding:0;list-style:none}
+.explore-panel .explore-panel-body li.xp-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:.8rem;margin:0;padding:.7rem;border:1px solid rgba(201,169,110,.55);border-bottom:1px solid rgba(201,169,110,.55);border-radius:16px;background:#fffdf9;box-shadow:0 4px 14px rgba(18,36,28,.06);line-height:1.45}
+.xp-card .xp-visual{width:84px;height:84px;border-radius:12px;overflow:hidden;background:#f4efe6;align-self:start}
+.xp-card .xp-visual picture,.xp-card .xp-visual img{display:block;width:100%;height:100%}
+.xp-card .xp-visual img{object-fit:cover}
+.xp-card .xp-mono{display:flex;align-items:center;justify-content:center;background:#1e3a2f;border:1px solid #c9a96e;box-shadow:inset 0 0 0 3px #1e3a2f,inset 0 0 0 4px rgba(201,169,110,.7)}
+.xp-card .xp-mono span{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600;letter-spacing:.04em;color:#c9a96e}
+.xp-card .xp-body{display:flex;flex-direction:column;min-width:0}
+.xp-card .xp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .5rem}
+.explore-panel .xp-card .xp-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.28rem;font-weight:600;line-height:1.15;color:#1e3a2f}
+.xp-card .xp-title a{color:#1e3a2f;text-decoration:none}
+.xp-card .xp-title a:hover,.xp-card .xp-title a:focus-visible{text-decoration:underline;text-decoration-color:#c9a96e;text-underline-offset:.18em}
+.xp-card .xp-time{flex:none;display:inline-block;padding:.08rem .55rem;border-radius:999px;background:rgba(201,169,110,.22);color:#1e3a2f;font-size:.74rem;font-weight:600;white-space:nowrap}
+.explore-panel .xp-card .xp-where{margin:.1rem 0 0!important;font-size:.82rem;color:#5b6a62;max-width:none}
+.explore-panel .xp-card .xp-text{margin:.25rem 0 .55rem!important;font-size:.93rem;line-height:1.45;max-width:none}
+.xp-card .xp-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.xp-card .xp-actions .xp-pill{display:inline-flex;align-items:center;padding:.32rem .75rem;border-radius:999px;background:#1e3a2f;color:#f4efe6!important;font-size:.82rem;font-weight:500;text-decoration:none;line-height:1.3}
+.xp-card .xp-actions .xp-pill-map{background:#f4efe6;color:#1e3a2f!important;border:1px solid rgba(201,169,110,.8)}
+.xp-card .xp-actions .xp-pill:hover,.xp-card .xp-actions .xp-pill:focus-visible{filter:brightness(1.08)}
+@media (max-width:359px){
+  .explore-panel .explore-panel-body li.xp-card{grid-template-columns:68px minmax(0,1fr);gap:.6rem;padding:.6rem}
+  .xp-card .xp-visual{width:68px;height:68px}
+}
+@media (min-width:760px){
+  .explore-panel .explore-panel-body ul.xp-grid{grid-template-columns:1fr 1fr;gap:.9rem}
+  .explore-panel .explore-panel-body li.xp-card{grid-template-columns:112px minmax(0,1fr);padding:.8rem}
+  .xp-card .xp-visual{width:112px;height:112px}
+}
+@media (min-width:1080px){
+  .explore-panel .explore-panel-body ul.xp-grid{grid-template-columns:repeat(3,1fr)}
+}
