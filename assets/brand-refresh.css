@@ -527,3 +527,47 @@ picture:has(> img){display:contents}
 .explore-js .explore-panel-title{display:block;margin:0 0 .45rem!important;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;line-height:1.15;color:#1e3a2f}
 /* Closed caption panels take no grid space, so the photo cards stay in neat rows on tablet/desktop */
 .explore-js .explore-scenes > details.explore-panel:not([open]){display:none}
+
+/* Explore Deeside grouped panels: local first, then further afield */
+.explore-panel .explore-lead{margin:.1rem 0 .2rem!important;font-size:.95rem;color:#4a5a52}
+.explore-panel .explore-group{margin:.9rem 0 .25rem!important;font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#8a6d3b}
+.explore-panel .explore-panel-body ul{list-style:none;padding-left:0;margin:.1rem 0 .3rem}
+.explore-panel .explore-panel-body li{margin:0;padding:.5rem 0;border-bottom:1px solid rgba(30,58,47,.09);line-height:1.45}
+.explore-panel .explore-panel-body li:last-child{border-bottom:0}
+.explore-panel .explore-time{display:inline-block;margin-left:.25rem;padding:.05rem .5rem;border-radius:999px;background:rgba(201,169,110,.2);color:#1e3a2f;font-size:.78rem;white-space:nowrap;vertical-align:baseline}
+.explore-panel .explore-more{margin:.8rem 0 .2rem!important}
+.explore-panel .explore-more a{display:inline-block;padding:.5rem .95rem;border-radius:999px;background:#1e3a2f;color:#f4efe6!important;text-decoration:none;font-weight:500}
+@media (min-width:760px){
+  .explore-panel .explore-panel-body ul{display:grid;grid-template-columns:1fr 1fr;column-gap:1.6rem}
+}
+
+/* Spot cards: each walk and place to eat as its own photo card with a linked name */
+.spot-grid{list-style:none;margin:1rem 0 1.4rem;padding:0;display:grid;grid-template-columns:1fr;gap:.9rem}
+.spot-card{display:flex;flex-direction:column;margin:0;background:#fffdf9;border:1px solid rgba(201,169,110,.55);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(18,36,28,.07)}
+.spot-photo{aspect-ratio:16/10;background:#e9e3d6;overflow:hidden}
+.spot-photo picture,.spot-photo img{display:block;width:100%;height:100%}
+.spot-photo img{object-fit:cover}
+.spot-body{display:flex;flex-direction:column;gap:.25rem;padding:.85rem 1rem 1rem;flex:1}
+.spot-card .spot-meta{margin:0;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a6d3b}
+.spot-card .spot-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.15;color:#1e3a2f}
+.spot-card .spot-title a{color:#1e3a2f;text-decoration:underline;text-decoration-color:rgba(201,169,110,.9);text-underline-offset:.18em}
+.spot-card .spot-where{margin:0;font-size:.88rem;color:#5b6a62}
+.spot-card .spot-text{margin:.15rem 0 .4rem;line-height:1.5}
+.spot-card .spot-link{margin-top:auto;align-self:flex-start;font-weight:500;color:#1e3a2f}
+.spot-group{margin:1.4rem 0 .2rem;font-size:.82rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#8a6d3b;font-family:inherit}
+@media (min-width:640px){.spot-grid{grid-template-columns:repeat(2,1fr);gap:1rem}}
+@media (min-width:980px){.spot-grid{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
+
+/* Castle cards on the Castles of Royal Deeside page */
+.castle-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:1rem}
+.castle-card{display:grid;grid-template-columns:1fr;margin:0;background:#fffdf9;border:1px solid rgba(201,169,110,.55);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(18,36,28,.07)}
+.castle-photo{aspect-ratio:16/10;background:#e9e3d6;overflow:hidden}
+.castle-photo picture,.castle-photo img{display:block;width:100%;height:100%}
+.castle-photo img{object-fit:cover}
+.castle-body{padding:.9rem 1.05rem 1.05rem}
+.castle-body .spot-meta{margin:0 0 .2rem;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a6d3b}
+.castle-body h3{margin:0 0 .35rem;font-size:1.55rem;line-height:1.15}
+.castle-body h3 a{color:#1e3a2f}
+.castle-body p{margin:.3rem 0}
+@media (min-width:760px){.castle-card{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.castle-photo{aspect-ratio:auto;min-height:230px}}
+@media (min-width:760px){.castle-photo{position:relative}.castle-photo picture{position:absolute;inset:0}.castle-photo img{position:absolute;inset:0}}
