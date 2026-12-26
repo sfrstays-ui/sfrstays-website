@@ -48,7 +48,8 @@
   function minStay(nights) { return 2; }
   function minStayMsg(m) { return "Two nights is the minimum."; }
 
-  /* Live booked dates from the Tigh na Beinn app first (5 second limit), then the saved availability.json if the live feed fails. */
+  /* Booked dates are the union of the Tigh na Beinn app live feed (5 second limit) and the saved availability.json,
+     so a night blocked in either source is blocked here. If either source fails, the other still counts. */
   var LIVE_BOOKED_URL = "https://tigh-na-beinn.apps.grok.bot/api/public/booked-dates.json";
   function readBooked(url, timeoutMs) {
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -62,9 +63,17 @@
       .then(function (j) { if (timer) clearTimeout(timer); return j; });
   }
   function loadBooked() {
-    return readBooked(LIVE_BOOKED_URL + "?v=" + Date.now(), 5000)
-      .then(function (j) { return j || readBooked(new URL("availability.json?v=" + Date.now(), document.baseURI).toString(), 0); })
-      .then(function (j) { booked = new Set(j && Array.isArray(j.booked) ? j.booked : []); })
+    return Promise.all([
+      readBooked(LIVE_BOOKED_URL + "?v=" + Date.now(), 5000),
+      readBooked(new URL("availability.json?v=" + Date.now(), document.baseURI).toString(), 0)
+    ])
+      .then(function (results) {
+        var merged = new Set();
+        results.forEach(function (j) {
+          if (j && Array.isArray(j.booked)) j.booked.forEach(function (d) { if (typeof d === "string") merged.add(d); });
+        });
+        booked = merged;
+      })
       .catch(function () { booked = new Set(); });
   }
 
