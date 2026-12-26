@@ -608,3 +608,102 @@ picture:has(> img){display:contents}
 /* Explore Deeside cards: dog-friendly paw badge */
 .xp-card .xp-dog{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;margin:.5rem 0 0!important;padding:.18rem .6rem .18rem .45rem;border-radius:999px;background:#f4efe6;border:1px solid rgba(201,169,110,.75);color:#1e3a2f;font-size:.76rem;font-weight:600;line-height:1.3;white-space:nowrap;max-width:none}
 .xp-card .xp-paw{flex:none;width:14px;height:14px;fill:#1e3a2f}
+
+/* Luxury cards site-wide: What's here, House rules, arrival, hot tub safety, Good to know (26 Dec 2026) */
+.lux-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin:1rem 0 1.2rem}
+.lux-card{position:relative;min-width:0;margin:0;padding:1.05rem 1.1rem 1.1rem;background:#fffdf9;border:1px solid rgba(201,169,110,.5);border-radius:18px;box-shadow:0 8px 22px rgba(18,36,28,.07)}
+.lux-card:before{content:"";position:absolute;left:1.1rem;right:1.1rem;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,rgba(201,169,110,0),#c9a96e,rgba(201,169,110,0))}
+.lux-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 0 .7rem;border-radius:14px;background:#1e3a2f;color:#c9a96e;box-shadow:inset 0 0 0 1px rgba(201,169,110,.55)}
+.lux-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lux-ico svg[fill="currentColor"]{fill:currentColor;stroke:none}
+.lux-card h2,.lux-card h3{margin:0 0 .3rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.15;color:#1e3a2f}
+.lux-card p{margin:0;line-height:1.5;max-width:none}
+.lux-card a{color:#1e3a2f;text-decoration:underline;text-decoration-color:#c9a96e;text-underline-offset:.18em}
+.lux-kicker-gap{margin-top:2rem}
+.lux-more{margin:.2rem 0 0}
+@media (min-width:700px){.lux-grid.lux-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.lux-grid.lux-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}}
+.lux-list{list-style:none;margin:.6rem 0 1rem;padding:0;display:grid;gap:.55rem}
+.lux-list li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:.7rem;align-items:start;margin:0;padding:.7rem .8rem;background:#fffdf9;border:1px solid rgba(201,169,110,.45);border-radius:14px;box-shadow:0 4px 14px rgba(18,36,28,.05);line-height:1.45}
+.lux-list .lux-ico{width:38px;height:38px;margin:0;border-radius:12px}
+.lux-list .lux-ico svg{width:20px;height:20px}
+.lux-list li>span:last-child{align-self:center}
+
+/* Shared pill buttons */
+.lx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.15rem;border-radius:999px;background:#1e3a2f;color:#f4efe6!important;font-weight:500;font-size:.95rem;text-decoration:none!important;border:1px solid #1e3a2f;text-align:center}
+.lx-btn:hover,.lx-btn:focus-visible{background:#27493b}
+.lx-btn-ghost{background:#fffdf9;color:#1e3a2f!important;border-color:rgba(201,169,110,.85)}
+.lx-btn-ghost:hover,.lx-btn-ghost:focus-visible{background:#f4efe6}
+.lx-cta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.2rem}
+.lx-cta .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.25rem;border-radius:999px}
+
+/* Little extras page */
+.lx-section{padding-top:.4rem}
+.lx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.lx-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fffdf9;border:1px solid rgba(201,169,110,.5);border-radius:20px;box-shadow:0 10px 28px rgba(18,36,28,.08)}
+.lx-photo{aspect-ratio:3/2;overflow:hidden;background:#f4efe6}
+.lx-photo picture,.lx-photo img{display:block;width:100%;height:100%}
+.lx-photo img{object-fit:cover}
+.lx-body{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.15rem}
+.lx-body .lux-ico{margin-top:-2.4rem;position:relative;border:3px solid #fffdf9;box-sizing:content-box}
+.lx-kicker{margin:0 0 .15rem;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a6d3b}
+.lx-body h2{margin:0 0 .4rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600;line-height:1.1;color:#1e3a2f}
+.lx-text{margin:0 0 .9rem;line-height:1.5}
+.lx-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.lx-note{margin:1rem 0 0;font-size:.92rem;color:#5b6a62}
+.lx-how{padding-top:0}
+@media (min-width:760px){.lx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}}
+
+/* Booking page: compact Little extras teaser */
+.extras-teaser{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;background:#fffdf9;border:1px solid rgba(201,169,110,.5);border-radius:20px;box-shadow:0 10px 28px rgba(18,36,28,.08);color:inherit;text-decoration:none}
+.extras-teaser-photo{display:block;aspect-ratio:16/9;background:#f4efe6}
+.extras-teaser-photo picture,.extras-teaser-photo img{display:block;width:100%;height:100%}
+.extras-teaser-photo img{object-fit:cover}
+.extras-teaser-body{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1rem 1.1rem 1.15rem}
+.extras-teaser-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:600;line-height:1.1;color:#1e3a2f}
+.extras-teaser-text{line-height:1.5}
+.extras-teaser .lx-btn{margin-top:.4rem}
+@media (min-width:760px){.extras-teaser{grid-template-columns:280px minmax(0,1fr)}.extras-teaser-photo{aspect-ratio:auto;min-height:200px}.extras-teaser-body{justify-content:center;padding:1.3rem 1.5rem}}
+
+/* Lodge page: gallery teaser linking to the Gallery page */
+.gallery-teaser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.8rem}
+.gt-item{display:block;overflow:hidden;border-radius:14px;aspect-ratio:4/5;background:#f4efe6}
+.gt-item picture,.gt-item img{display:block;width:100%;height:100%}
+.gt-item img{object-fit:cover}
+.gallery-more .btn-book{display:inline-flex;align-items:center;text-decoration:none}
+@media (min-width:760px){.gallery-teaser{grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}}
+
+/* Hot tub page */
+.tub-hero{margin-top:.4rem}
+.tub-hero picture{display:block}
+.tub-hero-img{display:block;width:100%;max-height:560px;object-fit:cover;object-position:center 55%;border-radius:20px}
+
+/* Lodge page: private hot tub headline card + safety cards (26 Dec 2026) */
+.tub-feature{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;margin:0 0 1rem;background:#1e3a2f;color:#f4efe6;border:1px solid rgba(201,169,110,.6);border-radius:22px;box-shadow:0 14px 34px rgba(18,36,28,.16)}
+.tub-feature-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:#14281f}
+.tub-feature-photo picture,.tub-feature-photo img{display:block;width:100%;height:100%}
+.tub-feature-photo img{object-fit:cover;object-position:center 55%}
+.tub-feature-copy{padding:1.2rem 1.2rem 1.35rem}
+.tub-feature-copy .kicker{color:#c9a96e}
+.tub-feature-copy h2{margin:.1rem 0 .5rem;color:#f4efe6}
+.tub-feature-copy p{margin:0 0 .8rem;line-height:1.55;color:#f4efe6}
+.tub-feature-links{margin:.4rem 0 0!important}
+.tub-feature .lx-btn{background:#c9a96e;border-color:#c9a96e;color:#1e3a2f!important}
+.lodge-tub .tub-safety{margin-top:1.8rem;scroll-margin-top:5.5rem}
+.lodge-tub,.lodge-tub [id]{scroll-margin-top:5.5rem}
+@media (min-width:820px){.tub-feature{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.tub-feature-photo{aspect-ratio:auto;min-height:380px}.tub-feature-copy{display:flex;flex-direction:column;justify-content:center;padding:2rem 2.2rem}}
+
+/* Homepage: three full-width flagship photo cards (Steve, 26 Dec 2026) */
+.flagship-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;margin:0 0 1.6rem}
+.flagship-card{position:relative;display:block;overflow:hidden;width:100%;max-width:100%;min-width:0;aspect-ratio:16/10;border-radius:22px;background:#1e3a2f;border:1px solid rgba(201,169,110,.55);box-shadow:0 14px 34px rgba(18,36,28,.18);color:#f4efe6;text-decoration:none;isolation:isolate}
+.flagship-card picture,.flagship-card img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.flagship-card img{object-fit:cover;transition:transform .6s ease}
+.flagship-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,36,28,0) 30%,rgba(18,36,28,.55) 62%,rgba(14,30,23,.92) 100%)}
+.flagship-copy{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;padding:1.1rem 1.15rem 1.15rem;color:#f4efe6}
+.flagship-copy strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,6.5vw,2.6rem);font-weight:600;line-height:1.05;color:#f4efe6;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.flagship-copy small{font-size:.95rem;line-height:1.4;color:#f4efe6;opacity:.95}
+.flagship-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:.55rem;min-height:36px;padding:.3rem .9rem;border-radius:999px;border:1px solid rgba(201,169,110,.9);background:rgba(201,169,110,.16);color:#f4efe6;font-size:.86rem;font-weight:500;letter-spacing:.02em}
+.flagship-go:after{content:"\2192";color:#c9a96e}
+.flagship-card:hover img,.flagship-card:focus-visible img{transform:scale(1.04)}
+.flagship-card:focus-visible{outline:3px solid #c9a96e;outline-offset:3px}
+@media (min-width:760px){.flagship-cards{gap:1.2rem}.flagship-card{aspect-ratio:21/8}.flagship-copy{padding:1.6rem 2rem 1.7rem}.flagship-copy small{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.flagship-card img{transition:none}}
