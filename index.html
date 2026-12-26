@@ -29,7 +29,7 @@
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=flat270min2live1merge1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix3">
-  <link rel="stylesheet" href="./assets/brand-refresh.css?v=lux20261226b">
+  <link rel="stylesheet" href="./assets/brand-refresh.css?v=lux20261226c">
   <script src="./assets/egg.js?v=noadmin1" defer></script>
   <style>
   /* Homepage: single Check Availability & Prices button in place of the booking bar (19 Dec 2026) */
@@ -194,6 +194,11 @@
     .book-cta-slot.is-away .book-cta-btn { pointer-events: none; }
   }
   @media (prefers-reduced-motion: reduce) { .book-cta-slot, .book-cta-slot.is-away { transition: none; } }
+  @media (max-width: 899px) {
+    .book-cta-slot.is-scrolling:not(.is-away) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease, visibility 0s linear .18s; }
+    .book-cta-price { white-space: nowrap; font-size: .84rem; }
+  }
+  @media (max-width: 339px) { .book-cta-price { white-space: normal; } }
   /* Homepage section titles "Gallery" and "Explore your stay": same look as "Book direct with us" (Steve, 23 Dec 2026).
      Clear space above each title, a smaller gap between the title and its pictures. */
   .home-title { margin: 0 0 1.1rem; text-align: center; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--ink); }
@@ -632,21 +637,22 @@
     <section class="home-photos" aria-label="A few photographs of the lodge">
       <div class="wrap">
         <h2 class="home-title">Gallery</h2>
-        <div class="ig-grid">
+        <div class="ig-grid home-mosaic">
+          <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-33-480.webp 480w, images/lodge/lodge-33-640.webp 640w, images/lodge/lodge-33-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-33-480.jpg 480w, images/lodge/lodge-33-640.jpg 640w, images/lodge/lodge-33-800.jpg 800w" src="images/lodge/lodge-33-800.jpg" alt="The hot tub and snow-dusted deck at sunset" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
+          <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-22-480.webp 480w, images/lodge/lodge-22-640.webp 640w, images/lodge/lodge-22-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-22-480.jpg 480w, images/lodge/lodge-22-640.jpg 640w, images/lodge/lodge-22-800.jpg 800w" src="images/lodge/lodge-22-800.jpg" alt="The open-plan living, dining and kitchen" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
           <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-61-480.webp 480w, images/lodge/lodge-61-640.webp 640w, images/lodge/lodge-61-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-61-480.jpg 480w, images/lodge/lodge-61-640.jpg 640w, images/lodge/lodge-61-800.jpg 800w" src="images/lodge/lodge-61-800.jpg" alt="The living room, with sofas, the television and the electric stove" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
           <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-48-480.webp 480w, images/lodge/lodge-48-640.webp 640w, images/lodge/lodge-48-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-48-480.jpg 480w, images/lodge/lodge-48-640.jpg 640w, images/lodge/lodge-48-800.jpg 800w" src="images/lodge/lodge-48-800.jpg" alt="The main bedroom, with the en suite beyond" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
-          <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-22-480.webp 480w, images/lodge/lodge-22-640.webp 640w, images/lodge/lodge-22-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-22-480.jpg 480w, images/lodge/lodge-22-640.jpg 640w, images/lodge/lodge-22-800.jpg 800w" src="images/lodge/lodge-22-800.jpg" alt="The open-plan living, dining and kitchen" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
           <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-06-480.webp 480w, images/lodge/lodge-06-640.webp 640w, images/lodge/lodge-06-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-06-480.jpg 480w, images/lodge/lodge-06-640.jpg 640w, images/lodge/lodge-06-800.jpg 800w" src="images/lodge/lodge-06-800.jpg" alt="The U-shaped kitchen" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
-          <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-33-480.webp 480w, images/lodge/lodge-33-640.webp 640w, images/lodge/lodge-33-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-33-480.jpg 480w, images/lodge/lodge-33-640.jpg 640w, images/lodge/lodge-33-800.jpg 800w" src="images/lodge/lodge-33-800.jpg" alt="The hot tub and snow-dusted deck at sunset" width="800" height="1067" loading="lazy" decoding="async"></picture></a>
           <a href="gallery.html"><picture><source type="image/webp" srcset="images/lodge/lodge-13-480.webp 480w, images/lodge/lodge-13-640.webp 640w, images/lodge/lodge-13-800.webp 800w" sizes="(max-width: 700px) 30vw, 200px"><img sizes="(max-width: 700px) 30vw, 200px" srcset="images/lodge/lodge-13-480.jpg 480w, images/lodge/lodge-13-640.jpg 640w, images/lodge/lodge-13-800.jpg 800w" src="images/lodge/lodge-13-800.jpg" alt="Tigh na Beinn on a frosty morning overlooking Royal Deeside" width="800" height="995" loading="lazy" decoding="async"></picture></a>
         </div>
+        <p class="home-mosaic-more"><a class="home-mosaic-btn" href="gallery.html">View full gallery <span aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 
     <div class="wrap">
       <h2 class="home-title home-title-cards">Explore your stay</h2>
       <div class="flagship-cards">
-        <a class="flagship-card" href="lodge.html"><picture><source type="image/webp" srcset="images/lodge/lodge-43-480.webp 480w, images/lodge/lodge-43-640.webp 640w, images/lodge/lodge-43-800.webp 800w" sizes="(max-width: 760px) calc(100vw - 2rem), 1100px"><img sizes="(max-width: 760px) calc(100vw - 2rem), 1100px" srcset="images/lodge/lodge-43-480.jpg 480w, images/lodge/lodge-43-640.jpg 640w, images/lodge/lodge-43-800.jpg 800w" src="images/lodge/lodge-43-800.jpg" alt="The lodge and a birch tree on a frosty morning" width="570" height="683" loading="lazy" decoding="async"></picture><span class="flagship-copy"><strong>The Lodge &amp; Hot Tub</strong><small>Four bedrooms, sleeps eight, with a private hot tub on the deck</small><span class="flagship-go">Explore the lodge</span></span></a>
+        <a class="flagship-card flagship-lodge" href="lodge.html"><picture><source type="image/webp" srcset="images/lodge/lodge-33-480.webp 480w, images/lodge/lodge-33-640.webp 640w, images/lodge/lodge-33-800.webp 800w, images/lodge/lodge-33-1600.webp 1600w" sizes="(max-width: 760px) calc(100vw - 2rem), 1100px"><img sizes="(max-width: 760px) calc(100vw - 2rem), 1100px" srcset="images/lodge/lodge-33-480.jpg 480w, images/lodge/lodge-33-640.jpg 640w, images/lodge/lodge-33-800.jpg 800w, images/lodge/lodge-33-1600.jpg 1600w" src="images/lodge/lodge-33-800.jpg" alt="The private hot tub on the deck at sunset, with snowy Royal Deeside hills beyond" width="800" height="1067" loading="lazy" decoding="async"></picture><span class="flagship-copy"><strong>The Lodge &amp; Hot Tub</strong><small>Four bedrooms, sleeps eight, with a private hot tub on the deck</small><span class="flagship-go">Explore the lodge</span></span></a>
         <a class="flagship-card" href="extras.html"><picture><source type="image/webp" srcset="images/extras/celebration-table-480.webp 480w, images/extras/celebration-table-640.webp 640w, images/extras/celebration-table-800.webp 800w, images/extras/celebration-table-1080.webp 1080w" sizes="(max-width: 760px) calc(100vw - 2rem), 1100px"><img src="images/extras/celebration-table-1080.jpg" srcset="images/extras/celebration-table-480.jpg 480w, images/extras/celebration-table-640.jpg 640w, images/extras/celebration-table-800.jpg 800w, images/extras/celebration-table-1080.jpg 1080w" sizes="(max-width: 760px) calc(100vw - 2rem), 1100px" alt="The lodge dining table set for a birthday, with a cake, presents, flowers, snacks, a Happy Birthday banner and balloons" width="1200" height="1095" loading="lazy" decoding="async"></picture><span class="flagship-copy"><strong>Little Extras</strong><small>Breakfast, a stocked fridge or a celebration setup</small><span class="flagship-go">See the little extras</span></span></a>
         <a class="flagship-card" href="guide.html"><picture><source type="image/webp" srcset="images/places/crathes-castle-480.webp 480w, images/places/crathes-castle-640.webp 640w, images/places/crathes-castle-800.webp 800w, images/places/crathes-castle-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 2rem), 1100px"><img src="images/places/crathes-castle-800.jpg" srcset="images/places/crathes-castle-480.jpg 480w, images/places/crathes-castle-640.jpg 640w, images/places/crathes-castle-800.jpg 800w, images/places/crathes-castle-1280.jpg 1280w" sizes="(max-width: 760px) calc(100vw - 2rem), 1100px" alt="Crathes Castle" width="800" height="533" loading="lazy" decoding="async"></picture><span class="flagship-copy"><strong>Explore Deeside</strong><small>Castles, walks and places to eat nearby</small><span class="flagship-go">Explore Deeside</span></span></a>
       </div>
@@ -677,24 +683,33 @@
     <section class="home-cta">
       <div class="wrap">
         <h2>Book direct with us</h2>
-        <p class="home-cta-meta">Tigh na Beinn sits at Plot 24, Castlewood Holiday Park, Strachan, near Banchory (AB31 6NQ) — a peaceful Royal Deeside base at the gateway to the Cairngorms. Sleeps 8 in 4 bedrooms, with a private hot tub, electric stove and space for up to 2 dogs (£25 each). Direct rates: £270/night Sun–Thu, £297/night Fri–Sat, or £255/night Winter Midweek (Jan–Mar, Sun–Thu, 2+ nights). No booking fees; self check-in from 3pm with a key safe.</p>
+        <div class="home-cta-meta">
+          <p class="home-cta-rate">From £270 a night, direct with us</p>
+          <p>No booking fees, and self check-in from 3pm.</p>
+          <p>A private hot tub lodge on Royal Deeside, four miles from Banchory.</p>
+        </div>
         <p><a class="btn" href="book.html">Check dates &amp; book direct</a></p>
         <nav class="home-cta-links" aria-label="Explore Tigh na Beinn">
           <a href="lodge.html">Tour the lodge</a>
           <a href="availability.html">Live availability</a>
-          <a href="weddings.html">Wedding stays</a>
-          <a href="golf.html">Golf breaks</a>
-          <a href="dog-friendly-lodge-royal-deeside.html">Dog-friendly stays</a>
-          <a href="romantic-hot-tub-breaks-aberdeenshire.html">Romantic hot tub breaks</a>
-          <a href="family-breaks-royal-deeside.html">Family breaks</a>
-          <a href="castlewood-holiday-park-strachan.html">Castlewood Holiday Park guide</a>
-          <a href="banchory-strachan-food-walks-guide.html">Banchory food &amp; walks</a>
-          <a href="stargazing-dark-skies-royal-deeside.html">Stargazing &amp; dark skies</a>
-          <a href="group-milestone-getaways-aberdeenshire.html">Group &amp; milestone getaways</a>
           <a href="guide.html">Royal Deeside guide</a>
           <a href="faq.html">FAQ &amp; house rules</a>
           <a href="https://wa.me/447546379089?text=Hi%20SFR%20Stays%2C%20I%27d%20like%20to%20ask%20about%20a%20stay%20at%20Tigh%20na%20Beinn">WhatsApp 07546 379089</a>
         </nav>
+        <details class="home-cta-more">
+          <summary>More stay guides</summary>
+          <nav class="home-cta-guides" aria-label="More stay guides">
+            <a href="weddings.html">Wedding stays</a>
+            <a href="golf.html">Golf breaks</a>
+            <a href="dog-friendly-lodge-royal-deeside.html">Dog-friendly stays</a>
+            <a href="romantic-hot-tub-breaks-aberdeenshire.html">Romantic hot tub breaks</a>
+            <a href="family-breaks-royal-deeside.html">Family breaks</a>
+            <a href="group-milestone-getaways-aberdeenshire.html">Group &amp; milestone getaways</a>
+            <a href="castlewood-holiday-park-strachan.html">Castlewood Holiday Park guide</a>
+            <a href="banchory-strachan-food-walks-guide.html">Banchory food &amp; walks</a>
+            <a href="stargazing-dark-skies-royal-deeside.html">Stargazing &amp; dark skies</a>
+          </nav>
+        </details>
       </div>
     </section>
   </main>
@@ -778,7 +793,16 @@
     }
     var queued = false;
     function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
-    window.addEventListener("scroll", queue, { passive: true });
+    /* While the page is moving, fade the floating button out so it never sits on top of the photo cards; bring it back shortly after scrolling stops */
+    var scrollTimer = null;
+    function onScroll() {
+      queue();
+      if (!phone.matches) return;
+      slot.classList.add("is-scrolling");
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () { slot.classList.remove("is-scrolling"); }, 650);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", queue);
     window.addEventListener("load", queue);
     update();
