@@ -604,3 +604,7 @@ picture:has(> img){display:contents}
 @media (min-width:1080px){
   .explore-panel .explore-panel-body ul.xp-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* Explore Deeside cards: dog-friendly paw badge */
+.xp-card .xp-dog{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;margin:.5rem 0 0!important;padding:.18rem .6rem .18rem .45rem;border-radius:999px;background:#f4efe6;border:1px solid rgba(201,169,110,.75);color:#1e3a2f;font-size:.76rem;font-weight:600;line-height:1.3;white-space:nowrap;max-width:none}
+.xp-card .xp-paw{flex:none;width:14px;height:14px;fill:#1e3a2f}
