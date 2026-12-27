@@ -1,5 +1,5 @@
 /* SFR Stays · booking upgrades preview (book.html & availability.html).
-   Adds: live quote breakdown under the calendar, Winter Midweek Deal (£255 a night, 2 nights or more), "Next available" jump,
+   Adds: live quote breakdown under the calendar, priced night by night at the 2027 seasonal direct rates, "Next available" jump,
    hides "Something else" details until ticked, moves rates below Send enquiry, and a branded
    confirmation screen with an optional WhatsApp button (no automatic WhatsApp redirect).
    Swipe left/right on the calendar grid changes month, same as the arrows. */
@@ -34,21 +34,42 @@
     if (!booked || booked.has(s)) return false;
     var t = today(); return s >= t && s <= addDays(t, 7);
   }
+  /* 2027 seasonal direct rates (Steve, 27 Dec 2026). Each night is priced by its own calendar month and day of week:
+     Jan-Mar (Winter Midweek) £255 Sun-Thu / £297 Fri-Sat; Apr-Jun £295 / £325; Jul-Aug £320 / £345; Sep-Dec £270 / £297.
+     Stays that cross a month or season boundary are priced night by night. Minimum 2 nights all year. */
+  function seasonOf(s) {
+    var m = Number(s.slice(5, 7));
+    if (m >= 1 && m <= 3) return { key: "janmar", label: "Jan–Mar", winter: true };
+    if (m >= 4 && m <= 6) return { key: "aprjun", label: "Apr–Jun", winter: false };
+    if (m >= 7 && m <= 8) return { key: "julaug", label: "Jul–Aug", winter: false };
+    return { key: "sepdec", label: "Sep–Dec", winter: false };
+  }
+  function isWeekend(s) { var d = dow(s); return d === 5 || d === 6; }
   function rate(s) {
-    /* Flat direct prices all year (23 Dec 2026): £270 Sunday to Thursday, £297 Friday and Saturday. */
-    var d = dow(s);
-    return d === 5 || d === 6 ? 297 : 270;
+    var k = seasonOf(s).key, wk = isWeekend(s);
+    if (k === "janmar") return wk ? 297 : 255;
+    if (k === "aprjun") return wk ? 325 : 295;
+    if (k === "julaug") return wk ? 345 : 320;
+    return wk ? 297 : 270;
   }
-  /* Winter Midweek (Steve, 27 Dec 2026): for stays of 2 or more nights, every Sunday to Thursday night in January to March
-     is £255, even when the stay also includes Friday or Saturday nights (those stay £297 a night).
-     Outside January to March, Sunday to Thursday is £270 and Friday and Saturday £297. Minimum 2 nights all year. */
-  function isWinterMidweek(s) { var d = dow(s), m = Number(s.slice(5, 7)); return m >= 1 && m <= 3 && d !== 5 && d !== 6; }
+  function isWinterMidweek(s) { return seasonOf(s).key === "janmar" && !isWeekend(s); }
   function winterNights(nights) { return nights.filter(isWinterMidweek).length; }
-  function nightRate(s) { return isWinterMidweek(s) ? DEAL_NIGHTLY : rate(s); }
-  /* Lodging total with Winter Midweek applied to each qualifying night; 0 when no Winter Midweek night is in the stay. */
-  function dealPrice(nights) {
-    return nights.length >= 2 && winterNights(nights) > 0 ? nights.reduce(function (a, n) { return a + nightRate(n); }, 0) : 0;
+  function nightRate(s) { return rate(s); }
+  function lodgingTotal(nights) { return nights.reduce(function (a, n) { return a + rate(n); }, 0); }
+  /* Group nights by season and Sun-Thu / Fri-Sat so the quote shows each rate that applies. */
+  function rateGroups(nights) {
+    var groups = [], index = {};
+    nights.forEach(function (n) {
+      var se = seasonOf(n), wk = isWeekend(n), key = se.key + (wk ? "w" : "m");
+      if (!(key in index)) {
+        index[key] = groups.length;
+        groups.push({ season: se, weekend: wk, count: 0, rate: rate(n) });
+      }
+      groups[index[key]].count += 1;
+    });
+    return groups;
   }
+
   /* Minimum stay: 2 nights all year, with no exceptions (Steve, 24 Dec 2026), mirroring the site (main bundle). */
   function minStay(nights) { return 2; }
   function minStayMsg(m) { return "Two nights is the minimum."; }
@@ -130,23 +151,17 @@
       box.hidden = false;
       return;
     }
-    var lodging = nights.reduce(function (a, n) { return a + rate(n); }, 0);
-    var deal = dealPrice(nights);
+    var lodging = lodgingTotal(nights);
+    var groups = rateGroups(nights);
     var rows = [];
-    if (deal) {
-      var wn = winterNights(nights), rest = nights.length - wn;
-      if (!rest) {
-        rows.push('<div class="lq-row lq-deal"><span>Winter Midweek <small>' + wn + (wn === 1 ? ' night' : ' nights') + ' at £255, Sun–Thu, January to March</small></span><strong>' + money(wn * DEAL_NIGHTLY) + '</strong></div>');
-      } else {
-        var wk = nights.filter(function (n) { var d = dow(n); return d === 5 || d === 6; }).length;
-        var other = rest - wk;
-        rows.push('<div class="lq-row lq-deal"><span>Winter Midweek <small>' + wn + ' Sunday–Thursday ' + (wn === 1 ? 'night' : 'nights') + ' at £255, January to March</small></span><strong>' + money(wn * DEAL_NIGHTLY) + '</strong></div>');
-        if (wk) rows.push('<div class="lq-row"><span>' + wk + ' Friday–Saturday ' + (wk === 1 ? 'night' : 'nights') + ' <small>at £297</small></span><strong>' + money(wk * 297) + '</strong></div>');
-        if (other) rows.push('<div class="lq-row"><span>' + other + ' Sunday–Thursday ' + (other === 1 ? 'night' : 'nights') + ' <small>at £270</small></span><strong>' + money(other * 270) + '</strong></div>');
-      }
-      lodging = deal;
+    if (groups.length === 1) {
+      rows.push('<div class="lq-row' + (groups[0].season.winter && !groups[0].weekend ? ' lq-deal' : '') + '"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + ' · ' + money(groups[0].rate) + ' a night' + (groups[0].season.winter && !groups[0].weekend ? ', Winter Midweek' : '') + '</small></span><strong>' + money(lodging) + '</strong></div>');
     } else {
-      rows.push('<div class="lq-row"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + '</small></span><strong>' + money(lodging) + '</strong></div>');
+      groups.forEach(function (g) {
+        var days = g.weekend ? 'Friday–Saturday' : 'Sunday–Thursday';
+        var winter = g.season.winter && !g.weekend;
+        rows.push('<div class="lq-row' + (winter ? ' lq-deal' : '') + '"><span>' + (winter ? 'Winter Midweek <small>' : '') + g.count + ' ' + days + ' ' + (g.count === 1 ? 'night' : 'nights') + (winter ? ', ' : ' <small>') + g.season.label + ' at ' + money(g.rate) + '</small></span><strong>' + money(g.count * g.rate) + '</strong></div>');
+      });
     }
     var total = lodging;
     if (opts.form) {
@@ -175,8 +190,7 @@
     box.hidden = false;
   }
 
-  /* Older estimate line (main bundle) under the form / calendar: keep it to one price with the quote.
-     - When a Winter Midweek Deal applies, show the deal price (£255 a night, plus any dog fee) instead of the normal price.
+  /* Older estimate line (main bundle) under the form / calendar: the main bundle prices each night by season.
      - Below the minimum stay, show the minimum-stay message only, with no price. */
   function syncEstimate(est, cin, cout, dogs) {
     if (!est || est.hidden || !cin || !cout || cout <= cin) return;
@@ -187,12 +201,6 @@
     var need = minStay(nights), want = null, hideNote = false;
     if (nights.length < need) {
       want = minStayMsg(need); hideNote = true;
-    } else if (dealPrice(nights)) {
-      var d = Math.max(0, Math.min(2, dogs || 0));
-      var dealTag = " · Winter Midweek";
-      var base = text.textContent.replace(/ · Winter Midweek$/, "");
-      var m = base.match(/^(.*?, .*?): £[\d,.]+(.*)$/);
-      if (m) want = m[1] + ": " + money(dealPrice(nights) + d * DOG_FEE) + m[2] + dealTag;
     }
     if (want !== null && text.textContent !== want) text.textContent = want;
     if (hideNote && note && !note.hidden) note.hidden = true;

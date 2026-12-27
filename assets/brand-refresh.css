@@ -811,3 +811,19 @@ header a.brand{min-height:44px;padding:12px 10px 12px 2px;margin:-12px 0 -12px -
   .footer-cols details.footer-col:not([open]) > .footer-links { display: grid !important; }
   .footer-cols details.footer-col::details-content { content-visibility: visible !important; display: block !important; }
 }
+
+/* 2027 seasonal direct rates (27 Dec 2026) */
+.sfr-season-rates{width:100%;max-width:30rem;border-collapse:collapse;margin:.4rem 0 .7rem;font-size:.95rem;background:#fffdf9;border:1px solid rgba(201,169,110,.5);border-radius:12px;overflow:hidden}
+.sfr-season-rates caption{caption-side:top;text-align:left;font-weight:600;color:#1e3a2f;padding:.1rem 0 .4rem;font-size:.95rem}
+.sfr-season-rates th,.sfr-season-rates td{padding:.5rem .7rem;border-bottom:1px solid rgba(30,58,47,.12);text-align:right;color:#1e3a2f}
+.sfr-season-rates thead th{font-weight:500;font-size:.82rem;color:#4a564f;background:#f4efe6}
+.sfr-season-rates th:first-child,.sfr-season-rates td:first-child{text-align:left}
+.sfr-season-rates tbody th{font-weight:600}
+.sfr-season-rates tbody th small{display:block;font-weight:400;font-size:.78rem;color:#5c675f}
+.sfr-season-rates td{font-weight:600;font-variant-numeric:tabular-nums}
+.sfr-season-rates tbody tr:last-child th,.sfr-season-rates tbody tr:last-child td{border-bottom:0}
+.lp-season select{width:100%;max-width:100%;min-height:46px;padding:.55rem .8rem;border:1px solid rgba(30,58,47,.28);border-radius:12px;background:#fff;color:#1e3a2f;font:inherit;font-size:1rem;font-weight:500}
+.lp-season select:focus-visible{outline:2px solid #c9a96e;outline-offset:2px}
+.lp-season-rates{margin:.15rem 0 0;font-size:.92rem;line-height:1.45;color:#1e3a2f;font-weight:500}
+.lp-season-note{margin:0;font-size:.84rem;line-height:1.45;color:#5c675f}
+.lp-season-note a{color:#1e3a2f}
