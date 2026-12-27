@@ -303,6 +303,20 @@
     setTimeout(update, 300);
   }
 
+  /* ---------- Pre-tick private chauffeur extra from URL ---------- */
+  function setupChauffeurExtra() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var ex = (params.get("extras") || "").split(",").map(function (s) { return s.trim().toLowerCase(); });
+      if (ex.indexOf("private-chauffeur") === -1) return;
+      var box = [].slice.call(document.querySelectorAll("[name='extras']")).find(function (c) { return /chauffeur/i.test(c.value); });
+      if (box && !box.checked) {
+        box.checked = true;
+        box.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    } catch (e) {}
+  }
+
   /* ---------- Something else details ---------- */
   function setupExtraNote() {
     var note = document.getElementById("extra_note");
@@ -541,7 +555,7 @@
         refresh();
         setupNextAvailable();
       }
-      if (isBook) { setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); setupTypedBooked(); }
+      if (isBook) { setupChauffeurExtra(); setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); setupTypedBooked(); }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarSwipe); else setupCalendarSwipe();
