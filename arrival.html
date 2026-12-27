@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="google-site-verification" content="VD4jQGRDOiEAtLxHHkKcvScHXlj5be9fxXnLLevxFck" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome | Tigh na Beinn · SFR Stays</title>
+  <title>Welcome &amp; Arrival Hub | Tigh na Beinn · SFR Stays</title>
   <meta name="description" content="Arrival information for guests who have booked Tigh na Beinn. This page is not listed on the site.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#1E3A2F">
@@ -51,10 +51,55 @@
   <header class="page-intro wrap">
     <p class="kicker">Your stay</p>
     <h1>Welcome to Tigh na Beinn</h1>
+    <p class="lede">Everything for your stay, all in one place.</p>
   </header>
   <section class="section">
     <div class="wrap prose legal">
-      <p>We look forward to welcoming you. Running late, or need anything? Message us on WhatsApp or call 07546 379089.</p>
+      <style>
+        .hub-contact{display:grid;gap:.55rem;margin:1rem 0 .9rem}
+        .hub-contact a{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.7rem 1.1rem;border-radius:999px;font-family:'Jost',sans-serif;font-weight:500;font-size:1rem;text-decoration:none;border:1.5px solid #1e3a2f;box-sizing:border-box}
+        .hub-contact .hub-wa{background:#1e3a2f;color:#f4efe6}
+        .hub-contact .hub-wa:hover,.hub-contact .hub-wa:focus-visible{background:#12241c;color:#fff}
+        .hub-contact .hub-alt{background:#fffdf9;color:#1e3a2f}
+        .hub-contact .hub-alt:hover,.hub-contact .hub-alt:focus-visible{background:#f4efe6}
+        .hub-contact svg{flex:none}
+        @media (min-width:700px){.hub-contact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        .hub-jumps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem;margin:.2rem 0 .4rem;padding:0;list-style:none}
+        .hub-jumps li:nth-child(-n+2){grid-column:span 3}
+        .hub-jumps li:nth-child(n+3){grid-column:span 2}
+        .hub-jumps a{width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+        @media (min-width:700px){.hub-jumps{display:flex;flex-wrap:wrap}.hub-jumps a{width:auto}}
+        .hub-jumps li{margin:0}
+        .hub-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid rgba(201,169,110,.85);background:#fffdf9;color:#1e3a2f;font-size:.92rem;font-weight:500;text-decoration:none;line-height:1.2}
+        .hub-jumps a:hover,.hub-jumps a:focus-visible{background:#f4efe6;border-color:#c9a96e}
+        .hub-sec{scroll-margin-top:5.5rem}
+        .hub-list{list-style:none;padding:0;margin:.6rem 0 1rem;display:grid;gap:.55rem}
+        .hub-list li{background:#fffdf9;border:1px solid rgba(201,169,110,.45);border-radius:14px;padding:.75rem .95rem;margin:0;line-height:1.5}
+        .hub-list li strong{color:#1e3a2f}
+        .hub-safety{background:#fffdf9;border:1px solid #c9a96e;border-left:4px solid #1e3a2f;border-radius:14px;padding:.9rem 1rem;margin:1rem 0}
+        .hub-safety h3{margin:0 0 .4rem;color:#1e3a2f}
+        .hub-safety ul{margin:.2rem 0 0;padding-left:1.2rem}
+        .hub-safety li{margin:.3rem 0}
+        @media (min-width:760px){.hub-list.hub-2{grid-template-columns:1fr 1fr}}
+      </style>
+      <p>We look forward to welcoming you. If you need anything at all, just send us a message.</p>
+      <div class="hub-contact" aria-label="Contact SFR Stays">
+        <a class="hub-wa" data-whatsapp href="https://wa.me/447546379089?text=Hi%2C%20we%27re%20staying%20at%20Tigh%20na%20Beinn%20and%20have%20a%20question"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.3A8.6 8.6 0 0 0 4.7 16.2L3.6 20.4l4.3-1.1A8.6 8.6 0 1 0 12 3.3zm4.7 12.2c-.2.5-1.1 1-1.5 1-.4.1-.9.2-2.9-.6-2.4-1-4-3.4-4.1-3.6-.1-.2-1-1.3-1-2.4s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .3 0 .5.4.2.5.6 1.8.7 2 .1.1 0 .3-.2.4l-.4.4c-.1.1-.2.3 0 .5.1.3.6 1.1 1.4 1.8.9.8 1.7 1 2 .1.1.2.4.1.5 0l.6-.7c.1-.2.3-.1.5-.1l1.9.9c.2.1.3.2.4.3.1.3 0 .7-.1.9z"/></svg><span>WhatsApp 07546 379089</span></a>
+        <a class="hub-alt" href="tel:+447546379089">Call 07546 379089</a>
+        <a class="hub-alt" href="mailto:sfrstaysltd@gmail.com">Email us</a>
+      </div>
+      <nav aria-label="Quick links for your stay">
+        <ul class="hub-jumps">
+          <li><a href="#check-in">Check-in</a></li>
+          <li><a href="#hot-tub">Hot tub</a></li>
+          <li><a href="#lodge-basics">Stove &amp; basics</a></li>
+          <li><a href="#dogs-out">Dogs out &amp; about</a></li>
+          <li><a href="#check-out">Check&#8209;out</a></li>
+        </ul>
+      </nav>
+
+      <h2 class="hub-sec" id="check-in">Check-in</h2>
+      <p>Check-in is from 3pm. It is self check-in with a key safe, so you can arrive whenever suits you after 3pm. Your key safe details are in your arrival message.</p>
       <div class="lux-grid lux-2 arrival-lux">
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3M15 12v2.2"/></svg></span><h3>Check-in</h3><p>From 3pm. Arrive whenever suits you after that.</p></article>
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Check-out</h3><p>By 11am, so we can get the lodge ready for the next guests.</p></article>
@@ -62,7 +107,7 @@
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5a13.5 13.5 0 0 1 18 0"/><path d="M6 13a9 9 0 0 1 12 0"/><path d="M9 16.3a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="19.3" r=".6"/></svg></span><h3>Wi-Fi</h3><p>The network name and password are in the welcome book in the lodge. Kindly keep these details to yourselves, rather than sharing them online.</p></article>
       </div>
       <p>There are no cameras inside the lodge.</p>
-      <h2>Getting here</h2>
+      <h3>Getting here</h3>
       <p>From Aberdeen, follow the A93 to Banchory, then head on to Strachan. Go through Strachan and turn right at the Castlewood sign. Follow the road to the park entrance, then follow the park signs to Plot 24, Tigh na Beinn. It is the first lodge on the left.</p>
       <p>The map pin marks Tigh na Beinn. If your signal drops, follow the park signs to Plot 24.</p>
       <p><a class="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=57.0220206,-2.5687663">Get directions</a></p>
@@ -70,9 +115,25 @@
         <iframe src="https://maps.google.com/maps?q=57.0220206,-2.5687663&amp;z=17&amp;output=embed" title="Map showing Tigh na Beinn at Castlewood Holiday Park, Strachan" loading="lazy"></iframe>
       </div>
       <p>Parking is free and private, beside the lodge, with space for two cars. There is no EV charging, so we’d be grateful if you didn’t charge a vehicle from a domestic socket.</p>
-      <h2 id="hot-tub-safety">Hot tub safety</h2>
-      <p>Please turn the hot tub off by 11pm. Quiet hours are 11pm to 8am. Pop the cover back on and lock it after every use. Read the <a href="lodge.html#hot-tub-safety">hot tub rules</a> in the guide, or in the welcome book in the lodge.</p>
-      <style>
+
+      <h2 class="hub-sec" id="hot-tub">Hot tub quick-start &amp; safety</h2>
+      <ul class="hub-list">
+        <li><strong>Cover:</strong> unlock and lift the cover off, and pop it back on and lock it after every use.</li>
+        <li><strong>Before you step in:</strong> a quick shower helps keep the water lovely.</li>
+        <li><strong>Temperature and jets:</strong> use the controls below. We keep the water set around 38&ndash;40&deg;C.</li>
+        <li><strong>Off by 11pm:</strong> please turn the hot tub off by 11pm. Quiet hours are 11pm to 8am.</li>
+      </ul>
+      <div class="hub-safety">
+        <h3 id="hot-tub-safety">Hot tub safety</h3>
+        <ul>
+          <li><strong>Alcohol:</strong> for your safety, avoid using the hot tub after drinking alcohol. Keep sessions to around 15&ndash;20 minutes, and stay hydrated.</li>
+          <li><strong>No glass:</strong> no glass in or around the tub. No jewellery, and keep your head out of the water.</li>
+          <li><strong>Children:</strong> children under 5 cannot use the hot tub, and under-16s can only use it with an adult in the tub.</li>
+          <li><strong>Deck:</strong> take care on the deck, especially in frost, ice or when it is wet.</li>
+          <li><strong>Dogs:</strong> dogs are welcome in the lodge, just not in the hot tub.</li>
+        </ul>
+      </div>
+            <style>
         .tub-panel{margin:1rem 0 1.2rem}
         .tub-panel img{display:block;width:100%;max-width:46rem;height:auto;border-radius:18px;border:1px solid var(--line,#e3dccd);background:#fff}
         .tub-panel figcaption{margin-top:.45rem;font-size:.92rem;opacity:.8}
@@ -95,15 +156,45 @@
         <li><span class="tub-key" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><div><strong>Light (sun icon)</strong>Switch the underwater LED lights on or off.</div></li>
         <li><span class="tub-key" aria-hidden="true">&#8801;</span><div><strong>Menu (&#8801;)</strong>Please don’t press — this opens the system settings menu, which is already set up to keep the tub heated and ready for you.</div></li>
       </ul>
-      <h2>House rules</h2>
+      <p>More details are in the <a href="lodge.html#hot-tub-safety">hot tub rules</a> and the welcome book in the lodge.</p>
+
+      <h2 class="hub-sec" id="lodge-basics">Electric stove &amp; lodge basics</h2>
+      <ul class="hub-list hub-2">
+        <li><strong>Electric stove:</strong> the living room has an electric stove, lovely for warming up after the hot tub.</li>
+        <li><strong>Heating:</strong> heating is included, so feel free to keep the lodge cosy.</li>
+        <li><strong>Wi-Fi:</strong> Wi-Fi is free. The network name and password are in the welcome book in the lodge.</li>
+        <li><strong>Kitchen:</strong> the kitchen is equipped for eight, with a dishwasher, fridge and freezer.</li>
+        <li><strong>Washing machine:</strong> there is a washing machine in the lodge.</li>
+        <li><strong>Parking:</strong> free parking for two cars beside the lodge. There is no EV charging.</li>
+        <li><strong>Quiet hours:</strong> 11pm to 8am, so the park stays peaceful for everyone.</li>
+        <li><strong>Smoking:</strong> the lodge is smoke-free and vape-free indoors. Smoking and vaping are welcome on the deck.</li>
+      </ul>
+      <h3>House rules</h3>
       <p>The short list is in the <a href="faq.html">house rules</a>. Full details are in our <a href="terms.html">booking terms</a>.</p>
-      <h2>Safety</h2>
-      <p>The lodge has smoke alarms, a carbon monoxide detector, fire extinguishers and a fire blanket. The smoke alarms, extinguishers and fire blanket are in the main living and kitchen areas. They’re there for everyone’s safety, so please leave them in place, and tell us straight away if an alarm sounds or anything looks damaged or missing.</p>
+      <h3>Safety</h3>
+      <p>The lodge has smoke alarms, a carbon monoxide detector, fire extinguishers and a fire blanket. The smoke alarms, extinguishers and fire blanket are in the main living and kitchen areas. They&rsquo;re there for everyone&rsquo;s safety, so please leave them in place, and tell us straight away if an alarm sounds or anything looks damaged or missing.</p>
       <ul>
       <li>In an emergency, leave the lodge and go to a safe place away from the building. Call 999, then message us.</li>
       </ul>
-      <h2>Before you head off</h2>
-      <p>Check-out is by 11am — just a few quick things to help us get ready for our next guests:</p>
+      <details>
+      <summary>If you need help</summary>
+      <p>999 for an emergency. NHS 24 on 111 if it is urgent but not 999.</p>
+      <p>Adults: <a href="https://www.nhsgrampian.org/hospital-hub/aberdeen-royal-infirmary/">Aberdeen Royal Infirmary</a>, Foresterhill. Under-16s: <a href="https://www.rach.scot.nhs.uk/departments/accident-emergency/">Royal Aberdeen Children’s Hospital</a>, next door.</p>
+      <p>Banchory Group Practice, 0345 013 0750. Police non-emergency: 101.</p>
+      </details>
+
+      <h2 class="hub-sec" id="dogs-out">Dog-friendly local spots</h2>
+      <p>A few nearby favourites if you have your dog with you. Places can change their rules, so it is worth a quick check before you go.</p>
+      <ul class="hub-list">
+        <li><strong>Crathes estate trails</strong> (about 20 min): dogs are welcome on the estate trails and grounds outside. Only assistance dogs are allowed inside the castle, the walled garden and the Wild Wood play area.</li>
+        <li><strong>Finzean Estate Farm Shop &amp; Tearoom</strong> (about 10 min): dogs are welcome on the outdoor patio.</li>
+        <li><strong>Potarch Caf&eacute;</strong> (about 8&ndash;10 min): brunch, coffee and cakes by the old bridge, next to the Dinnie Stones. Popular with dog walkers. Open Thursday to Monday.</li>
+        <li><strong>Scolty Hill, the Falls of Feugh and the Deeside Way</strong> (about 10 min): lovely dog walks close to Banchory. Please keep dogs under control around livestock and wildlife.</li>
+      </ul>
+      <p>No shop in Strachan. Banchory is about 10 minutes. <a href="guide.html">The Deeside guide</a> has the longer list.</p>
+
+      <h2 class="hub-sec" id="check-out">Easy 11am check-out checklist</h2>
+      <p>Check-out is by 11am &mdash; just a few quick things to help us get ready for our next guests:</p>
       <div class="lux-grid lux-2 departure-lux">
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11h19"/><path d="M9 7.5c0-1.2 1-1.4 1-2.6M13 7.5c0-1.2 1-1.4 1-2.6"/></svg></span><h3>Dishes</h3><p>Pop any used dishes in the dishwasher and switch it on (or give them a quick wash).</p></article>
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14-14-.5 9-5.5 14-14 14z"/><path d="M5 19c3-4 6.5-7 10-9"/></svg></span><h3>Rubbish &amp; recycling</h3><p>Drop rubbish and recycling into the bins just across from the lodge on your way out.</p></article>
@@ -112,18 +203,12 @@
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><h3>Windows &amp; door</h3><p>Check that windows are closed and lock the front door behind you.</p></article>
       <article class="lux-card"><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3M15 12v2.2"/></svg></span><h3>Key safe</h3><p>Pop the key back in the key safe and close it securely.</p></article>
       </div>
-      <p>Enjoy a last coffee on the deck before you head off, and safe travels home — we’d love to welcome you back anytime.</p>
-      <p>WhatsApp or call 07546 379089.</p>
-      <details>
-      <summary>If you need help</summary>
-      <p>999 for an emergency. NHS 24 on 111 if it is urgent but not 999.</p>
-      <p>Adults: <a href="https://www.nhsgrampian.org/hospital-hub/aberdeen-royal-infirmary/">Aberdeen Royal Infirmary</a>, Foresterhill. Under-16s: <a href="https://www.rach.scot.nhs.uk/departments/accident-emergency/">Royal Aberdeen Children’s Hospital</a>, next door.</p>
-      <p>Banchory Group Practice, 0345 013 0750. Police non-emergency: 101.</p>
-      </details>
-      <details>
-      <summary>Shops, food and walks</summary>
-      <p>No shop in Strachan. Banchory is about 10 minutes. <a href="guide.html">The Deeside guide</a> has the longer list.</p>
-      </details>
+      <p>Enjoy a last coffee on the deck before you head off, and safe travels home &mdash; we&rsquo;d love to welcome you back anytime.</p>
+      <div class="hub-contact" aria-label="Contact SFR Stays before you leave">
+        <a class="hub-wa" data-whatsapp href="https://wa.me/447546379089?text=Hi%2C%20we%27re%20staying%20at%20Tigh%20na%20Beinn%20and%20have%20a%20question"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3.3A8.6 8.6 0 0 0 4.7 16.2L3.6 20.4l4.3-1.1A8.6 8.6 0 1 0 12 3.3zm4.7 12.2c-.2.5-1.1 1-1.5 1-.4.1-.9.2-2.9-.6-2.4-1-4-3.4-4.1-3.6-.1-.2-1-1.3-1-2.4s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .3 0 .5.4.2.5.6 1.8.7 2 .1.1 0 .3-.2.4l-.4.4c-.1.1-.2.3 0 .5.1.3.6 1.1 1.4 1.8.9.8 1.7 1 2 .1.1.2.4.1.5 0l.6-.7c.1-.2.3-.1.5-.1l1.9.9c.2.1.3.2.4.3.1.3 0 .7-.1.9z"/></svg><span>WhatsApp 07546 379089</span></a>
+        <a class="hub-alt" href="tel:+447546379089">Call 07546 379089</a>
+        <a class="hub-alt" href="mailto:sfrstaysltd@gmail.com">Email us</a>
+      </div>
       <p>SFR Stays</p>
     </div>
   </section>
@@ -168,7 +253,7 @@
             <a href="faq.html">FAQ</a>
           </div>
         </details>
-        <details class="footer-col" open>
+        <details class="footer-col">
           <summary>Contact</summary>
           <div class="footer-links">
             <a data-whatsapp href="https://wa.me/447546379089?text=Hi%20SFR%20Stays%2C%20I%27d%20like%20to%20ask%20about%20a%20stay">WhatsApp</a>
