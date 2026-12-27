@@ -123,6 +123,340 @@
     return el;
   }
 
+  /* ---------- Promo codes (27 Dec 2026) ----------
+     "Have a promo code?" inside the live quote on book.html and availability.html. Codes are checked live
+     against the Tigh na Beinn app. An applied code is checked again whenever the dates or dog count change,
+     and removed with the app's message if it no longer fits. On Send enquiry a 1-time code is redeemed;
+     if the app says it can't be redeemed the enquiry is not sent, but if the app can't be reached the
+     enquiry still goes through. */
+  var PROMO_API = "https://tigh-na-beinn.apps.grok.bot/api/public/promo";
+  var PROMO_STORE = "sfrPromoCode";
+  var promo = { code: "", pending: "", applied: null, open: false, busy: false, message: "", draft: "", focus: false, seq: 0, timer: null, autoTried: "" };
+  var quoteState = null;
+  var quoteRefreshFn = null;
+  var quoteIsBook = false;
+  var promoBypass = false;
+  var promoRedeemedFor = "";
+
+  function promoPost(path, payload) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+    var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload), cache: "no-store" };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(PROMO_API + path, opts).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        if (timer) clearTimeout(timer);
+        if (!j || typeof j !== "object") throw new Error("bad response");
+        return j;
+      });
+    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  function promoStore(code) { try { if (code) sessionStorage.setItem(PROMO_STORE, code); else sessionStorage.removeItem(PROMO_STORE); } catch (e) {} }
+  function promoStored() { try { return sessionStorage.getItem(PROMO_STORE) || ""; } catch (e) { return ""; } }
+  function promoSafeLabel(label) {
+    var t = String(label || "").trim();
+    if (!t || /%|\bsave\b|\bsaved\b|\bwas\b|discount/i.test(t)) return "Promo code applied";
+    return t;
+  }
+  function promoKey(st) { return st ? [st.cin, st.cout, st.dogs, st.base].join("|") : ""; }
+  function promoMatches(st) {
+    var a = promo.applied;
+    return !!(a && st && st.bookable && a.cin === st.cin && a.cout === st.cout && a.dogs === st.dogs && Math.abs(a.base - st.base) < 0.005);
+  }
+  function setOfferField(code) {
+    var f = document.getElementById("offer_code");
+    if (f) f.value = code || "";
+  }
+  function promoRefresh() { if (quoteRefreshFn) quoteRefreshFn(); }
+
+  function promoValidate(code, st, opts) {
+    opts = opts || {};
+    code = String(code || "").trim();
+    if (!code) { promo.message = "Please enter a promo code."; promo.open = true; promoRefresh(); return Promise.resolve(false); }
+    if (!st || !st.bookable) { promo.message = "Please choose your dates first, then apply your promo code."; promo.open = true; promoRefresh(); return Promise.resolve(false); }
+    var seq = ++promo.seq;
+    promo.busy = true; promo.message = "";
+    if (!opts.silent) promoRefresh();
+    return promoPost("/validate", { code: code, checkIn: st.cin, checkOut: st.cout, nights: st.nights, dogs: st.dogs, baseAccommodationTotal: st.base })
+      .then(function (j) {
+        if (seq !== promo.seq) return false;
+        promo.busy = false;
+        if (j.valid === true && isFinite(Number(j.adjustedAccommodationTotal))) {
+          var adj = Number(j.adjustedAccommodationTotal);
+          var fin = isFinite(Number(j.finalTotal)) && j.finalTotal !== null ? Number(j.finalTotal) : adj + st.dogs * DOG_FEE;
+          promo.applied = { code: code, label: promoSafeLabel(j.label), adjusted: adj, final: fin, cin: st.cin, cout: st.cout, dogs: st.dogs, base: st.base };
+          promo.code = code; promo.pending = ""; promo.message = ""; promo.open = false; promo.draft = "";
+          promoStore(code); setOfferField(code);
+          promoRefresh();
+          return true;
+        }
+        var err = String(j.error || "Sorry, that promo code can't be used for these dates.");
+        if (opts.recheck) {
+          promo.applied = null; promo.code = ""; promoStore(""); setOfferField("");
+          promo.open = true; promo.draft = code;
+          promo.message = "Promo code " + code + " was removed. " + err;
+        } else {
+          promo.applied = null; promo.open = true; promo.draft = code; promo.message = err;
+        }
+        promoRefresh();
+        return false;
+      })
+      .catch(function () {
+        if (seq !== promo.seq) return false;
+        promo.busy = false;
+        if (opts.recheck) {
+          // Could not re-check after the dates changed: drop the code rather than keep a price that may not apply.
+          promo.applied = null; promo.code = ""; promoStore(""); setOfferField("");
+          promo.open = true; promo.draft = code;
+          promo.message = "Promo code " + code + " was removed because we couldn't re-check it for your new dates. Please apply it again.";
+        } else {
+          promo.open = true; promo.draft = code;
+          promo.message = "We couldn't check that promo code just now. Please try again in a moment.";
+        }
+        promoRefresh();
+        return false;
+      });
+  }
+
+  function promoAfterRender() {
+    var st = quoteState;
+    if (promo.applied && st && st.bookable && !promoMatches(st) && !promo.busy) {
+      clearTimeout(promo.timer);
+      var code = promo.applied.code;
+      promo.timer = setTimeout(function () {
+        if (promo.applied && quoteState && quoteState.bookable && !promoMatches(quoteState)) promoValidate(code, quoteState, { recheck: true });
+      }, 350);
+    }
+    if (!promo.applied && promo.pending && st && st.bookable && !promo.busy && promo.autoTried !== promoKey(st) + "|" + promo.pending) {
+      promo.autoTried = promoKey(st) + "|" + promo.pending;
+      promoValidate(promo.pending, st, {});
+    }
+    promoCarry();
+  }
+
+  function promoCarry() {
+    if (quoteIsBook) return;
+    var a = document.getElementById("cal-enquire");
+    if (!a || !/^book\.html/.test(a.getAttribute("href") || "")) return;
+    try {
+      var u = new URL(a.href);
+      if (promo.applied) u.searchParams.set("promo", promo.applied.code); else u.searchParams.delete("promo");
+      if (u.toString() !== a.href) a.href = u.toString();
+    } catch (e) {}
+  }
+
+  function promoHtml() {
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var h = '<div class="promo" data-promo>';
+    if (promo.applied && promoMatches(quoteState)) {
+      h += '<p class="promo-pill"><span class="promo-pill-text">' + esc(promo.applied.label) + '</span><button type="button" class="promo-remove" data-promo-remove>Remove</button></p>';
+    } else if (promo.applied) {
+      h += '<p class="promo-checking" role="status">Checking your promo code for these dates…</p>';
+    } else if (!promo.open) {
+      h += '<button type="button" class="promo-toggle" data-promo-toggle aria-expanded="false">Have a promo code?</button>';
+      if (promo.message) h += '<p class="promo-msg" role="status">' + esc(promo.message) + '</p>';
+    } else {
+      h += '<div class="promo-entry"><label class="promo-label" for="promo-code">Promo code</label>' +
+        '<div class="promo-row"><input id="promo-code" class="promo-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" value="' + esc(promo.draft) + '"' + (promo.busy ? ' readonly' : '') + '>' +
+        '<button type="button" class="promo-apply" data-promo-apply' + (promo.busy ? ' disabled' : '') + '>' + (promo.busy ? 'Checking…' : 'Apply') + '</button></div></div>';
+      if (promo.message) h += '<p class="promo-msg" role="status">' + esc(promo.message) + '</p>';
+    }
+    return h + '</div>';
+  }
+
+  function promoMount(box) {
+    if (!box || box.hidden) return;
+    var old = box.querySelector("[data-promo]");
+    if (old) old.remove();
+    box.insertAdjacentHTML("beforeend", promoHtml());
+    if (promo.focus) {
+      promo.focus = false;
+      var inp = box.querySelector("#promo-code");
+      if (inp) { try { inp.focus({ preventScroll: true }); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+    }
+  }
+
+  function ensureCancelLink(box) {
+    if (!box || !box.parentElement) return;
+    var p = document.getElementById("quote-cancel-link");
+    if (!p) {
+      p = document.createElement("p");
+      p.id = "quote-cancel-link";
+      p.className = "quote-cancel";
+      p.innerHTML = '<a href="terms.html#cancellation">Cancellation policy</a>';
+    }
+    if (box.nextElementSibling !== p) box.insertAdjacentElement("afterend", p);
+  }
+
+  function promoAdjustedTotal() {
+    if (!promo.applied || !quoteState || !promoMatches(quoteState)) return null;
+    return Math.round((promo.applied.final + (quoteState.extras || 0)) * 100) / 100;
+  }
+
+  function setupPromoUi() {
+    var box = document.getElementById("live-quote");
+    if (!box || box.getAttribute("data-promo-bound") === "1") return;
+    box.setAttribute("data-promo-bound", "1");
+    box.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-promo-toggle],[data-promo-apply],[data-promo-remove]") : null;
+      if (!t) return;
+      e.preventDefault();
+      if (t.hasAttribute("data-promo-toggle")) {
+        promo.open = true; promo.focus = true; promoRefresh();
+      } else if (t.hasAttribute("data-promo-apply")) {
+        var inp = box.querySelector("#promo-code");
+        promo.draft = inp ? inp.value : promo.draft;
+        promoValidate(promo.draft, quoteState, {});
+      } else if (t.hasAttribute("data-promo-remove")) {
+        promo.seq++; promo.applied = null; promo.code = ""; promo.pending = ""; promo.message = ""; promo.draft = ""; promo.open = false; promo.busy = false;
+        promoStore(""); setOfferField(""); promoRefresh();
+      }
+    });
+    box.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "promo-code") promo.draft = e.target.value;
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.target && e.target.id === "promo-code" && e.key === "Enter") {
+        e.preventDefault();
+        promo.draft = e.target.value;
+        promoValidate(promo.draft, quoteState, {});
+      }
+    });
+    // Keep the cancellation link and the carried code in place if the quote is hidden or moved.
+    new MutationObserver(function () { ensureCancelLink(box); promoCarry(); }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+    var enq = document.getElementById("cal-enquire");
+    if (enq && !quoteIsBook) new MutationObserver(function () { promoCarry(); }).observe(enq, { attributes: true, attributeFilter: ["href"] });
+  }
+
+  function promoLines(text) {
+    if (!promo.applied || !text) return text;
+    var total = promoAdjustedTotal();
+    if (text.indexOf("Promo code: ") !== -1) return text;
+    var lines = "Promo code: " + promo.applied.code + " (" + promo.applied.label + ")" +
+      "\nAccommodation with promo code: " + money(promo.applied.adjusted) +
+      (total !== null ? "\nTotal with promo code: " + money(total) : "");
+    if (/\nOffer code: [^\n]*/.test(text)) return text.replace(/\nOffer code: [^\n]*/, "\n" + lines);
+    if (/\nMessage: /.test(text)) return text.replace(/\nMessage: /, "\n" + lines + "\nMessage: ");
+    return text + "\n" + lines;
+  }
+  function promoPatchLinks(root) {
+    if (!promo.applied || !root || !root.querySelectorAll) return;
+    var links = [].slice.call(root.querySelectorAll("a[href^='https://wa.me/'], a[href^='mailto:']"));
+    links.forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        var key = u.protocol === "mailto:" ? "body" : "text";
+        var t = u.searchParams.get(key);
+        if (!t || !/I'd like to book Tigh na Beinn|^Name: /.test(t)) return;
+        var nt = promoLines(t);
+        if (nt !== t) { u.searchParams.set(key, nt); a.href = u.toString(); }
+      } catch (e) {}
+    });
+  }
+
+  var promoStopMsg = "";
+  function promoShowSendError(msg) {
+    var y = document.getElementById("form-status");
+    if (!y) return;
+    promoStopMsg = msg;
+    var paint = function () {
+      if (!promoStopMsg) return;
+      if (y.hidden) y.hidden = false;
+      if (y.textContent !== promoStopMsg) y.textContent = promoStopMsg;
+      // Drop the generic "email us instead" WhatsApp fallback the form adds after a failed send.
+      var n = y.nextElementSibling;
+      while (n && n.classList && n.classList.contains("wa-send")) { var nx = n.nextElementSibling; n.remove(); n = nx; }
+    };
+    paint();
+    [0, 50, 250, 800].forEach(function (t) { setTimeout(paint, t); });
+    y.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function setupPromoSubmit() {
+    var form = document.getElementById("enquiry-form");
+    if (!form || typeof window.fetch !== "function") return;
+    var prevFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var self = this;
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      if (url.indexOf("formsubmit.co") === -1 || !init || typeof init.body !== "string" || !promo.applied) {
+        return prevFetch.call(self, input, init);
+      }
+      var applied = promo.applied;
+      var st = quoteState;
+      var nameEl = document.getElementById("name");
+      var send = function () {
+        var nextInit = init;
+        try {
+          var body = JSON.parse(init.body);
+          if (body && typeof body === "object" && !Array.isArray(body)) {
+            var total = promoAdjustedTotal();
+            body.offer_code = applied.code;
+            body["Promo code"] = applied.code;
+            body["Promo"] = applied.label;
+            body["Accommodation with promo code"] = money(applied.adjusted);
+            if (total !== null) body["Total with promo code"] = money(total);
+            nextInit = Object.assign({}, init, { body: JSON.stringify(body) });
+          }
+        } catch (e) {}
+        return prevFetch.call(self, input, nextInit);
+      };
+      var stop = function (msg) {
+        promo.applied = null; promo.code = ""; promoStore(""); setOfferField("");
+        promo.open = true; promo.draft = applied.code; promo.message = msg;
+        promoRefresh();
+        setTimeout(function () { promoShowSendError(msg + " Your enquiry has not been sent. Please remove the promo code or check it, then send again."); }, 0);
+        return new Response(JSON.stringify({ success: false, promo: true }), { status: 409, headers: { "Content-Type": "application/json" } });
+      };
+      var redeemKey = applied.code + "|" + (st ? st.cin + "|" + st.cout : "");
+      var redeem = promoRedeemedFor === redeemKey ? Promise.resolve({ redeemed: true }) : promoPost("/redeem", {
+        code: applied.code,
+        checkIn: st ? st.cin : "",
+        checkOut: st ? st.cout : "",
+        guestName: nameEl ? String(nameEl.value || "").trim() : "",
+        baseAccommodationTotal: st ? st.base : applied.base,
+        dogs: st ? st.dogs : applied.dogs
+      });
+      return redeem.then(function (j) {
+        if (j && j.redeemed === false) return stop(String(j.error || "This promo code can't be used."));
+        if (j && j.redeemed === true) promoRedeemedFor = redeemKey;
+        return send();
+      }, function () {
+        // App unreachable: never lose a genuine enquiry. The code is still shown in the enquiry email.
+        return send();
+      });
+    };
+    // If the dates changed and the code no longer fits, wait for the re-check before sending.
+    form.addEventListener("submit", function (e) {
+      promoStopMsg = "";
+      if (promoBypass) { promoBypass = false; return; }
+      if (!(promo.applied && quoteState && quoteState.bookable && (!promoMatches(quoteState) || promo.busy))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      clearTimeout(promo.timer);
+      var code = promo.applied.code;
+      promoValidate(code, quoteState, { recheck: true }).then(function () {
+        if (promo.applied) {
+          promoBypass = true;
+          if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        } else {
+          var box = document.getElementById("live-quote");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }, true);
+    var host = document.getElementById("enquiry") || document.body;
+    new MutationObserver(function () { promoPatchLinks(document); }).observe(host.parentElement || host, { childList: true, subtree: true });
+  }
+
+  function setupPromo() {
+    quoteIsBook = !!document.getElementById("enquiry-form");
+    var fromUrl = "";
+    try { fromUrl = new URLSearchParams(window.location.search).get("promo") || ""; } catch (e) {}
+    promo.pending = String(fromUrl || promoStored() || "").trim();
+    if (quoteIsBook) setupPromoSubmit();
+  }
+
   /* ---------- Live quote ---------- */
   function quoteBox(id) {
     var el = document.createElement("div");
@@ -149,15 +483,26 @@
     });
     return out;
   }
+  function promoCaptureDraft(box) {
+    if (!box) return;
+    var inp = box.querySelector("#promo-code");
+    if (inp) {
+      promo.draft = inp.value;
+      if (document.activeElement === inp) promo.focus = true;
+    }
+  }
+
   function renderQuote(box, cin, cout, opts) {
     if (!box) return;
-    if (!cin || !cout || cout <= cin) { box.hidden = true; box.innerHTML = ""; return; }
+    promoCaptureDraft(box);
+    if (!cin || !cout || cout <= cin) { box.hidden = true; box.innerHTML = ""; quoteState = null; return; }
     var nights = nightsBetween(cin, cout);
     var need = minStay(nights);
     if (nights.length < need) {
       // Below the minimum stay: show the minimum-stay message only, never a bookable price.
       box.innerHTML = '<p class="lq-kicker">Your quote</p><p class="lq-note lq-minstay">' + minStayMsg(need) + ' Please choose a later departure date.</p>';
       box.hidden = false;
+      quoteState = { cin: cin, cout: cout, nights: nights.length, dogs: opts.form ? dogCount() : 0, base: lodgingTotal(nights), extras: 0, bookable: false };
       return;
     }
     var lodging = lodgingTotal(nights);
@@ -172,13 +517,28 @@
         rows.push('<div class="lq-row' + (winter ? ' lq-deal' : '') + '"><span>' + (winter ? 'Winter Midweek <small>' : '') + g.count + ' ' + days + ' ' + (g.count === 1 ? 'night' : 'nights') + (winter ? ', ' : ' <small>') + (g.season.key === 'festive' ? '' : g.season.label + ' ') + 'at ' + money(g.rate) + '</small></span><strong>' + money(g.count * g.rate) + '</strong></div>');
       });
     }
-    var total = lodging;
+    var dogsNow = opts.form ? dogCount() : 0;
+    quoteState = { cin: cin, cout: cout, nights: nights.length, dogs: dogsNow, base: lodging, extras: 0, bookable: true };
+    var promoOn = promoMatches(quoteState);
+    if (promoOn) {
+      // Promo applied: show one accommodation line at the promo price (no "was" price, no discount wording).
+      rows = ['<div class="lq-row"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + '</small></span><strong>' + money(promo.applied.adjusted) + '</strong></div>'];
+    }
+    var total = promoOn ? promo.applied.adjusted : lodging;
     if (opts.form) {
-      var dogs = dogCount();
-      if (dogs) { var dc = dogs * DOG_FEE; total += dc; rows.push('<div class="lq-row"><span>' + (dogs === 1 ? "1 dog" : dogs + " dogs") + '</span><strong>' + money(dc) + '</strong></div>'); }
+      var dogs = dogsNow;
+      if (dogs) {
+        var dc = dogs * DOG_FEE;
+        if (promoOn) dc = Math.max(0, Math.round((promo.applied.final - promo.applied.adjusted) * 100) / 100);
+        total += dc; rows.push('<div class="lq-row"><span>' + (dogs === 1 ? "1 dog" : dogs + " dogs") + '</span><strong>' + money(dc) + '</strong></div>');
+      } else if (promoOn) {
+        total = promo.applied.final;
+      }
       var ex = extras();
-      ex.priced.forEach(function (e) { total += e.amount; rows.push('<div class="lq-row"><span>' + e.label + '</span><strong>' + money(e.amount) + '</strong></div>'); });
+      ex.priced.forEach(function (e) { total += e.amount; quoteState.extras += e.amount; rows.push('<div class="lq-row"><span>' + e.label + '</span><strong>' + money(e.amount) + '</strong></div>'); });
       if (ex.por.length) rows.push('<p class="lq-note">Price on request, confirmed by email: ' + ex.por.join(", ") + '.</p>');
+    } else if (promoOn) {
+      total = promo.applied.final;
     }
     rows.push('<div class="lq-row lq-total"><span>Total <small>cleaning included</small></span><strong>' + money(total) + '</strong></div>');
     // Payment: 25% by bank transfer within 48 hours of our quote books the dates; balance due six weeks
@@ -197,6 +557,8 @@
     rows.push('<p class="lq-note">Estimate. We confirm your exact price by email.</p>');
     box.innerHTML = '<p class="lq-kicker">Your quote</p>' + rows.join("");
     box.hidden = false;
+    promoMount(box);
+    promoAfterRender();
   }
 
   /* Older estimate line (main bundle) under the form / calendar: the main bundle prices each night by season.
@@ -542,6 +904,7 @@
   }
 
   function init() {
+    setupPromo();
     var cal = document.getElementById("calendar");
     var isBook = !!document.getElementById("enquiry-form");
     loadBooked().then(function () {
@@ -582,7 +945,10 @@
         }
         var grid = document.getElementById("cal-grid");
         if (grid) new MutationObserver(function () { setTimeout(refresh, 0); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+        quoteRefreshFn = refresh;
         refresh();
+        setupPromoUi();
+        ensureCancelLink(box);
         setupNextAvailable();
       }
       if (isBook) { setupChauffeurExtra(); setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); setupTypedBooked(); }
