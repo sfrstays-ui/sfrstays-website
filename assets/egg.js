@@ -9,6 +9,11 @@
     return /\/arrival\.html$/i.test(path);
   }
 
+  function isHome() {
+    const path = (location.pathname || "").replace(/\/+$/, "") || "/";
+    return path === "/" || /\/index\.html$/i.test(path);
+  }
+
   function toast(message, done) {
     const el = document.createElement("div");
     el.setAttribute("role", "status");
@@ -36,18 +41,39 @@
   }
 
   function goArrival() {
-    toast("🦌 You found it!", function () {
+    toast("You found it!", function () {
       if (!alreadyOnArrival()) location.assign(arrivalUrl);
     });
+  }
+
+  function goHome(el) {
+    if (isHome()) {
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      return;
+    }
+    location.assign(el.href || new URL("index.html", document.baseURI).href);
   }
 
   function attachEgg(el, interceptNav) {
     if (!el) return;
     let taps = [];
     let navTimer = null;
+    let eggFired = false;
 
     el.style.touchAction = "manipulation";
     if (!interceptNav) el.style.userSelect = "none";
+
+    function scheduleHome() {
+      if (!interceptNav || eggFired) return;
+      if (navTimer) clearTimeout(navTimer);
+      navTimer = setTimeout(function () {
+        navTimer = null;
+        taps = [];
+        if (!eggFired) goHome(el);
+      }, HOME_DELAY_MS);
+    }
 
     el.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -57,12 +83,18 @@
     if (interceptNav) {
       el.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // Previously every click was cancelled and only pointerup navigated home.
+        // A click without pointerup (pointercancel, some in-app browsers) did nothing.
         e.preventDefault();
+        if (eggFired) return;
         if (e.detail === 0) {
           if (navTimer) clearTimeout(navTimer);
+          navTimer = null;
           taps = [];
-          location.assign(el.href);
+          goHome(el);
+          return;
         }
+        if (!navTimer) scheduleHome();
       });
     }
 
@@ -78,26 +110,18 @@
       }
       if (taps.length >= TAPS_NEEDED) {
         taps = [];
+        eggFired = true;
         goArrival();
         return;
       }
-      if (interceptNav) {
-        navTimer = setTimeout(function () {
-          taps = [];
-          location.assign(el.href);
-        }, HOME_DELAY_MS);
-      }
+      if (interceptNav) scheduleHome();
     });
   }
-
-  // The homepage press-and-hold doorway to the retired Junior CEO page has been removed.
 
   function init() {
     const brand = document.querySelector("header a.brand");
     const footer = document.querySelector(".footer-brand");
-    const star = document.querySelector("[data-cabin-star]");
-    // The Junior CEO page this hold used to open has been retired, so the homepage
-    // now uses the same triple-tap arrival-page egg as the other pages.
+    if (brand && !brand.getAttribute("aria-label")) brand.setAttribute("aria-label", "SFR Stays home");
     attachEgg(brand, true);
     attachEgg(footer, false);
   }
