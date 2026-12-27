@@ -800,3 +800,10 @@ header a.brand{min-height:44px;padding:12px 10px 12px 2px;margin:-12px 0 -12px -
 
 /* Little Extras: balance a 5-card grid so the final catch-all spans cleanly on desktop */
 @media (min-width:760px){.lx-grid>.lx-card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}.lx-grid>.lx-card:last-child:nth-child(odd) .lx-photo{aspect-ratio:16/10;max-height:280px;height:100%}.lx-grid>.lx-card:last-child:nth-child(odd) .lx-body{justify-content:center;padding:1.4rem 1.8rem}.lx-grid>.lx-card:last-child:nth-child(odd) .lx-body .lux-ico{margin-top:0;margin-bottom:.65rem;border:0}}
+
+/* Footer on desktop (860px and wider): Stay, Explore and Policies stay open as normal columns,
+   even though they start collapsed on phones (Steve, 27 Dec 2026). */
+@media (min-width: 860px) {
+  .footer-cols details.footer-col:not([open]) > .footer-links { display: grid !important; }
+  .footer-cols details.footer-col::details-content { content-visibility: visible !important; display: block !important; }
+}

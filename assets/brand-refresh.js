@@ -84,7 +84,7 @@
     el.setAttribute("aria-label", "Winter offer");
     el.innerHTML = '<p class="offer-kicker">Winter offer · book direct</p>' +
       '<p class="offer-title">Winter Midweek Escape: £255 a night, Sunday to Thursday, January to March, two nights or more</p>' +
-      '<p class="offer-sub">Save £15 a night on direct bookings. Cleaning included.</p>';
+      '<p class="offer-sub">Cleaning, linen and the private hot tub included · Book direct by bank transfer</p>';
     return el;
   }
 
@@ -129,8 +129,7 @@
     var deal = dealPrice(nights);
     var rows = [];
     if (deal) {
-      rows.push('<div class="lq-row lq-deal"><span>Winter Midweek Deal <small>' + nights.length + ' nights at £255, Sun–Thu · was ' + money(lodging) + '</small></span><strong>' + money(deal) + '</strong></div>');
-      rows.push('<p class="lq-saving">Saving £' + (lodging - deal) + ' on direct bookings</p>');
+      rows.push('<div class="lq-row lq-deal"><span>Winter Midweek <small>' + nights.length + ' nights at £255, Sun–Thu, January to March</small></span><strong>' + money(deal) + '</strong></div>');
       lodging = deal;
     } else {
       rows.push('<div class="lq-row"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + '</small></span><strong>' + money(lodging) + '</strong></div>');
@@ -176,8 +175,8 @@
       want = minStayMsg(need); hideNote = true;
     } else if (dealPrice(nights)) {
       var d = Math.max(0, Math.min(2, dogs || 0));
-      var dealTag = " · Winter Midweek Deal";
-      var base = text.textContent.replace(/ · Winter Midweek Deal$/, "");
+      var dealTag = " · Winter Midweek";
+      var base = text.textContent.replace(/ · Winter Midweek$/, "");
       var m = base.match(/^(.*?, .*?): £[\d,.]+(.*)$/);
       if (m) want = m[1] + ": " + money(dealPrice(nights) + d * DOG_FEE) + m[2] + dealTag;
     }
