@@ -827,3 +827,14 @@ header a.brand{min-height:44px;padding:12px 10px 12px 2px;margin:-12px 0 -12px -
 .lp-season-rates{margin:.15rem 0 0;font-size:.92rem;line-height:1.45;color:#1e3a2f;font-weight:500}
 .lp-season-note{margin:0;font-size:.84rem;line-height:1.45;color:#5c675f}
 .lp-season-note a{color:#1e3a2f}
+
+/* Calendar month title stays on one line between the arrows on phones (Steve, 27 Dec 2026) */
+.cal-toolbar h2{white-space:nowrap;text-align:center;flex:1 1 auto;min-width:0}
+@media (max-width:420px){
+  .cal-toolbar{padding-left:.65rem;padding-right:.65rem;gap:.35rem}
+  .cal-toolbar h2{font-size:1.4rem}
+  .cal-toolbar .icon-btn{width:40px;height:40px}
+}
+/* Anchors that landed under the sticky header */
+#price-estimator,#photo-credits,#included{scroll-margin-top:5.5rem}
+.cal-panel,.cal-card{scroll-margin-top:5rem}

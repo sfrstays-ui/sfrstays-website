@@ -590,4 +590,45 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarSwipe); else setupCalendarSwipe();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  /* Keep the calendar card clear of the sticky header when the page opens on #calendar.
+     The "Checking the calendar…" line above the calendar is removed once dates load, which
+     pulls the calendar up under the header if the jump was measured before that. Align the
+     card itself (its top does not move when that line goes) and re-align if layout shifts,
+     unless the visitor has started scrolling themselves. */
+  function setupCalendarAnchor() {
+    var cal = document.getElementById("calendar");
+    if (!cal) return;
+    var params = new URLSearchParams(window.location.search);
+    var wants = window.location.hash === "#calendar" || params.get("open") === "today";
+    if (!wants) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var userMoved = false;
+    var mark = function () { userMoved = true; };
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true }); });
+    function card() {
+      return document.querySelector(".cal-panel") || cal.closest(".cal-card") || document.querySelector(".cal-card") || cal;
+    }
+    function align() {
+      if (userMoved) return;
+      var h = window.location.hash;
+      if (h && h !== "#calendar") return;
+      if (!h && new URLSearchParams(window.location.search).get("open") !== "today") return;
+      var el = card();
+      var header = document.querySelector(".site-header");
+      var headerH = header ? header.getBoundingClientRect().height : 56;
+      var gap = 16;
+      var top = el.getBoundingClientRect().top + window.scrollY - headerH - gap;
+      if (Math.abs(el.getBoundingClientRect().top - (headerH + gap)) < 2) return;
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: "auto" });
+    }
+    var status = document.getElementById("cal-status");
+    if (status) new MutationObserver(function () { setTimeout(align, 30); }).observe(status, { childList: true, characterData: true, subtree: true, attributes: true });
+    var grid = document.getElementById("cal-grid");
+    if (grid) new MutationObserver(function () { setTimeout(align, 40); }).observe(grid, { childList: true });
+    window.addEventListener("load", function () { setTimeout(align, 80); setTimeout(align, 600); setTimeout(align, 1600); setTimeout(align, 3200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(align, 40); });
+    setTimeout(align, 120);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarAnchor); else setupCalendarAnchor();
 })();
