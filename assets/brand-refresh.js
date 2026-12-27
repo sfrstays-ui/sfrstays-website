@@ -39,11 +39,16 @@
     var d = dow(s);
     return d === 5 || d === 6 ? 297 : 270;
   }
-  /* Winter Midweek Deal (23 Dec 2026): £255 a night for stays of 2 or more nights where every night is Sunday to Thursday
-     and in January to March (2 nights £510, 3 nights £765, 4 nights £1,020, 5 nights £1,275). Saving £15 a night against £270.
-     Any Friday or Saturday night, or any night outside January to March, means normal prices. */
+  /* Winter Midweek (Steve, 27 Dec 2026): for stays of 2 or more nights, every Sunday to Thursday night in January to March
+     is £255, even when the stay also includes Friday or Saturday nights (those stay £297 a night).
+     Outside January to March, Sunday to Thursday is £270 and Friday and Saturday £297. Minimum 2 nights all year. */
   function isWinterMidweek(s) { var d = dow(s), m = Number(s.slice(5, 7)); return m >= 1 && m <= 3 && d !== 5 && d !== 6; }
-  function dealPrice(nights) { return nights.length >= 2 && nights.every(isWinterMidweek) ? DEAL_NIGHTLY * nights.length : 0; }
+  function winterNights(nights) { return nights.filter(isWinterMidweek).length; }
+  function nightRate(s) { return isWinterMidweek(s) ? DEAL_NIGHTLY : rate(s); }
+  /* Lodging total with Winter Midweek applied to each qualifying night; 0 when no Winter Midweek night is in the stay. */
+  function dealPrice(nights) {
+    return nights.length >= 2 && winterNights(nights) > 0 ? nights.reduce(function (a, n) { return a + nightRate(n); }, 0) : 0;
+  }
   /* Minimum stay: 2 nights all year, with no exceptions (Steve, 24 Dec 2026), mirroring the site (main bundle). */
   function minStay(nights) { return 2; }
   function minStayMsg(m) { return "Two nights is the minimum."; }
@@ -129,7 +134,16 @@
     var deal = dealPrice(nights);
     var rows = [];
     if (deal) {
-      rows.push('<div class="lq-row lq-deal"><span>Winter Midweek <small>' + nights.length + ' nights at £255, Sun–Thu, January to March</small></span><strong>' + money(deal) + '</strong></div>');
+      var wn = winterNights(nights), rest = nights.length - wn;
+      if (!rest) {
+        rows.push('<div class="lq-row lq-deal"><span>Winter Midweek <small>' + wn + (wn === 1 ? ' night' : ' nights') + ' at £255, Sun–Thu, January to March</small></span><strong>' + money(wn * DEAL_NIGHTLY) + '</strong></div>');
+      } else {
+        var wk = nights.filter(function (n) { var d = dow(n); return d === 5 || d === 6; }).length;
+        var other = rest - wk;
+        rows.push('<div class="lq-row lq-deal"><span>Winter Midweek <small>' + wn + ' Sunday–Thursday ' + (wn === 1 ? 'night' : 'nights') + ' at £255, January to March</small></span><strong>' + money(wn * DEAL_NIGHTLY) + '</strong></div>');
+        if (wk) rows.push('<div class="lq-row"><span>' + wk + ' Friday–Saturday ' + (wk === 1 ? 'night' : 'nights') + ' <small>at £297</small></span><strong>' + money(wk * 297) + '</strong></div>');
+        if (other) rows.push('<div class="lq-row"><span>' + other + ' Sunday–Thursday ' + (other === 1 ? 'night' : 'nights') + ' <small>at £270</small></span><strong>' + money(other * 270) + '</strong></div>');
+      }
       lodging = deal;
     } else {
       rows.push('<div class="lq-row"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + '</small></span><strong>' + money(lodging) + '</strong></div>');
