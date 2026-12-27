@@ -861,3 +861,11 @@ header a.brand{min-height:44px;padding:12px 10px 12px 2px;margin:-12px 0 -12px -
 .quote-cancel{margin:.55rem 1rem 0;text-align:right;font-size:.84rem;line-height:1.3}
 .quote-cancel a{color:#4a564f;text-decoration:underline;text-decoration-color:rgba(201,169,110,.9);text-underline-offset:3px}
 .quote-cancel a:hover{color:var(--pine)}
+/* Link promo note (?promo=CODE): shown above the calendar until dates are picked (27 Dec 2026) */
+.promo-ready{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 .8rem;padding:.45rem .45rem .45rem .9rem;border:1px solid var(--gold);border-radius:14px;background:var(--pine);color:#fbf8f3;max-width:min(640px,100%);box-sizing:border-box}
+.promo-ready[hidden]{display:none}
+.promo-ready-text{margin:0;min-width:0;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
+.promo-ready-text strong{color:var(--gold);font-weight:600;letter-spacing:.04em}
+.promo-ready-remove{flex:0 0 auto;min-height:32px;padding:.15rem .7rem;border:1px solid rgba(201,169,110,.8);border-radius:999px;background:transparent;color:#f4efe6;font:inherit;font-size:.82rem;cursor:pointer}
+.promo-ready-remove:hover{background:var(--gold);color:var(--pine-deep)}
+@media (max-width:380px){.promo-ready{padding-left:.75rem;gap:.4rem}.promo-ready-text{font-size:.86rem}.promo-ready-remove{padding:.15rem .55rem}}

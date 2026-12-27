@@ -131,7 +131,7 @@
      enquiry still goes through. */
   var PROMO_API = "https://tigh-na-beinn.apps.grok.bot/api/public/promo";
   var PROMO_STORE = "sfrPromoCode";
-  var promo = { code: "", pending: "", applied: null, open: false, busy: false, message: "", draft: "", focus: false, seq: 0, timer: null, autoTried: "" };
+  var promo = { code: "", pending: "", applied: null, open: false, busy: false, message: "", draft: "", focus: false, seq: 0, timer: null, autoTried: "", fromLink: false };
   var quoteState = null;
   var quoteRefreshFn = null;
   var quoteIsBook = false;
@@ -150,6 +150,9 @@
         return j;
       });
     }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  function promoCleanCode(raw) {
+    return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 40);
   }
   function promoStore(code) { try { if (code) sessionStorage.setItem(PROMO_STORE, code); else sessionStorage.removeItem(PROMO_STORE); } catch (e) {} }
   function promoStored() { try { return sessionStorage.getItem(PROMO_STORE) || ""; } catch (e) { return ""; } }
@@ -232,17 +235,71 @@
       promoValidate(promo.pending, st, {});
     }
     promoCarry();
+    promoReadyBanner();
   }
 
   function promoCarry() {
     if (quoteIsBook) return;
-    var a = document.getElementById("cal-enquire");
-    if (!a || !/^book\.html/.test(a.getAttribute("href") || "")) return;
-    try {
-      var u = new URL(a.href);
-      if (promo.applied) u.searchParams.set("promo", promo.applied.code); else u.searchParams.delete("promo");
-      if (u.toString() !== a.href) a.href = u.toString();
-    } catch (e) {}
+    var code = promo.applied ? promo.applied.code : (promo.fromLink ? promo.pending : "");
+    var links = [].slice.call(document.querySelectorAll("a[href]")).filter(function (a) {
+      return /^book\.html(?:[?#]|$)/.test(a.getAttribute("href") || "");
+    });
+    links.forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        if (code) { u.searchParams.set("promo", code); u.searchParams.delete("code"); }
+        else if (promo.fromLink) { u.searchParams.delete("promo"); u.searchParams.delete("code"); }
+        else if (!promo.pending) u.searchParams.delete("promo");
+        var rel = "book.html" + u.search + u.hash;
+        if (rel !== a.getAttribute("href")) a.setAttribute("href", rel);
+      } catch (e) {}
+    });
+  }
+
+  /* Link promo (?promo=CODE or ?code=CODE): a compact pine-and-gold note above the calendar until
+     dates are picked. The code is only ever written with textContent. */
+  function promoReadyBanner() {
+    var show = !!(promo.fromLink && promo.pending && !promo.applied && !(quoteState && quoteState.bookable));
+    var el = document.getElementById("promo-ready");
+    if (!show) { if (el && !el.hidden) el.hidden = true; return; }
+    if (!el) {
+      var anchor = document.querySelector(".cal-panel") || document.querySelector(".cal-card") || document.getElementById("calendar");
+      if (!anchor || !anchor.parentElement) return;
+      el = document.createElement("div");
+      el.id = "promo-ready";
+      el.className = "promo-ready";
+      el.setAttribute("role", "status");
+      var txt = document.createElement("p");
+      txt.className = "promo-ready-text";
+      var rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "promo-ready-remove";
+      rm.setAttribute("data-promo-ready-remove", "");
+      rm.textContent = "Remove";
+      el.appendChild(txt);
+      el.appendChild(rm);
+      rm.addEventListener("click", function () { promoClearAll(); });
+      anchor.parentElement.insertBefore(el, anchor);
+    }
+    var t = el.querySelector(".promo-ready-text");
+    if (t.getAttribute("data-code") !== promo.pending) {
+      t.setAttribute("data-code", promo.pending);
+      t.textContent = "";
+      t.appendChild(document.createTextNode("Promo code "));
+      var b = document.createElement("strong");
+      b.textContent = promo.pending;
+      t.appendChild(b);
+      t.appendChild(document.createTextNode(" ready \u2014 pick your dates to see your rate"));
+    }
+    if (el.hidden) el.hidden = false;
+  }
+
+  function promoClearAll() {
+    promo.seq++; promo.applied = null; promo.code = ""; promo.pending = ""; promo.message = ""; promo.draft = ""; promo.open = false; promo.busy = false;
+    promoStore(""); setOfferField("");
+    promoRefresh();
+    promoReadyBanner();
+    promoCarry();
   }
 
   function promoHtml() {
@@ -308,8 +365,7 @@
         promo.draft = inp ? inp.value : promo.draft;
         promoValidate(promo.draft, quoteState, {});
       } else if (t.hasAttribute("data-promo-remove")) {
-        promo.seq++; promo.applied = null; promo.code = ""; promo.pending = ""; promo.message = ""; promo.draft = ""; promo.open = false; promo.busy = false;
-        promoStore(""); setOfferField(""); promoRefresh();
+        promoClearAll();
       }
     });
     box.addEventListener("input", function (e) {
@@ -452,8 +508,14 @@
   function setupPromo() {
     quoteIsBook = !!document.getElementById("enquiry-form");
     var fromUrl = "";
-    try { fromUrl = new URLSearchParams(window.location.search).get("promo") || ""; } catch (e) {}
-    promo.pending = String(fromUrl || promoStored() || "").trim();
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      fromUrl = qs.get("promo") || qs.get("code") || "";
+    } catch (e) {}
+    fromUrl = promoCleanCode(fromUrl);
+    promo.fromLink = !!fromUrl;
+    promo.pending = fromUrl || promoCleanCode(promoStored());
+    if (promo.fromLink && promo.pending) promo.draft = promo.pending;
     if (quoteIsBook) setupPromoSubmit();
   }
 
@@ -495,7 +557,7 @@
   function renderQuote(box, cin, cout, opts) {
     if (!box) return;
     promoCaptureDraft(box);
-    if (!cin || !cout || cout <= cin) { box.hidden = true; box.innerHTML = ""; quoteState = null; return; }
+    if (!cin || !cout || cout <= cin) { box.hidden = true; box.innerHTML = ""; quoteState = null; promoReadyBanner(); promoCarry(); return; }
     var nights = nightsBetween(cin, cout);
     var need = minStay(nights);
     if (nights.length < need) {
@@ -503,6 +565,7 @@
       box.innerHTML = '<p class="lq-kicker">Your quote</p><p class="lq-note lq-minstay">' + minStayMsg(need) + ' Please choose a later departure date.</p>';
       box.hidden = false;
       quoteState = { cin: cin, cout: cout, nights: nights.length, dogs: opts.form ? dogCount() : 0, base: lodgingTotal(nights), extras: 0, bookable: false };
+      promoReadyBanner();
       return;
     }
     var lodging = lodgingTotal(nights);
@@ -947,6 +1010,7 @@
         if (grid) new MutationObserver(function () { setTimeout(refresh, 0); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
         quoteRefreshFn = refresh;
         refresh();
+        promoReadyBanner();
         setupPromoUi();
         ensureCancelLink(box);
         setupNextAvailable();
