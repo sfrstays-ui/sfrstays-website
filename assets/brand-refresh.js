@@ -36,8 +36,11 @@
   }
   /* 2027 seasonal direct rates (Steve, 27 Dec 2026). Each night is priced by its own calendar month and day of week:
      Jan-Mar (Winter Midweek) £255 Sun-Thu / £297 Fri-Sat; Apr-Jun £295 / £325; Jul-Aug £320 / £345; Sep-Dec £270 / £297.
-     Stays that cross a month or season boundary are priced night by night. Minimum 2 nights all year. */
+     Stays that cross a month or season boundary are priced night by night. Minimum 2 nights, or 3 nights over Christmas & New Year. */
+  /* Festive direct rate (Steve, 27 Dec 2026): £355 every night, Sunday to Saturday, for nights 23 Dec 2027 to 5 Jan 2028. */
+  function isFestiveRate(s) { return s >= "2027-12-23" && s <= "2028-01-05"; }
   function seasonOf(s) {
+    if (isFestiveRate(s)) return { key: "festive", label: "Christmas & New Year", winter: false };
     var m = Number(s.slice(5, 7));
     if (m >= 1 && m <= 3) return { key: "janmar", label: "Jan–Mar", winter: true };
     if (m >= 4 && m <= 6) return { key: "aprjun", label: "Apr–Jun", winter: false };
@@ -46,6 +49,7 @@
   }
   function isWeekend(s) { var d = dow(s); return d === 5 || d === 6; }
   function rate(s) {
+    if (isFestiveRate(s)) return 355;
     var k = seasonOf(s).key, wk = isWeekend(s);
     if (k === "janmar") return wk ? 297 : 255;
     if (k === "aprjun") return wk ? 325 : 295;
@@ -60,7 +64,7 @@
   function rateGroups(nights) {
     var groups = [], index = {};
     nights.forEach(function (n) {
-      var se = seasonOf(n), wk = isWeekend(n), key = se.key + (wk ? "w" : "m");
+      var se = seasonOf(n), wk = isWeekend(n), key = se.key === "festive" ? "festive" : se.key + (wk ? "w" : "m");
       if (!(key in index)) {
         index[key] = groups.length;
         groups.push({ season: se, weekend: wk, count: 0, rate: rate(n) });
@@ -70,9 +74,14 @@
     return groups;
   }
 
-  /* Minimum stay: 2 nights all year, with no exceptions (Steve, 24 Dec 2026), mirroring the site (main bundle). */
-  function minStay(nights) { return 2; }
-  function minStayMsg(m) { return "Two nights is the minimum."; }
+  /* Minimum stay: 2 nights, except stays that include a night from 23 Dec 2027 to 5 Jan 2028,
+     which need 3 nights (Steve, 27 Dec 2026, matching Booking.com). Mirrors the site (main bundle). */
+  var FESTIVE_MIN_FROM = "2027-12-23", FESTIVE_MIN_TO = "2028-01-05";
+  function minStay(nights) {
+    if (nights && nights.some(function (n) { return n >= FESTIVE_MIN_FROM && n <= FESTIVE_MIN_TO; })) return 3;
+    return 2;
+  }
+  function minStayMsg(m) { return m >= 3 ? "Christmas and New Year stays need at least 3 nights." : "Two nights is the minimum."; }
 
   /* Booked dates are the union of the Tigh na Beinn app live feed (5 second limit) and the saved availability.json,
      so a night blocked in either source is blocked here. If either source fails, the other still counts. */
@@ -155,12 +164,12 @@
     var groups = rateGroups(nights);
     var rows = [];
     if (groups.length === 1) {
-      rows.push('<div class="lq-row' + (groups[0].season.winter && !groups[0].weekend ? ' lq-deal' : '') + '"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + ' · ' + money(groups[0].rate) + ' a night' + (groups[0].season.winter && !groups[0].weekend ? ', Winter Midweek' : '') + '</small></span><strong>' + money(lodging) + '</strong></div>');
+      rows.push('<div class="lq-row' + (groups[0].season.winter && !groups[0].weekend ? ' lq-deal' : '') + '"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + ' · ' + money(groups[0].rate) + ' a night' + (groups[0].season.winter && !groups[0].weekend ? ', Winter Midweek' : groups[0].season.key === 'festive' ? ', Christmas & New Year' : '') + '</small></span><strong>' + money(lodging) + '</strong></div>');
     } else {
       groups.forEach(function (g) {
-        var days = g.weekend ? 'Friday–Saturday' : 'Sunday–Thursday';
+        var days = g.season.key === 'festive' ? 'Christmas & New Year' : (g.weekend ? 'Friday–Saturday' : 'Sunday–Thursday');
         var winter = g.season.winter && !g.weekend;
-        rows.push('<div class="lq-row' + (winter ? ' lq-deal' : '') + '"><span>' + (winter ? 'Winter Midweek <small>' : '') + g.count + ' ' + days + ' ' + (g.count === 1 ? 'night' : 'nights') + (winter ? ', ' : ' <small>') + g.season.label + ' at ' + money(g.rate) + '</small></span><strong>' + money(g.count * g.rate) + '</strong></div>');
+        rows.push('<div class="lq-row' + (winter ? ' lq-deal' : '') + '"><span>' + (winter ? 'Winter Midweek <small>' : '') + g.count + ' ' + days + ' ' + (g.count === 1 ? 'night' : 'nights') + (winter ? ', ' : ' <small>') + (g.season.key === 'festive' ? '' : g.season.label + ' ') + 'at ' + money(g.rate) + '</small></span><strong>' + money(g.count * g.rate) + '</strong></div>');
       });
     }
     var total = lodging;
