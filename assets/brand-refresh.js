@@ -5,7 +5,7 @@
    Swipe left/right on the calendar grid changes month, same as the arrows. */
 (function () {
   "use strict";
-  var DEAL_NIGHTLY = 255, DOG_FEE = 25, BREAKFAST_PP = 12, BALANCE_DAYS = 42;
+  var DEAL_NIGHTLY = 255, DOG_FEE = 25, BALANCE_DAYS = 42;
 
   function iso(d) { return d.toISOString().slice(0, 10); }
   function parse(s) { var p = s.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
@@ -552,8 +552,7 @@
     if (!form) return out;
     form.querySelectorAll("[name='extras']:checked").forEach(function (c) {
       var v = c.value;
-      if (/Scottish breakfast/.test(v)) { var n = Math.max(2, guests()); out.priced.push({ label: "Full Scottish breakfast (" + n + " × £12)", amount: n * BREAKFAST_PP }); }
-      else out.por.push(v.replace(/\s*\(price on request\)/, ""));
+      out.por.push(v.replace(/\s*\(price on request\)/, ""));
     });
     return out;
   }
