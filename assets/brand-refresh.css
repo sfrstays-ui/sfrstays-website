@@ -869,3 +869,52 @@ header a.brand{min-height:44px;padding:12px 10px 12px 2px;margin:-12px 0 -12px -
 .promo-ready-remove{flex:0 0 auto;min-height:32px;padding:.15rem .7rem;border:1px solid rgba(201,169,110,.8);border-radius:999px;background:transparent;color:#f4efe6;font:inherit;font-size:.82rem;cursor:pointer}
 .promo-ready-remove:hover{background:var(--gold);color:var(--pine-deep)}
 @media (max-width:380px){.promo-ready{padding-left:.75rem;gap:.4rem}.promo-ready-text{font-size:.86rem}.promo-ready-remove{padding:.15rem .55rem}}
+
+/* ===== UX tidy-up, 28 Dec 2026 ===== */
+/* Book page: slim header, calendar first */
+body.book-page .page-intro.wrap.book-slim{padding-top:.9rem;padding-bottom:.9rem;text-align:left}
+body.book-page .page-intro.wrap.book-slim h1{font-size:clamp(1.7rem,6.4vw,2.4rem);margin:0 0 .2rem;line-height:1.1}
+body.book-page .page-intro.wrap.book-slim .lede{margin:0;font-size:.98rem;line-height:1.4;color:rgba(244,239,230,.92);max-width:none}
+body.book-page #diary.section{padding-top:.8rem}
+body.book-page .book-layout{grid-template-columns:minmax(0,1fr)}
+body.book-page .cal-panel{max-width:680px}
+body.book-page .dock{display:none!important}
+body.book-page:has(.dock){padding-bottom:0}
+body.book-page .btn-send[hidden]{display:none!important}
+.book-rates{padding-top:.4rem}
+.sfr-rates-details{background:#fff;border:1px solid rgba(201,169,110,.55);border-radius:16px;overflow:hidden;max-width:680px}
+.sfr-rates-details>summary{cursor:pointer;list-style:none;padding:.95rem 1.1rem;font-weight:600;color:var(--pine,#1e3a2f);font-size:1.05rem;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.sfr-rates-details>summary::-webkit-details-marker{display:none}
+.sfr-rates-details>summary:after{content:"";width:.65rem;height:.65rem;border-right:2px solid var(--pine,#1e3a2f);border-bottom:2px solid var(--pine,#1e3a2f);transform:rotate(45deg);margin-top:-.3rem;flex:0 0 auto;transition:transform .15s ease}
+.sfr-rates-details[open]>summary:after{transform:rotate(-135deg);margin-top:.3rem}
+.sfr-rates-details .sfr-direct-strip{margin:0;border:0;border-top:1px solid rgba(201,169,110,.35);border-radius:0;box-shadow:none}
+
+/* Changeover morning: booked for the next arrival, but free to check out that morning */
+.day.is-booked.is-checkout-am{background:linear-gradient(135deg,#fff 0%,#fff 50%,#e5ded2 50%,#e5ded2 100%);color:var(--pine-deep,#14281f)}
+.day.is-booked.is-checkout-am:after{content:"";position:absolute;left:5px;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--gold,#c9a96e)}
+.day.is-booked.is-checkout-option{background:#fff;border:1.5px dashed var(--pine,#1e3a2f);color:var(--pine-deep,#14281f);cursor:pointer;box-shadow:none}
+.day.is-booked.is-checkout-option .day-num{color:var(--pine-deep,#14281f)}
+.legend .swatch-checkout{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff 50%,#e5ded2 50%,#e5ded2 100%);border:1px solid rgba(30,58,47,.18)}
+
+/* Phone menu: quick links to the other pages */
+.nav-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.nav-more a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:.4rem .3rem;border:1px solid rgba(30,58,47,.28);border-radius:12px;background:#fff;color:var(--pine,#1e3a2f);text-decoration:none;font-size:.95rem;font-weight:500;letter-spacing:.01em;text-align:center}
+.nav-more a:hover,.nav-more a:focus-visible{background:var(--pine,#1e3a2f);color:#f4efe6}
+@media (max-width:340px){.nav-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Landing pages: one price line and one booking button */
+.lp-price-line{margin:1.2rem 0 .2rem;padding:1rem 1.1rem;border:1px solid rgba(201,169,110,.55);border-radius:14px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1rem}
+.lp-price-line p{margin:0;font-size:1.05rem;color:var(--pine-deep,#14281f)}
+.lp-price-line .btn{margin:0}
+.guide-ideas{margin-top:.4rem}
+
+/* Phone menu: the Book Direct card already covers booking, so drop the repeated button */
+.nav-sheet .nav-avail{display:none}
+
+/* Book page desktop: centre the calendar and form in one calm column */
+@media (min-width: 900px){
+  body.book-page .book-layout{max-width:760px;margin-left:auto;margin-right:auto}
+  body.book-page .cal-panel{max-width:none}
+  body.book-page .book-rates .wrap{max-width:760px}
+  body.book-page .sfr-rates-details{max-width:none}
+}

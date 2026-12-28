@@ -574,7 +574,7 @@
     var need = minStay(nights);
     if (nights.length < need) {
       // Below the minimum stay: show the minimum-stay message only, never a bookable price.
-      box.innerHTML = '<p class="lq-kicker">Your quote</p><p class="lq-note lq-minstay">' + minStayMsg(need) + ' Please choose a later departure date.</p>';
+      box.innerHTML = '<p class="lq-kicker">Your price</p><p class="lq-note lq-minstay">' + minStayMsg(need) + ' Please choose a later departure date.</p>';
       box.hidden = false;
       quoteState = { cin: cin, cout: cout, nights: nights.length, dogs: opts.form ? dogCount() : 0, base: lodgingTotal(nights), extras: 0, bookable: false };
       promoReadyBanner();
@@ -620,17 +620,16 @@
     // (42 days) before arrival. Stays arriving within six weeks of today are paid in full to book.
     var balanceDue = addDays(cin, -BALANCE_DAYS);
     if (cin <= addDays(today(), BALANCE_DAYS)) {
-      rows.push('<div class="lq-row lq-payfull"><span>Pay in full to book <small>online by card, Apple Pay or Google Pay, or by bank transfer (BACS)</small></span><strong>' + money(total) + '</strong></div>');
-      rows.push('<p class="lq-note">As your stay starts within six weeks, it is paid in full to book. If it isn\'t paid within 48 hours of our quote, the dates are released.</p>');
+      rows.push('<div class="lq-row lq-payfull"><span>Pay in full to book <small>online by card, Apple Pay or Google Pay</small></span><strong>' + money(total) + '</strong></div>');
+      rows.push('<p class="lq-note">As your stay starts within six weeks, it is paid in full to book. Your dates are booked as soon as you pay.</p>');
     } else {
       var toBook = Math.round(total * 25) / 100;
       var balance = Math.round((total - toBook) * 100) / 100;
-      rows.push('<div class="lq-row lq-payfull"><span>25% to book <small>online by card, Apple Pay or Google Pay, or by bank transfer (BACS)</small></span><strong>' + money(toBook) + '</strong></div>');
+      rows.push('<div class="lq-row lq-payfull"><span>25% to book <small>online by card, Apple Pay or Google Pay</small></span><strong>' + money(toBook) + '</strong></div>');
       rows.push('<div class="lq-row lq-balance"><span>Balance <small>due by ' + longDate(balanceDue) + ', six weeks before arrival</small></span><strong>' + money(balance) + '</strong></div>');
-      rows.push('<p class="lq-note">If the 25% isn\'t paid within 48 hours of our quote, the dates are released.</p>');
+      rows.push('<p class="lq-note">Your dates are booked as soon as you pay the 25% deposit.</p>');
     }
-    rows.push('<p class="lq-note">Estimate. We confirm your exact price by email.</p>');
-    box.innerHTML = '<p class="lq-kicker">Your quote</p>' + rows.join("");
+    box.innerHTML = '<p class="lq-kicker">Your price</p>' + rows.join("");
     box.hidden = false;
     promoMount(box);
     promoAfterRender();
@@ -997,6 +996,86 @@
   };
   window.sfrBookedNights = function () { return booked ? Array.from(booked) : null; };
 
+
+  /* ---------- Open the calendar on the first month with available nights (or the month of dates in the link) ---------- */
+  function setupInitialMonth() {
+    var grid = document.getElementById("cal-grid");
+    var title = document.getElementById("cal-title");
+    var next = document.getElementById("cal-next");
+    var prev = document.getElementById("cal-prev");
+    if (!grid || !title || !next || !document.body.classList.contains("book-page")) return;
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var target = null;
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      var cin = qs.get("check_in") || qs.get("arrival") || qs.get("arrive") || (qs.get("cancelled") === "1" ? qs.get("in") : "") || "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(cin)) target = months[Number(cin.slice(5, 7)) - 1] + " " + cin.slice(0, 4);
+    } catch (e) {}
+    var userTouched = false;
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+      grid.addEventListener(ev, function () { userTouched = true; }, { passive: true, capture: true });
+      [next, prev].forEach(function (b) { if (b) b.addEventListener(ev, function () { userTouched = true; }, { passive: true, capture: true }); });
+    });
+    var steps = 0, finished = false;
+    function monthIndex(t) {
+      var m = String(t || "").trim().match(/^(\w+)\s+(\d{4})$/);
+      if (!m) return -1;
+      return Number(m[2]) * 12 + months.indexOf(m[1]);
+    }
+    function run() {
+      if (finished || userTouched) return;
+      if (!grid.querySelector(".day")) return;
+      var status = document.getElementById("cal-status");
+      if (status && /Checking the calendar/i.test(status.textContent || "")) return;
+      if (target) {
+        var cur = monthIndex(title.textContent), want = monthIndex(target);
+        if (cur >= 0 && want > cur && !next.disabled && steps < 30) { steps++; next.click(); setTimeout(run, 20); return; }
+        finished = true;
+        return;
+      }
+      var st = monthStats();
+      if (st.open === 0 && !next.disabled && steps < 30) { steps++; next.click(); setTimeout(run, 20); return; }
+      finished = true;
+    }
+    new MutationObserver(function () { setTimeout(run, 0); }).observe(grid, { childList: true });
+    [200, 800, 1800, 3500].forEach(function (t) { setTimeout(run, t); });
+  }
+
+  /* ---------- Changeover mornings: a booked arrival day can still be chosen as the morning you leave ---------- */
+  function setupCheckoutMornings() {
+    var grid = document.getElementById("cal-grid");
+    if (!grid) return;
+    function paint() {
+      var days = [].slice.call(grid.querySelectorAll(".day"));
+      var cinEl = document.getElementById("check_in"), coutEl = document.getElementById("check_out");
+      var summaryText = (document.getElementById("cal-summary") || {}).textContent || "";
+      var pickingDeparture = /selected\.\s*Now choose the morning/i.test(summaryText) ||
+        (cinEl ? !!(cinEl.value && !(coutEl && coutEl.value)) : !!grid.querySelector(".day.is-arrival") && !grid.querySelector(".day.is-departure"));
+      var arrivalIso = "";
+      var sm = summaryText.match(/^(\d{1,2} \w+ \d{4}) selected/);
+      if (sm) { var sd = new Date(sm[1] + " UTC"); if (!isNaN(sd)) arrivalIso = sd.toISOString().slice(0, 10); }
+      if (!arrivalIso && cinEl && cinEl.value && !(coutEl && coutEl.value)) arrivalIso = cinEl.value;
+      var arrivalIdx = -1;
+      days.forEach(function (d, i) { if (d.classList.contains("is-arrival")) arrivalIdx = i; });
+      // Days are not in one list across months, so compare by label dates instead.
+      var arrivalLabel = arrivalIdx >= 0 ? (days[arrivalIdx].getAttribute("aria-label") || "").split(",")[0] : "";
+      var arrivalTime = arrivalLabel ? Date.parse(arrivalLabel + " UTC") : NaN;
+      days.forEach(function (d) {
+        if (!d.classList.contains("is-checkout-am")) { d.classList.remove("is-checkout-option"); return; }
+        var label = (d.getAttribute("aria-label") || "").split(",")[0];
+        var t = Date.parse(label + " UTC");
+        var dayIso = "";
+        if (!isNaN(t)) { var dd = new Date(t); dayIso = dd.getUTCFullYear() + "-" + String(dd.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dd.getUTCDate()).padStart(2, "0"); }
+        var ok = pickingDeparture && (arrivalIso ? dayIso > arrivalIso : (!isNaN(arrivalTime) && !isNaN(t) && t > arrivalTime));
+        d.classList.toggle("is-checkout-option", ok);
+        if (ok) d.removeAttribute("aria-disabled");
+      });
+      grid.classList.toggle("is-picking-departure", pickingDeparture);
+    }
+    new MutationObserver(function () { setTimeout(paint, 0); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    paint();
+  }
+
   function init() {
     setupPromo();
     var cal = document.getElementById("calendar");
@@ -1007,7 +1086,7 @@
         var host = anchor.parentElement;
         // The offer card is now in the page HTML (book.html, availability.html) so it paints straight away
         // and the layout does not jump. Only build it here if the page does not already have one.
-        if (!document.querySelector(".offer-callout")) {
+        if (!document.querySelector(".offer-callout") && !document.body.classList.contains("book-page")) {
           var offer = offerCallout();
           if (anchor.parentElement && anchor.parentElement.classList.contains("cal-layout")) anchor.insertAdjacentElement("afterbegin", offer);
           else anchor.insertAdjacentElement("beforebegin", offer);
@@ -1045,6 +1124,8 @@
         setupPromoUi();
         ensureCancelLink(box);
         setupNextAvailable();
+        setupInitialMonth();
+        setupCheckoutMornings();
       }
       if (isBook) { setupChauffeurExtra(); setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); setupTypedBooked(); }
     });
