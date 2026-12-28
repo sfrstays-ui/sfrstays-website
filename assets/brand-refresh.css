@@ -914,3 +914,12 @@ body.book-page .btn-send[hidden]{display:none!important}
   body.book-page .book-rates .wrap{max-width:760px}
   body.book-page .sfr-rates-details{max-width:none}
 }
+
+/* Drive-time badges: small car icon so "about 10 min" reads as a drive, not a walk (28 Dec 2026) */
+.drive-time,.xp-card .xp-time.drive-time{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+p.spot-meta.drive-time,p.wc-meta.drive-time{display:inline-flex}
+.drive-ico{flex:none;width:14px;height:14px;fill:currentColor;display:block}
+.xp-card .xp-time.drive-time{padding-left:.42rem}
+.spot-card .spot-meta.drive-time .drive-ico,
+.castle-body .spot-meta.drive-time .drive-ico,
+.warm-card .wc-meta.drive-time .drive-ico{width:13px;height:13px}
