@@ -889,12 +889,8 @@ body.book-page .btn-send[hidden]{display:none!important}
 .sfr-rates-details[open]>summary:after{transform:rotate(-135deg);margin-top:.3rem}
 .sfr-rates-details .sfr-direct-strip{margin:0;border:0;border-top:1px solid rgba(201,169,110,.35);border-radius:0;box-shadow:none}
 
-/* Changeover morning: booked for the next arrival, but free to check out that morning */
-.day.is-booked.is-checkout-am{background:linear-gradient(135deg,#fff 0%,#fff 50%,#e5ded2 50%,#e5ded2 100%);color:var(--pine-deep,#14281f)}
-.day.is-booked.is-checkout-am:after{content:"";position:absolute;left:5px;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--gold,#c9a96e)}
-.day.is-booked.is-checkout-option{background:#fff;border:1.5px dashed var(--pine,#1e3a2f);color:var(--pine-deep,#14281f);cursor:pointer;box-shadow:none}
-.day.is-booked.is-checkout-option .day-num{color:var(--pine-deep,#14281f)}
-.legend .swatch-checkout{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff 50%,#e5ded2 50%,#e5ded2 100%);border:1px solid rgba(30,58,47,.18)}
+/* Booked arrival days stay striped like any booked night. While a guest is choosing the morning they leave, a valid check-out day is outlined, not split into a half day. */
+.day.is-booked.is-checkout-option{border:1.5px solid var(--pine,#1e3a2f);cursor:pointer;box-shadow:inset 0 0 0 1px var(--pine,#1e3a2f)}
 
 /* Phone menu: quick links to the other pages */
 .nav-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
