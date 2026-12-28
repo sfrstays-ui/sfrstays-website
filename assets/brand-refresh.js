@@ -547,10 +547,114 @@
   function guests() {
     var g = document.getElementById("guests"); return Math.max(1, Number(g && g.value) || 2);
   }
+  var BF_PRICES = { standard: [35, 45, 60, 75], luxury: [75, 85, 115, 130] };
+  var BF_DESC = {
+    standard: "A full Scottish breakfast waiting in the fridge when you arrive, with all the trimmings, toast and orange juice. Cook it whenever you're ready and enjoy a slow morning.",
+    luxury: "A full Scottish breakfast with meat from H M Sheridan, our local Banchory butcher, plus fresh bread, free-range eggs, butter, jam and juice from Finzean Estate Farm Shop. A lovely local treat to start your day."
+  };
+  function bfDay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !isNaN(Date.parse(s + "T00:00:00Z")); }
+  function bfLate() {
+    var c = document.getElementById("check_in");
+    return !!(c && bfDay(c.value) && c.value < addDays(today(), 3));
+  }
+  function breakfastRequest() {
+    var tier = document.getElementById("breakfast_tier"), m = document.getElementById("breakfast_mornings");
+    var gEl = document.getElementById("guests"), a = document.getElementById("check_in"), b = document.getElementById("check_out");
+    if (!tier || !m || bfLate() || !Object.prototype.hasOwnProperty.call(BF_PRICES, tier.value)) return null;
+    var n = a && b && bfDay(a.value) && bfDay(b.value) && b.value > a.value ? Math.round((parse(b.value) - parse(a.value)) / 864e5) : 0;
+    var mornings = Math.max(1, Math.floor(Number(m.value) || 1));
+    if (n) mornings = Math.min(mornings, n);
+    var g = Number(gEl && gEl.value);
+    var valid = Number.isInteger(g) && g >= 1 && g <= 8;
+    var band = g <= 2 ? 0 : g <= 4 ? 1 : g <= 6 ? 2 : 3;
+    var unit = valid ? BF_PRICES[tier.value][band] : 0;
+    var name = tier.value === "luxury" ? "Luxury" : "Standard";
+    return { tier: tier.value, name: name, mornings: mornings, guests: g, valid: valid, unitPrice: unit, total: unit * mornings,
+      label: name + " Scottish breakfast, " + mornings + (mornings === 1 ? " morning" : " mornings") + (valid ? " for " + g + (g === 1 ? " guest" : " guests") + " (" + money(unit * mornings) + ")" : "") };
+  }
+  function syncBreakfast() {
+    var tier = document.getElementById("breakfast_tier");
+    if (!tier) return;
+    var m = document.getElementById("breakfast_mornings"), controls = document.getElementById("breakfast-controls");
+    var details = document.getElementById("breakfast-details"), unavailable = document.getElementById("breakfast-unavailable");
+    var a = document.getElementById("check_in"), b = document.getElementById("check_out");
+    var late = bfLate();
+    controls.hidden = late;
+    unavailable.hidden = !late;
+    tier.disabled = late;
+    var n = a && b && bfDay(a.value) && bfDay(b.value) && b.value > a.value ? Math.round((parse(b.value) - parse(a.value)) / 864e5) : 0;
+    m.max = String(n || 2);
+    if (!n) m.max = "30";
+    if (n && Number(m.value) > n) m.value = String(n);
+    var r = breakfastRequest();
+    details.hidden = !r;
+    m.disabled = !r;
+    var carrier = document.getElementById("breakfast-request");
+    carrier.disabled = !r; carrier.checked = !!r;
+    carrier.value = r ? "Breakfast request: " + r.label + " — send a payment link" : "";
+    if (r) {
+      document.getElementById("breakfast-description").textContent = BF_DESC[r.tier];
+      document.getElementById("breakfast-price").textContent = r.valid
+        ? r.name + " breakfast: " + r.mornings + (r.mornings === 1 ? " morning" : " mornings") + " × " + money(r.unitPrice) + " = " + money(r.total) + (r.guests === 1 ? " (one guest is priced as 2 guests)" : "")
+        : "Please enter the number of guests (1 to 8).";
+    }
+    var msg = "Hi SFR Stays, I'd like to ask about ";
+    msg += r ? r.label : "adding a Scottish breakfast to my stay";
+    if (a && bfDay(a.value)) msg += ", arriving " + longDate(a.value);
+    var link = document.getElementById("breakfast-whatsapp");
+    if (link) link.href = "https://wa.me/447546379089?text=" + encodeURIComponent(msg);
+    var panel = document.getElementById("sfr-pay");
+    if (panel) {
+      var note = document.getElementById("bf-payment-note");
+      if (!note) {
+        note = document.createElement("p"); note.id = "bf-payment-note"; note.className = "bf-payment-note";
+        panel.insertBefore(note, panel.firstChild);
+      }
+      note.hidden = !r;
+      var txt = r ? r.label + ". This breakfast request is not included in your payment today. We’ll send a payment link." : "";
+      if (note.textContent !== txt) note.textContent = txt;
+    }
+  }
+  window.sfrBreakfastRequest = function () { syncBreakfast(); return breakfastRequest(); };
+  function setupBreakfast() {
+    var form = document.getElementById("enquiry-form"), tier = document.getElementById("breakfast_tier");
+    if (!form || !tier) return;
+    var m = document.getElementById("breakfast_mornings");
+    var ex = (new URLSearchParams(window.location.search).get("extras") || "").toLowerCase().split(",").map(function (s) { return s.trim(); });
+    if (ex.indexOf("breakfast-luxury") !== -1) tier.value = "luxury";
+    else if (ex.some(function (s) { return ["breakfast-standard","breakfast-hamper","welcome-hamper","breakfast-pack"].indexOf(s) !== -1; })) tier.value = "standard";
+    function update() {
+      syncBreakfast();
+      if (quoteRefreshFn) quoteRefreshFn();
+    }
+    form.addEventListener("change", function (e) {
+      if (e.target === m) {
+        var max = Number(m.max) || 1;
+        m.value = String(Math.max(1, Math.min(max, Math.floor(Number(m.value) || 1))));
+      }
+      syncBreakfast(); setTimeout(syncBreakfast, 0);
+    });
+    [tier, m].forEach(function (el) {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+    ["check_in","check_out","guests"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) ["input","change"].forEach(function (ev) { el.addEventListener(ev, function () { syncBreakfast(); setTimeout(syncBreakfast, 0); }); });
+    });
+    form.querySelectorAll("[data-step]").forEach(function (el) { el.addEventListener("click", function () { setTimeout(syncBreakfast, 0); }); });
+    var grid = document.getElementById("cal-grid");
+    if (grid) new MutationObserver(function () { syncBreakfast(); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("pageshow", function () { setTimeout(update, 0); });
+    syncBreakfast();
+    [300, 1000, 2000, 3500].forEach(function (ms) { setTimeout(syncBreakfast, ms); });
+  }
+
   function extras() {
     var form = document.getElementById("enquiry-form"), out = { priced: [], por: [] };
     if (!form) return out;
     form.querySelectorAll("[name='extras']:checked").forEach(function (c) {
+      if (c.id === "breakfast-request") return;
       var v = c.value;
       out.por.push(v.replace(/\s*\(price on request\)/, ""));
     });
@@ -611,6 +715,8 @@
       var ex = extras();
       ex.priced.forEach(function (e) { total += e.amount; quoteState.extras += e.amount; rows.push('<div class="lq-row"><span>' + e.label + '</span><strong>' + money(e.amount) + '</strong></div>'); });
       if (ex.por.length) rows.push('<p class="lq-note">Price on request, confirmed by email: ' + ex.por.join(", ") + '.</p>');
+      var bf = breakfastRequest();
+      if (bf) rows.push('<div class="lq-row"><span>' + bf.name + ' Scottish breakfast <small>' + bf.mornings + (bf.mornings === 1 ? " morning" : " mornings") + ' × ' + money(bf.unitPrice) + ' · requested, pay separately</small></span><strong>' + money(bf.total) + '</strong></div><p class="lq-note" data-breakfast-note>Breakfast is not included in the stay total below. We’ll send a payment link.</p>');
     } else if (promoOn) {
       total = promo.applied.final;
     }
@@ -1130,7 +1236,7 @@
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCalendarSwipe); else setupCalendarSwipe();
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setupBreakfast(); init(); }); else { setupBreakfast(); init(); }
 
   /* Keep the calendar card clear of the sticky header when the page opens on #calendar.
      The "Checking the calendar…" line above the calendar is removed once dates load, which
