@@ -9,8 +9,7 @@
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#1E3A2F">
   <link rel="canonical" href="https://sfrstays.co.uk/">
-  <link rel="preload" as="image" href="images/lodge/lodge-43-800.webp" type="image/webp" media="(max-width: 800px)">
-  <link rel="preload" as="image" href="images/lodge/lodge-43-1600.webp" type="image/webp" media="(min-width: 801px)">
+  <link rel="preload" as="image" href="images/lodge/lodge-33-1600.webp" imagesrcset="images/lodge/lodge-33-480.webp 480w, images/lodge/lodge-33-640.webp 640w, images/lodge/lodge-33-800.webp 800w, images/lodge/lodge-33-1600.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high">
   <meta property="og:site_name" content="SFR Stays">
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
@@ -79,12 +78,10 @@
   </style>
   <style>
   /* Homepage hero carousel: five slides with a slow crossfade (19 Dec 2026).
-     Slide 1 (frosty lodge) stays the eager cover; the others load lazily after the page load and fade in one at a time. */
+     Slide 1 (sunset hot tub) is the eager cover; the others load lazily after the page load and fade in one at a time. */
   .cine-media picture:has(> img.cine-slide) { z-index: 0; }
   .cine-media img.cine-slide { opacity: 0; animation: none !important; transition: opacity 1.8s ease-in-out; }
   .cine-media img.cine-slide.is-on { opacity: 1; }
-  /* Slide 2 (sunset hot tub): show the full height of the photo on phones so the sunset and hills sit below the writing (28 Dec 2026) */
-  @media (max-width: 899px) { .cine-media picture img.cine-slide.cine-slide-tub { top: 0; bottom: 0; height: 100%; } }
   @media (prefers-reduced-motion: reduce) { .cine-media img.cine-slide { display: block; transition: none; } }
   </style>
   <script>
@@ -168,11 +165,13 @@
     .home-voices-link .btn:hover,.home-cta .btn:hover{background:#c9a96e;color:#12241c;border-color:#c9a96e;box-shadow:none}
   </style>
   <style>
-  /* Homepage opening photo on PC: the portrait frosty-lodge photo was framed at 42% down, so wide desktop screens
-     showed only the birch trees and sky with the roof at the bottom edge. 65% brings the whole lodge into view,
-     with the headline and button still in the sky above the roof (22 Dec 2026). Mobile framing is unchanged. */
+  /* Homepage opening photo: the sunset hot tub (28 Dec 2026). Phones show the full height so the sunset and hills
+     sit below the writing; PC is framed at 59% down so the tub and hills both show. */
+  @media (max-width: 899px) {
+    .cine-media picture img.cine-cover { top: 0; bottom: 0; height: 100%; object-position: center 50%; transform-origin: center 60%; }
+  }
   @media (min-width: 900px) {
-    .cine-media picture img.cine-cover { object-position: center 65%; }
+    .cine-media picture img.cine-cover { object-position: center 59%; transform-origin: center 60%; }
   }
 
   /* Homepage spacing and floating booking button (Steve, 23 Dec 2026) */
@@ -244,7 +243,8 @@
     "https://sfrstays.co.uk/images/lodge/lodge-37-1600.jpg",
     "https://sfrstays.co.uk/images/lodge/lodge-02-1600.jpg",
     "https://sfrstays.co.uk/images/lodge/lodge-06-1600.jpg",
-    "https://sfrstays.co.uk/images/lodge/lodge-43-1600.jpg"
+    "https://sfrstays.co.uk/images/lodge/lodge-43-1600.jpg",
+    "https://sfrstays.co.uk/images/lodge/lodge-33-1600.jpg"
   ],
   "email": "sfrstaysltd@gmail.com",
   "telephone": "+447546379089",
@@ -637,12 +637,12 @@
     <section class="cine" aria-label="Introduction">
       <div class="cine-media">
         <picture>
-          <source type="image/webp" srcset="images/lodge/lodge-43-480.webp 480w, images/lodge/lodge-43-640.webp 640w, images/lodge/lodge-43-800.webp 800w, images/lodge/lodge-43-1600.webp 1600w" sizes="100vw">
-          <img class="cine-cover" src="images/lodge/lodge-43-1600.jpg" srcset="images/lodge/lodge-43-480.jpg 480w, images/lodge/lodge-43-640.jpg 640w, images/lodge/lodge-43-800.jpg 800w, images/lodge/lodge-43-1600.jpg 1600w" sizes="100vw" width="1200" height="1600" alt="The lodge and a birch tree on a frosty morning" fetchpriority="high" decoding="async">
+          <source type="image/webp" srcset="images/lodge/lodge-33-480.webp 480w, images/lodge/lodge-33-640.webp 640w, images/lodge/lodge-33-800.webp 800w, images/lodge/lodge-33-1600.webp 1600w" sizes="100vw">
+          <img class="cine-cover" src="images/lodge/lodge-33-1600.jpg" srcset="images/lodge/lodge-33-480.jpg 480w, images/lodge/lodge-33-640.jpg 640w, images/lodge/lodge-33-800.jpg 800w, images/lodge/lodge-33-1600.jpg 1600w" sizes="100vw" width="1200" height="1600" alt="The private hot tub on the snow-dusted deck at Tigh na Beinn lodge, with the Royal Deeside hills at sunset" fetchpriority="high" decoding="async">
         </picture>
         <picture>
-          <source type="image/webp" data-srcset="images/lodge/lodge-33-480.webp 480w, images/lodge/lodge-33-640.webp 640w, images/lodge/lodge-33-800.webp 800w, images/lodge/lodge-33-1600.webp 1600w" sizes="100vw">
-          <img class="cine-slide cine-slide-tub" data-pos-d="center 59%" data-pos-m="center 50%" data-src="images/lodge/lodge-33-1600.jpg" data-srcset="images/lodge/lodge-33-480.jpg 480w, images/lodge/lodge-33-640.jpg 640w, images/lodge/lodge-33-800.jpg 800w, images/lodge/lodge-33-1600.jpg 1600w" sizes="100vw" alt="The private hot tub on the snow-dusted deck at Tigh na Beinn lodge, with the Royal Deeside hills at sunset" width="1200" height="1600" decoding="async">
+          <source type="image/webp" data-srcset="images/lodge/lodge-43-480.webp 480w, images/lodge/lodge-43-640.webp 640w, images/lodge/lodge-43-800.webp 800w, images/lodge/lodge-43-1600.webp 1600w" sizes="100vw">
+          <img class="cine-slide" data-pos-d="center 65%" data-pos-m="62% 50%" data-src="images/lodge/lodge-43-1600.jpg" data-srcset="images/lodge/lodge-43-480.jpg 480w, images/lodge/lodge-43-640.jpg 640w, images/lodge/lodge-43-800.jpg 800w, images/lodge/lodge-43-1600.jpg 1600w" sizes="100vw" alt="The lodge and a birch tree on a frosty morning" width="1200" height="1600" decoding="async">
         </picture>
         <picture>
           <source type="image/webp" data-srcset="images/lodge/sunbeams-480.webp 480w, images/lodge/sunbeams-640.webp 640w, images/lodge/sunbeams-800.webp 800w, images/lodge/sunbeams-1600.webp 1600w" sizes="100vw">
