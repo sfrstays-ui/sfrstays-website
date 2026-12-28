@@ -20,11 +20,11 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=photos1"></script>
+  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=stripe1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix3">
   <link rel="stylesheet" href="./assets/brand-refresh.css?v=promo2">
   <script src="./assets/egg.js?v=homelogo1" defer></script>
-  <script src="./assets/brand-refresh.js?v=promo2" defer></script>
+  <script src="./assets/brand-refresh.js?v=stripe1" defer></script>
   <style>
   /* Today marker on the availability calendar (pine ring with a gold halo) */
   #calendar, #diary { scroll-margin-top: 5rem; }
@@ -138,6 +138,40 @@
   ]
 }
   </script>
+<style>
+
+/* Online checkout buttons and return cards on book.html */
+.sfr-pay{display:grid;gap:.6rem;margin:.4rem 0 0}
+.sfr-pay-now{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;width:100%;min-height:64px;padding:.85rem 1rem;border:0;border-radius:10px;background:var(--pine,#1e3a2f);color:#fbf8f3;font:inherit;font-weight:600;font-size:1.08rem;line-height:1.25;text-align:center;cursor:pointer;box-shadow:0 2px 0 rgba(18,36,28,.25);transition:background .15s ease,color .15s ease}
+.sfr-pay-now:hover{background:#27493b}
+.sfr-pay-now:focus-visible{outline:3px solid var(--gold,#c9a96e);outline-offset:2px}
+.sfr-pay-now-amt{font-weight:500;font-size:.98rem;color:var(--gold,#c9a96e)}
+.sfr-pay-now-amt:empty{display:none}
+.sfr-pay-now.is-loading{opacity:.8;cursor:progress}
+.sfr-pay-secure{display:flex;align-items:flex-start;gap:.4rem;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted,#24312b)}
+.sfr-pay-secure svg{flex:0 0 16px;width:16px;height:16px;margin-top:.2rem}
+.sfr-pay-error{margin:0;padding:.7rem .85rem;border-radius:8px;background:#fbeeea;border:1px solid #c9705a;color:#6b2416;font-size:.98rem;line-height:1.45}
+.sfr-pay-error a{color:inherit;font-weight:600}
+.sfr-pay-divider{display:flex;align-items:center;gap:.7rem;color:var(--muted,#24312b);font-size:.9rem;margin:.2rem 0 0}
+.sfr-pay-divider:before,.sfr-pay-divider:after{content:"";flex:1;height:1px;background:var(--gold-line,rgba(201,169,110,.55))}
+.btn-send.sfr-bacs-btn{background:transparent;color:var(--pine,#1e3a2f);border:1.5px solid var(--pine,#1e3a2f);box-shadow:none}
+.btn-send.sfr-bacs-btn:hover{background:var(--pine,#1e3a2f);color:#fbf8f3}
+.sfr-bacs-note{margin:.1rem 0 0;font-size:.92rem;line-height:1.45;color:var(--muted,#24312b)}
+#sfr-return{scroll-margin-top:5rem}
+.sfr-return-in-layout{grid-column:1 / -1}
+.sfr-paid-card,.sfr-cancel-card{border-radius:14px;padding:1.2rem 1.2rem 1.1rem;margin:0 0 1.2rem}
+.sfr-paid-card{background:var(--pine,#1e3a2f);color:#f4efe6;border:2px solid var(--gold,#c9a96e);box-shadow:0 6px 24px rgba(18,36,28,.18)}
+.sfr-paid-card p{margin:.45rem 0 0;line-height:1.5}
+.sfr-paid-card a{color:var(--gold,#c9a96e);font-weight:600}
+.sfr-paid-kicker{margin:0!important;color:var(--gold,#c9a96e);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;font-weight:600}
+.sfr-paid-title{color:#fbf8f3;font-size:clamp(1.45rem,4.6vw,2.1rem);margin:.3rem 0 0;line-height:1.15}
+.sfr-paid-ref{display:inline-block;margin-top:.8rem!important;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--gold,#c9a96e);color:#fbf8f3}
+.sfr-paid-ref strong{color:var(--gold,#c9a96e);letter-spacing:.04em}
+.sfr-cancel-card{background:#fbf8f3;border:1.5px solid var(--gold,#c9a96e);color:var(--ink,#142018)}
+.sfr-cancel-card p{margin:.35rem 0 0;line-height:1.5}
+.sfr-cancel-title{margin:0!important;font-weight:600;font-size:1.2rem;color:var(--pine,#1e3a2f)}
+@media(max-width:420px){.sfr-pay-now{font-size:1.02rem;padding:.8rem .7rem}.sfr-paid-card,.sfr-cancel-card{padding:1rem}}
+</style>
 </head>
 <body class="book-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -187,13 +221,13 @@
           </tbody>
         </table>
         <ul class="sfr-rate-pills"><li><strong>2-night min</strong> (3 over Christmas &amp; New Year)</li><li><strong>£25</strong> per dog, up to 2</li></ul>
-        <p class="sfr-direct-perks">No booking fees · Cleaning, bed linen, towels, Wi-Fi &amp; private hot tub included · Electric stove · Up to 2 dogs (£25 each) · Self check-in from 3pm (key safe) · Direct BACS payment · Free parking for 2 cars (no EV charging on site).</p>
+        <p class="sfr-direct-perks">No booking fees · Cleaning, bed linen, towels, Wi-Fi &amp; private hot tub included · Electric stove · Up to 2 dogs (£25 each) · Self check-in from 3pm (key safe) · Pay online by card, Apple Pay or Google Pay, or by bank transfer · Free parking for 2 cars (no EV charging on site).</p>
         <div class="sfr-direct-actions">
           <a class="btn" href="#enquiry">Request your dates</a>
           <a class="sfr-wa-btn" data-whatsapp href="https://wa.me/447546379089?text=Hi%20SFR%20Stays%2C%20I%27d%20like%20to%20ask%20about%20a%20stay%20at%20Tigh%20na%20Beinn">Ask on WhatsApp · 07546 379089</a>
         </div>
       </div>
-      <div class="offer-callout" aria-label="Winter offer"><p class="offer-kicker">Winter offer · book direct</p><p class="offer-title">Winter Midweek Escape: £255 a night, Sunday to Thursday, January to March, two nights or more</p><p class="offer-sub">Cleaning, linen and the private hot tub included · Book direct by bank transfer</p></div>
+      <div class="offer-callout" aria-label="Winter offer"><p class="offer-kicker">Winter offer · book direct</p><p class="offer-title">Winter Midweek Escape: £255 a night, Sunday to Thursday, January to March, two nights or more</p><p class="offer-sub">Cleaning, linen and the private hot tub included · Book direct online or by bank transfer</p></div>
       <div class="cal-panel">
       <p id="cal-status" class="cal-status" role="status">Checking the calendar…</p>
       <div id="calendar">
@@ -284,7 +318,7 @@
           </fieldset>
           <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" inputmode="text" required><p class="field-error" id="name-error" hidden></p></div>
           <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required oninput="this.form.elements._replyto.value=this.value"><p class="field-error" id="email-error" hidden></p></div>
-          <div><label for="phone">Phone <span class="optional">optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="field-error" id="phone-error" hidden></p></div>
+          <div><label for="phone">Phone <span class="optional">needed to pay online</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="field-error" id="phone-error" hidden></p></div>
           <div><label for="message">Message <span class="optional">optional</span></label><textarea id="message" name="message" rows="4"></textarea></div>
           <div><label for="heard_about">How did you hear about us? <span class="optional">optional</span></label>
             <select id="heard_about" name="heard_about">
@@ -308,8 +342,8 @@
       </div>
       <p>Full refund if you cancel more than 30 days before arrival; non-refundable within 30 days of arrival and over Christmas and New Year (24 Dec to 2 Jan), unless we are able to re-let the dates. Full details are in our <a href="terms.html#cancellation">cancellation policy</a> and <a href="faq.html">house rules</a>.</p>
       <aside class="book-note">
-        <p>Your enquiry goes to us at <a data-email href="mailto:sfrstaysltd@gmail.com">sfrstaysltd@gmail.com</a>. We never ask for card details on this site.</p>
-        <p>Giving a stay as a gift? <a href="book.html?occasion=Gift%20voucher#enquiry">Send a gift enquiry</a>. We don’t take payment on this page.</p>
+        <p>Your enquiry goes to us at <a data-email href="mailto:sfrstaysltd@gmail.com">sfrstaysltd@gmail.com</a>. Card payments are taken on Stripe's secure checkout page. We never ask for card details by email or WhatsApp.</p>
+        <p>Giving a stay as a gift? <a href="book.html?occasion=Gift%20voucher#enquiry">Send a gift enquiry</a>. We'll arrange the gift voucher with you directly.</p>
       </aside>
       </div>
       <aside class="book-summary">
@@ -320,7 +354,7 @@
           <li><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span>Two nights minimum (3 over Christmas &amp; New Year)</span></li>
           <li><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c.6 4 2.5 5.9 6.5 6.5-4 .6-5.9 2.5-6.5 6.5-.6-4-2.5-5.9-6.5-6.5 4-.6 5.9-2.5 6.5-6.5z"/><path d="M18.5 16.5c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3z"/></svg></span><span>Cleaning included</span></li>
           <li><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="7" cy="9" r="1.8"/><circle cx="10.5" cy="6" r="1.8"/><circle cx="14.5" cy="6" r="1.8"/><circle cx="18" cy="9" r="1.8"/><path d="M12.5 11c2.6 0 5 2.4 5 4.6 0 1.6-1.3 2.6-2.8 2.2a7 7 0 0 0-4.4 0c-1.5.4-2.8-.6-2.8-2.2 0-2.2 2.4-4.6 5-4.6z"/></svg></span><span>Dogs £25 per dog, maximum 2 dogs</span></li>
-          <li><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/></svg></span><span>Book your dates with 25% by bank transfer (BACS), paid within 48 hours of our quote. If it isn't paid, the dates are released. The balance is due six weeks before arrival.</span></li>
+          <li><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/></svg></span><span>Book your dates online with 25% by card, Apple Pay or Google Pay, or by bank transfer (BACS). If you book by enquiry and bank transfer, the 25% is due within 48 hours of our quote, or the dates are released. The balance is due six weeks before arrival.</span></li>
           <li><span class="lux-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>If your stay starts within six weeks, pay in full to book, within 48 hours of our quote and always before arrival.</span></li>
         </ul>
         <a class="btn btn-book" href="#enquiry">Check dates</a>
@@ -437,4 +471,246 @@
     <a class="dock-icon" data-dock="email" href="mailto:sfrstaysltd@gmail.com" aria-label="Email us"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.5 6.2h17v11.6h-17V6.2zm1.5 1.4v.3l7 4.4 7-4.4v-.3H5zm13.5 8.8V9.4l-6.3 4a1.2 1.2 0 0 1-1.4 0l-6.3-4v7H18.5z"/></svg></a>
   </aside>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4b6d95b648234f01a3fe30626421853d"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+
+/* SFR Stays · online checkout on book.html (Stripe: card, Apple Pay or Google Pay).
+   "Pay now" is the primary button; "Or pay by Bank Transfer (BACS)" keeps the existing enquiry route.
+   Return states: ?paid=1&ref=SFR-XXXX (confirmed) and ?cancelled=1&in=...&out=... (payment not completed). */
+(function () {
+  "use strict";
+  var form = document.getElementById("enquiry-form");
+  if (!form) return;
+  var CHECKOUT_URL = "https://tigh-na-beinn.apps.grok.bot/api/public/checkout";
+  var WA = "https://wa.me/447546379089?text=" + encodeURIComponent("Hi SFR Stays, I'd like to ask about a stay at Tigh na Beinn");
+
+  function money(n) {
+    var whole = Math.abs(n - Math.round(n)) < 0.005;
+    return "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+  }
+  function val(id) { var el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function isDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + "T00:00:00Z")); }
+  function longDate(s) { try { return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(s + "T00:00:00Z")); } catch (e) { return s; } }
+  function dogsNow() {
+    var pets = form.querySelector("[name='pets']:checked"), d = document.getElementById("dogs");
+    if (!pets || pets.value !== "Yes" || !d || d.disabled) return 0;
+    return Math.max(0, Math.min(2, Number(d.value) || 1));
+  }
+
+  /* ---------- Return states ---------- */
+  var qs = new URLSearchParams(window.location.search);
+  function bannerHost() {
+    var b = document.getElementById("sfr-return");
+    if (b) return b;
+    b = document.createElement("div");
+    b.id = "sfr-return";
+    var anchor = document.querySelector(".book-layout") || document.querySelector("main");
+    anchor.parentElement.insertBefore(b, anchor);
+    if (anchor.classList.contains("book-layout")) { b.classList.add("sfr-return-in-layout"); }
+    return b;
+  }
+  function showPaid(ref) {
+    var b = bannerHost();
+    b.className = (b.className.indexOf("sfr-return-in-layout") !== -1 ? "sfr-return-in-layout " : "") + "sfr-paid-card";
+    b.setAttribute("role", "status");
+    b.innerHTML =
+      '<p class="sfr-paid-kicker">Booking confirmed</p>' +
+      '<h2 class="sfr-paid-title">Thank you — your stay at Tigh na Beinn is booked</h2>' +
+      (ref ? '<p class="sfr-paid-ref">Booking reference <strong>' + esc(ref) + '</strong></p>' : '') +
+      '<p>Your dates at Tigh na Beinn are locked in. Stripe has emailed your receipt to the email address you used at checkout.</p>' +
+      '<p>We\'ll be in touch with everything you need before you arrive. Any questions, WhatsApp us anytime on <a data-whatsapp href="' + WA + '">07546 379089</a>.</p>';
+    document.title = "Booking confirmed | Tigh na Beinn";
+    setTimeout(function () { b.scrollIntoView({ block: "start", behavior: "auto" }); }, 150);
+  }
+  function showCancelled(cin, cout) {
+    var b = bannerHost();
+    b.className = (b.className.indexOf("sfr-return-in-layout") !== -1 ? "sfr-return-in-layout " : "") + "sfr-cancel-card";
+    b.setAttribute("role", "status");
+    var dates = isDate(cin) && isDate(cout) && cout > cin ? " Your dates, " + esc(longDate(cin)) + " to " + esc(longDate(cout)) + ", are still filled in below." : "";
+    b.innerHTML =
+      '<p class="sfr-cancel-title">Your payment wasn\'t completed</p>' +
+      '<p>No charge was made.' + dates + ' You can try paying online again, or choose bank transfer (BACS) instead. Questions? WhatsApp us on <a data-whatsapp href="' + WA + '">07546 379089</a>.</p>';
+  }
+  function prefillDates(cin, cout) {
+    if (!isDate(cin)) return;
+    var tries = 0;
+    (function attempt() {
+      tries++;
+      var a = document.getElementById("check_in"), b = document.getElementById("check_out");
+      if (a && b) {
+        if (a.value !== cin) { a.value = cin; a.dispatchEvent(new Event("input", { bubbles: true })); a.dispatchEvent(new Event("change", { bubbles: true })); }
+        if (isDate(cout) && cout > cin && b.value !== cout) { b.value = cout; b.dispatchEvent(new Event("input", { bubbles: true })); b.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      if (tries < 8) setTimeout(attempt, tries * 250);
+    })();
+  }
+  if (qs.get("paid") === "1") {
+    var ref = String(qs.get("ref") || "").trim().toUpperCase();
+    if (!/^SFR-[A-Z0-9]{1,12}$/.test(ref)) ref = "";
+    showPaid(ref);
+  } else if (qs.get("cancelled") === "1") {
+    var cin = qs.get("in") || "", cout = qs.get("out") || "";
+    showCancelled(cin, cout);
+    prefillDates(cin, cout);
+    setTimeout(function () { var e = document.getElementById("enquiry"); if (e && !(isDate(cin))) e.scrollIntoView({ block: "start" }); }, 400);
+  }
+
+  /* ---------- Payment buttons ---------- */
+  var send = form.querySelector(".btn-send");
+  if (!send) return;
+  var panel = document.createElement("div");
+  panel.className = "sfr-pay";
+  panel.id = "sfr-pay";
+  panel.innerHTML =
+    '<button type="button" class="sfr-pay-now" id="sfr-pay-now"><span class="sfr-pay-now-main">Pay now — Card, Apple Pay or Google Pay</span><span class="sfr-pay-now-amt" id="sfr-pay-amt"></span></button>' +
+    '<p class="sfr-pay-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure checkout by Stripe. Your dates are booked as soon as you pay.</p>' +
+    '<p class="sfr-pay-error" id="sfr-pay-error" role="alert" hidden></p>' +
+    '<div class="sfr-pay-divider" aria-hidden="true"><span>or</span></div>';
+  send.parentElement.insertBefore(panel, send);
+  send.classList.add("sfr-bacs-btn");
+  send.textContent = "Or pay by Bank Transfer (BACS)";
+  var bacsNote = document.createElement("p");
+  bacsNote.className = "sfr-bacs-note";
+  bacsNote.innerHTML = 'Prefer bank transfer? Send your enquiry and we\'ll reply with a quote and our bank details. You can also WhatsApp us on <a data-whatsapp href="' + WA + '">07546 379089</a>.';
+  send.insertAdjacentElement("afterend", bacsNote);
+
+  var payBtn = document.getElementById("sfr-pay-now");
+  var amtEl = document.getElementById("sfr-pay-amt");
+  var errEl = document.getElementById("sfr-pay-error");
+  var busy = false;
+
+  function refreshAmount() {
+    if (busy) return;
+    var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
+    if (!info) {
+      amtEl.textContent = "";
+      payBtn.classList.remove("is-complimentary");
+      panel.querySelector(".sfr-pay-now-main").textContent = "Pay now — Card, Apple Pay or Google Pay";
+      return;
+    }
+    if (info.due <= 0) {
+      panel.querySelector(".sfr-pay-now-main").textContent = "Pay now — Card, Apple Pay or Google Pay";
+      amtEl.textContent = "Nothing to pay online with this promo code — please use Bank Transfer (BACS) below";
+      return;
+    }
+    amtEl.textContent = money(info.due) + (info.full ? " due today · full payment" : " due today · 25% deposit");
+  }
+  var lq = document.getElementById("live-quote");
+  function watchQuote() {
+    lq = document.getElementById("live-quote");
+    if (lq) new MutationObserver(function () { setTimeout(refreshAmount, 0); }).observe(lq, { childList: true, subtree: true, characterData: true });
+    refreshAmount();
+  }
+  ["check_in", "check_out", "guests", "dogs"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("change", function () { setTimeout(refreshAmount, 50); }); el.addEventListener("input", function () { setTimeout(refreshAmount, 50); }); }
+  });
+  form.querySelectorAll("[name='pets']").forEach(function (el) { el.addEventListener("change", function () { setTimeout(refreshAmount, 50); }); });
+  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(watchQuoteOnce, t); });
+  var watched = false;
+  function watchQuoteOnce() { if (!watched && document.getElementById("live-quote")) { watched = true; watchQuote(); } else refreshAmount(); }
+
+  function showError(html, focusEl) {
+    errEl.innerHTML = html;
+    errEl.hidden = false;
+    if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (e) {} focusEl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    else errEl.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function clearError() { errEl.hidden = true; errEl.innerHTML = ""; }
+  function fallbackLinks() {
+    return ' You can use <a href="#enquiry" data-sfr-bacs>Bank Transfer (BACS)</a> below, or WhatsApp us on <a data-whatsapp href="' + WA + '">07546 379089</a>.';
+  }
+  errEl.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-sfr-bacs]");
+    if (a) { e.preventDefault(); send.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  });
+
+  function validate() {
+    var cin = val("check_in"), cout = val("check_out");
+    if (!isDate(cin)) return ["Please choose your arrival date.", document.getElementById("check_in")];
+    if (!isDate(cout) || cout <= cin) return ["Please choose your departure date.", document.getElementById("check_out")];
+    var nights = Math.round((Date.parse(cout) - Date.parse(cin)) / 864e5);
+    var festive = false;
+    for (var d = cin; d < cout; d = new Date(Date.parse(d + "T00:00:00Z") + 864e5).toISOString().slice(0, 10)) {
+      if (d >= "2027-12-23" && d <= "2028-01-05") festive = true;
+    }
+    if (nights < (festive ? 3 : 2)) return [festive ? "Christmas and New Year stays need at least 3 nights." : "Two nights is the minimum.", document.getElementById("check_out")];
+    var booked = typeof window.sfrBookedNights === "function" ? window.sfrBookedNights() : null;
+    if (booked) {
+      var set = {}; booked.forEach(function (n) { set[n] = 1; });
+      for (var n = cin; n < cout; n = new Date(Date.parse(n + "T00:00:00Z") + 864e5).toISOString().slice(0, 10)) {
+        if (set[n]) return ["Those dates include a booked night. Please choose other dates.", document.getElementById("check_in")];
+      }
+    }
+    var g = Number(val("guests"));
+    if (!g || g < 1 || g > 8 || Math.round(g) !== g) return ["Please enter the number of guests (1 to 8).", document.getElementById("guests")];
+    if (!val("name")) return ["Please enter your name.", document.getElementById("name")];
+    var em = val("email");
+    if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return ["Please enter a valid email address.", document.getElementById("email")];
+    var ph = val("phone");
+    if (!ph || ph.replace(/\D/g, "").length < 7) return ["Please enter your phone number so we can reach you about your stay.", document.getElementById("phone")];
+    var agree = document.getElementById("agree_terms");
+    if (agree && !agree.checked) return ["Please agree to the booking terms to continue.", agree];
+    return null;
+  }
+
+  function setBusy(on) {
+    busy = on;
+    payBtn.disabled = on;
+    payBtn.classList.toggle("is-loading", on);
+    if (on) { panel.querySelector(".sfr-pay-now-main").textContent = "Opening secure checkout…"; amtEl.textContent = ""; }
+    else { panel.querySelector(".sfr-pay-now-main").textContent = "Pay now — Card, Apple Pay or Google Pay"; refreshAmount(); }
+  }
+
+  payBtn.addEventListener("click", function () {
+    if (busy) return;
+    clearError();
+    var bad = validate();
+    if (bad) { showError(esc(bad[0]), bad[1]); return; }
+    var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
+    if (info && info.due <= 0) {
+      showError("There is nothing to pay online with this promo code. Please use Bank Transfer (BACS) below to send your enquiry and we'll confirm your stay.");
+      return;
+    }
+    var payload = {
+      checkIn: val("check_in"), checkOut: val("check_out"),
+      guests: Number(val("guests")), dogs: dogsNow(),
+      name: val("name"), email: val("email"), phone: val("phone")
+    };
+    var code = info && info.promoCode ? info.promoCode : "";
+    if (code) payload.promoCode = code;
+    setBusy(true);
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(CHECKOUT_URL, opts).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, body: j }; });
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      var j = res.body || {};
+      if (res.status === 200 && typeof j.checkoutUrl === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.checkoutUrl)) {
+        window.location.assign(j.checkoutUrl);
+        return;
+      }
+      setBusy(false);
+      var msg = typeof j.error === "string" && j.error ? j.error : "";
+      if (res.status === 409) {
+        showError(esc(msg || "Those dates are no longer available.") + " Please choose other dates, or WhatsApp us on <a data-whatsapp href=\"" + WA + "\">07546 379089</a>.");
+      } else if (res.status === 400) {
+        showError(esc(msg || "Please check your details and try again.") + (/promo/i.test(msg) ? " You can remove the promo code and try again, or" + fallbackLinks() : ""));
+      } else {
+        showError("Sorry, online payment isn't available just now." + fallbackLinks());
+      }
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      setBusy(false);
+      showError("Sorry, we couldn't open online payment just now." + fallbackLinks());
+    });
+  });
+
+  // Coming back from Stripe with the browser Back button can restore the page from cache with the button still loading.
+  window.addEventListener("pageshow", function (e) { if (e.persisted && busy) setBusy(false); });
+})();
+</script>
 </body></html>

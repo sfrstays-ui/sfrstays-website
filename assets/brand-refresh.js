@@ -83,9 +83,22 @@
   }
   function minStayMsg(m) { return m >= 3 ? "Christmas and New Year stays need at least 3 nights." : "Two nights is the minimum."; }
 
-  /* Booked dates are the union of the Tigh na Beinn app live feed (5 second limit) and the saved availability.json,
+  /* Booked dates are the union of the Tigh na Beinn app live feeds (booked-dates.json and /api/public/availability, 5 second limit) and the saved availability.json,
      so a night blocked in either source is blocked here. If either source fails, the other still counts. */
   var LIVE_BOOKED_URL = "https://tigh-na-beinn.apps.grok.bot/api/public/booked-dates.json";
+  // Live availability from the Tigh na Beinn app: booked ranges {start, end} where end is the departure day (not a booked night).
+  var LIVE_AVAIL_URL = "https://tigh-na-beinn.apps.grok.bot/api/public/availability";
+  function expandBooked(j) {
+    var out = [];
+    if (!j || !Array.isArray(j.booked)) return out;
+    j.booked.forEach(function (d) {
+      if (typeof d === "string") out.push(d);
+      else if (d && typeof d.start === "string" && typeof d.end === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.start) && /^\d{4}-\d{2}-\d{2}$/.test(d.end)) {
+        nightsBetween(d.start, d.end).forEach(function (n) { out.push(n); });
+      }
+    });
+    return out;
+  }
   function readBooked(url, timeoutMs) {
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = ctrl && timeoutMs ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
@@ -100,13 +113,12 @@
   function loadBooked() {
     return Promise.all([
       readBooked(LIVE_BOOKED_URL + "?v=" + Date.now(), 5000),
+      readBooked(LIVE_AVAIL_URL + "?v=" + Date.now(), 5000),
       readBooked(new URL("availability.json?v=" + Date.now(), document.baseURI).toString(), 0)
     ])
       .then(function (results) {
         var merged = new Set();
-        results.forEach(function (j) {
-          if (j && Array.isArray(j.booked)) j.booked.forEach(function (d) { if (typeof d === "string") merged.add(d); });
-        });
+        results.forEach(function (j) { expandBooked(j).forEach(function (d) { merged.add(d); }); });
         booked = merged;
       })
       .catch(function () { booked = new Set(); });
@@ -119,7 +131,7 @@
     el.setAttribute("aria-label", "Winter offer");
     el.innerHTML = '<p class="offer-kicker">Winter offer · book direct</p>' +
       '<p class="offer-title">Winter Midweek Escape: £255 a night, Sunday to Thursday, January to March, two nights or more</p>' +
-      '<p class="offer-sub">Cleaning, linen and the private hot tub included · Book direct by bank transfer</p>';
+      '<p class="offer-sub">Cleaning, linen and the private hot tub included · Book direct online or by bank transfer</p>';
     return el;
   }
 
@@ -608,12 +620,12 @@
     // (42 days) before arrival. Stays arriving within six weeks of today are paid in full to book.
     var balanceDue = addDays(cin, -BALANCE_DAYS);
     if (cin <= addDays(today(), BALANCE_DAYS)) {
-      rows.push('<div class="lq-row lq-payfull"><span>Pay in full to book <small>by bank transfer (BACS) within 48 hours of our quote, and before arrival</small></span><strong>' + money(total) + '</strong></div>');
+      rows.push('<div class="lq-row lq-payfull"><span>Pay in full to book <small>online by card, Apple Pay or Google Pay, or by bank transfer (BACS)</small></span><strong>' + money(total) + '</strong></div>');
       rows.push('<p class="lq-note">As your stay starts within six weeks, it is paid in full to book. If it isn\'t paid within 48 hours of our quote, the dates are released.</p>');
     } else {
       var toBook = Math.round(total * 25) / 100;
       var balance = Math.round((total - toBook) * 100) / 100;
-      rows.push('<div class="lq-row lq-payfull"><span>25% to book <small>by bank transfer (BACS) within 48 hours of our quote</small></span><strong>' + money(toBook) + '</strong></div>');
+      rows.push('<div class="lq-row lq-payfull"><span>25% to book <small>online by card, Apple Pay or Google Pay, or by bank transfer (BACS)</small></span><strong>' + money(toBook) + '</strong></div>');
       rows.push('<div class="lq-row lq-balance"><span>Balance <small>due by ' + longDate(balanceDue) + ', six weeks before arrival</small></span><strong>' + money(balance) + '</strong></div>');
       rows.push('<p class="lq-note">If the 25% isn\'t paid within 48 hours of our quote, the dates are released.</p>');
     }
@@ -867,8 +879,8 @@
       s.dataset.branded = "1";
       var h2 = s.querySelector("h2"); if (h2) h2.textContent = "Thank you — we've got your enquiry!";
       var ps = s.querySelectorAll("p");
-      if (ps[0]) ps[0].textContent = "We'll be right back to you with your confirmed quote and simple bank-transfer payment details.";
-      if (ps[1]) ps[1].textContent = "Your dates are booked once we receive 25% by bank transfer, or the full amount if your stay starts within six weeks. If you'd like, you can also send the same enquiry on WhatsApp.";
+      if (ps[0]) ps[0].textContent = "We'll be right back to you with your confirmed quote and simple payment details.";
+      if (ps[1]) ps[1].textContent = "To book straight away, choose your dates on the booking page and pay online by card, Apple Pay or Google Pay. If you send an enquiry instead, your dates are booked once we receive 25% (or the full amount if your stay starts within six weeks). If you'd like, you can also send the same enquiry on WhatsApp.";
       var wa = s.querySelector(".wa-send"); if (wa) { wa.textContent = "Also send on WhatsApp (optional)"; wa.target = "_blank"; }
       if (!s.querySelector(".success-social")) {
         var social = document.createElement("p");
@@ -965,6 +977,25 @@
       e.stopPropagation();
     }, true);
   }
+
+  /* Used by the Stripe checkout buttons on book.html: the stay total (after any applied promo code, not counting
+     extras, which we confirm by email) and the amount due today. */
+  window.sfrCheckoutInfo = function () {
+    var st = quoteState;
+    if (!st || !st.bookable || !quoteIsBook) return null;
+    var promoOn = promoMatches(st);
+    var total = promoOn ? Number(promo.applied.final) : st.base + st.dogs * DOG_FEE;
+    total = Math.round(total * 100) / 100;
+    var full = st.cin <= addDays(today(), BALANCE_DAYS);
+    var due = full ? total : Math.round(total * 25) / 100;
+    return {
+      cin: st.cin, cout: st.cout, nights: st.nights, dogs: st.dogs,
+      total: total, due: due, full: full,
+      promoCode: promoOn ? promo.applied.code : "",
+      promoPending: !promoOn && !!(promo.busy || (promo.applied && !promoMatches(st)))
+    };
+  };
+  window.sfrBookedNights = function () { return booked ? Array.from(booked) : null; };
 
   function init() {
     setupPromo();
