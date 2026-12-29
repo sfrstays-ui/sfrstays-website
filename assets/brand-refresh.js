@@ -557,97 +557,100 @@
     var c = document.getElementById("check_in");
     return !!(c && bfDay(c.value) && c.value < addDays(today(), 3));
   }
+  function bfTierValue() {
+    var c = document.querySelector("[name='breakfast_tier']:checked");
+    if (c) return c.disabled ? "none" : c.value;
+    var sel = document.getElementById("breakfast_tier");
+    return sel && !sel.disabled ? sel.value : "none";
+  }
+  function bfNights() {
+    var a = document.getElementById("check_in"), b = document.getElementById("check_out");
+    return a && b && bfDay(a.value) && bfDay(b.value) && b.value > a.value ? Math.round((parse(b.value) - parse(a.value)) / 864e5) : 0;
+  }
+  var bfMorningsTouched = false;
   function breakfastRequest() {
-    var tier = document.getElementById("breakfast_tier"), m = document.getElementById("breakfast_mornings");
-    var gEl = document.getElementById("guests"), a = document.getElementById("check_in"), b = document.getElementById("check_out");
-    if (!tier || !m || bfLate() || !Object.prototype.hasOwnProperty.call(BF_PRICES, tier.value)) return null;
-    var n = a && b && bfDay(a.value) && bfDay(b.value) && b.value > a.value ? Math.round((parse(b.value) - parse(a.value)) / 864e5) : 0;
+    var m = document.getElementById("breakfast_mornings");
+    var gEl = document.getElementById("guests");
+    var tier = bfTierValue();
+    if (!m || bfLate() || !Object.prototype.hasOwnProperty.call(BF_PRICES, tier)) return null;
+    var n = bfNights();
     var mornings = Math.max(1, Math.floor(Number(m.value) || 1));
     if (n) mornings = Math.min(mornings, n);
     var g = Number(gEl && gEl.value);
     var valid = Number.isInteger(g) && g >= 1 && g <= 8;
     var band = g <= 2 ? 0 : g <= 4 ? 1 : g <= 6 ? 2 : 3;
-    var unit = valid ? BF_PRICES[tier.value][band] : 0;
-    var name = tier.value === "luxury" ? "Luxury" : "Standard";
-    return { tier: tier.value, name: name, mornings: mornings, guests: g, valid: valid, unitPrice: unit, total: unit * mornings,
+    var unit = valid ? BF_PRICES[tier][band] : 0;
+    var name = tier === "luxury" ? "Luxury" : "Standard";
+    return { tier: tier, name: name, mornings: mornings, guests: g, valid: valid, unitPrice: unit, total: unit * mornings,
       label: name + " Scottish breakfast, " + mornings + (mornings === 1 ? " morning" : " mornings") + (valid ? " for " + g + (g === 1 ? " guest" : " guests") + " (" + money(unit * mornings) + ")" : "") };
   }
   function syncBreakfast() {
-    var tier = document.getElementById("breakfast_tier");
-    if (!tier) return;
+    var radios = document.querySelectorAll("[name='breakfast_tier']");
+    if (!radios.length) return;
     var m = document.getElementById("breakfast_mornings"), controls = document.getElementById("breakfast-controls");
     var details = document.getElementById("breakfast-details"), unavailable = document.getElementById("breakfast-unavailable");
-    var a = document.getElementById("check_in"), b = document.getElementById("check_out");
     var late = bfLate();
     controls.hidden = late;
     unavailable.hidden = !late;
-    tier.disabled = late;
-    var n = a && b && bfDay(a.value) && bfDay(b.value) && b.value > a.value ? Math.round((parse(b.value) - parse(a.value)) / 864e5) : 0;
-    m.max = String(n || 2);
-    if (!n) m.max = "30";
-    if (n && Number(m.value) > n) m.value = String(n);
+    radios.forEach(function (r) { r.disabled = late; });
+    if (late) { var none = document.getElementById("breakfast-none"); if (none) none.checked = true; }
+    var n = bfNights();
+    var max = n || 30;
+    m.max = String(max);
+    if (n && !bfMorningsTouched) m.value = String(n);
+    if (Number(m.value) > max) m.value = String(max);
+    if (!(Number(m.value) >= 1)) m.value = "1";
     var r = breakfastRequest();
     details.hidden = !r;
     m.disabled = !r;
-    var carrier = document.getElementById("breakfast-request");
-    carrier.disabled = !r; carrier.checked = !!r;
-    carrier.value = r ? "Breakfast request: " + r.label + " — send a payment link" : "";
+    var minus = document.querySelector("[data-bf-step='-1']"), plus = document.querySelector("[data-bf-step='1']");
+    if (minus) minus.disabled = !r || Number(m.value) <= 1;
+    if (plus) plus.disabled = !r || Number(m.value) >= max;
     if (r) {
       document.getElementById("breakfast-description").textContent = BF_DESC[r.tier];
       document.getElementById("breakfast-price").textContent = r.valid
         ? r.name + " breakfast: " + r.mornings + (r.mornings === 1 ? " morning" : " mornings") + " × " + money(r.unitPrice) + " = " + money(r.total) + (r.guests === 1 ? " (one guest is priced as 2 guests)" : "")
         : "Please enter the number of guests (1 to 8).";
     }
-    var msg = "Hi SFR Stays, I'd like to ask about ";
-    msg += r ? r.label : "adding a Scottish breakfast to my stay";
-    if (a && bfDay(a.value)) msg += ", arriving " + longDate(a.value);
-    var link = document.getElementById("breakfast-whatsapp");
-    if (link) link.href = "https://wa.me/447546379089?text=" + encodeURIComponent(msg);
-    var panel = document.getElementById("sfr-pay");
-    if (panel) {
-      var note = document.getElementById("bf-payment-note");
-      if (!note) {
-        note = document.createElement("p"); note.id = "bf-payment-note"; note.className = "bf-payment-note";
-        panel.insertBefore(note, panel.firstChild);
-      }
-      note.hidden = !r;
-      var txt = r ? r.label + ". This breakfast request is not included in your payment today. We’ll send a payment link." : "";
-      if (note.textContent !== txt) note.textContent = txt;
-    }
   }
   window.sfrBreakfastRequest = function () { syncBreakfast(); return breakfastRequest(); };
   function setupBreakfast() {
-    var form = document.getElementById("enquiry-form"), tier = document.getElementById("breakfast_tier");
-    if (!form || !tier) return;
+    var form = document.getElementById("enquiry-form");
+    var radios = form ? form.querySelectorAll("[name='breakfast_tier']") : [];
+    if (!form || !radios.length) return;
     var m = document.getElementById("breakfast_mornings");
     var ex = (new URLSearchParams(window.location.search).get("extras") || "").toLowerCase().split(",").map(function (s) { return s.trim(); });
-    if (ex.indexOf("breakfast-luxury") !== -1) tier.value = "luxury";
-    else if (ex.some(function (s) { return ["breakfast-standard","breakfast-hamper","welcome-hamper","breakfast-pack"].indexOf(s) !== -1; })) tier.value = "standard";
+    var want = ex.indexOf("breakfast-luxury") !== -1 ? "luxury" : ex.some(function (s) { return ["breakfast-standard","breakfast-hamper","welcome-hamper","breakfast-pack"].indexOf(s) !== -1; }) ? "standard" : "";
+    if (want) radios.forEach(function (r) { r.checked = r.value === want; });
     function update() {
       syncBreakfast();
       if (quoteRefreshFn) quoteRefreshFn();
     }
-    form.addEventListener("change", function (e) {
-      if (e.target === m) {
-        var max = Number(m.max) || 1;
-        m.value = String(Math.max(1, Math.min(max, Math.floor(Number(m.value) || 1))));
-      }
-      syncBreakfast(); setTimeout(syncBreakfast, 0);
+    function setMornings(v) {
+      var max = Number(m.max) || 1;
+      v = Math.max(1, Math.min(max, Math.floor(Number(v) || 1)));
+      m.value = String(v);
+      bfMorningsTouched = !(bfNights() && v === bfNights());
+    }
+    m.addEventListener("change", function () { setMornings(m.value); update(); });
+    form.querySelectorAll("[data-bf-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setMornings((Math.floor(Number(m.value) || 1)) + Number(btn.dataset.bfStep));
+        update();
+      });
     });
-    [tier, m].forEach(function (el) {
-      el.addEventListener("input", update);
-      el.addEventListener("change", update);
-    });
+    form.addEventListener("change", function () { syncBreakfast(); setTimeout(syncBreakfast, 0); });
+    radios.forEach(function (r) { r.addEventListener("change", update); });
     ["check_in","check_out","guests"].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) ["input","change"].forEach(function (ev) { el.addEventListener(ev, function () { syncBreakfast(); setTimeout(syncBreakfast, 0); }); });
+      if (el) ["input","change"].forEach(function (ev) { el.addEventListener(ev, function () { update(); setTimeout(syncBreakfast, 0); }); });
     });
-    form.querySelectorAll("[data-step]").forEach(function (el) { el.addEventListener("click", function () { setTimeout(syncBreakfast, 0); }); });
+    form.querySelectorAll("[data-step]").forEach(function (el) { el.addEventListener("click", function () { setTimeout(update, 0); }); });
     var grid = document.getElementById("cal-grid");
     if (grid) new MutationObserver(function () { syncBreakfast(); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     window.addEventListener("pageshow", function () { setTimeout(update, 0); });
     syncBreakfast();
-    [300, 1000, 2000, 3500].forEach(function (ms) { setTimeout(syncBreakfast, ms); });
+    [300, 1000, 2000, 3500].forEach(function (ms) { setTimeout(update, ms); });
   }
 
   function extras() {
@@ -716,7 +719,10 @@
       ex.priced.forEach(function (e) { total += e.amount; quoteState.extras += e.amount; rows.push('<div class="lq-row"><span>' + e.label + '</span><strong>' + money(e.amount) + '</strong></div>'); });
       if (ex.por.length) rows.push('<p class="lq-note">Price on request, confirmed by email: ' + ex.por.join(", ") + '.</p>');
       var bf = breakfastRequest();
-      if (bf) rows.push('<div class="lq-row"><span>' + bf.name + ' Scottish breakfast <small>' + bf.mornings + (bf.mornings === 1 ? " morning" : " mornings") + ' × ' + money(bf.unitPrice) + ' · requested, pay separately</small></span><strong>' + money(bf.total) + '</strong></div><p class="lq-note" data-breakfast-note>Breakfast is not included in the stay total below. We’ll send a payment link.</p>');
+      if (bf && bf.valid) {
+        total += bf.total;
+        rows.push('<div class="lq-row" data-breakfast-row><span>' + bf.name + ' Scottish breakfast <small>' + bf.mornings + (bf.mornings === 1 ? " morning" : " mornings") + ' × ' + money(bf.unitPrice) + ' for ' + bf.guests + (bf.guests === 1 ? " guest" : " guests") + '</small></span><strong>' + money(bf.total) + '</strong></div>');
+      }
     } else if (promoOn) {
       total = promo.applied.final;
     }
@@ -1089,7 +1095,9 @@
     if (!st || !st.bookable || !quoteIsBook) return null;
     var promoOn = promoMatches(st);
     var total = promoOn ? Number(promo.applied.final) : st.base + st.dogs * DOG_FEE;
-    total = Math.round(total * 100) / 100;
+    var bfInfo = breakfastRequest();
+    var breakfastTotal = bfInfo && bfInfo.valid ? bfInfo.total : 0;
+    total = Math.round((total + breakfastTotal) * 100) / 100;
     var full = st.cin <= addDays(today(), BALANCE_DAYS);
     var due = full ? total : Math.round(total * 25) / 100;
     return {
@@ -1098,6 +1106,28 @@
       promoCode: promoOn ? promo.applied.code : "",
       promoPending: !promoOn && !!(promo.busy || (promo.applied && !promoMatches(st)))
     };
+  };
+  /* Show the totals the checkout returned, just before sending the guest to Stripe. */
+  window.sfrShowServerTotals = function (sv) {
+    var box = document.getElementById("live-quote");
+    if (!box || !sv || typeof sv.totalGbp !== "number") return;
+    var rows = ['<p class="lq-kicker">Your price</p>'];
+    if (typeof sv.stayTotalGbp === "number") rows.push('<div class="lq-row"><span>Stay</span><strong>' + money(sv.stayTotalGbp) + '</strong></div>');
+    if (sv.breakfastGbp > 0) {
+      var bm = Number(sv.breakfastMornings) || 0;
+      rows.push('<div class="lq-row"><span>' + (sv.breakfastTier === "luxury" ? "Luxury" : "Standard") + ' Scottish breakfast <small>' + bm + (bm === 1 ? " morning" : " mornings") + '</small></span><strong>' + money(sv.breakfastGbp) + '</strong></div>');
+    }
+    rows.push('<div class="lq-row lq-total"><span>Total <small>cleaning included</small></span><strong>' + money(sv.totalGbp) + '</strong></div>');
+    var bal = typeof sv.balanceDueGbp === "number" ? sv.balanceDueGbp : 0;
+    if (bal > 0) {
+      rows.push('<div class="lq-row lq-payfull"><span>25% to book <small>online by card, Apple Pay or Google Pay</small></span><strong>' + money(sv.amountDueTodayGbp) + '</strong></div>');
+      var bd = bfDay(sv.balanceDueDate) ? 'due by ' + longDate(sv.balanceDueDate) + ', six weeks before arrival' : 'due six weeks before arrival';
+      rows.push('<div class="lq-row lq-balance"><span>Balance <small>' + bd + '</small></span><strong>' + money(bal) + '</strong></div>');
+    } else {
+      rows.push('<div class="lq-row lq-payfull"><span>Pay in full to book <small>online by card, Apple Pay or Google Pay</small></span><strong>' + money(sv.amountDueTodayGbp) + '</strong></div>');
+    }
+    box.innerHTML = rows.join("");
+    box.hidden = false;
   };
   window.sfrBookedNights = function () { return booked ? Array.from(booked) : null; };
 

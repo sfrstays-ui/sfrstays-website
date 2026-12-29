@@ -20,11 +20,11 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=breakfasttiers1"></script>
+  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=breakfastpay1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix3">
   <link rel="stylesheet" href="./assets/brand-refresh.css?v=drive1">
   <script src="./assets/egg.js?v=homelogo1" defer></script>
-  <script src="./assets/brand-refresh.js?v=breakfasttiers1" defer></script>
+  <script src="./assets/brand-refresh.js?v=breakfastpay1" defer></script>
   <style>
   /* Today marker on the availability calendar (pine ring with a gold halo) */
   #calendar, #diary { scroll-margin-top: 5rem; }
@@ -173,17 +173,22 @@
 @media(max-width:420px){.sfr-pay-now{font-size:1.02rem;padding:.8rem .7rem}.sfr-paid-card,.sfr-cancel-card{padding:1rem}}
 </style>
 <style id="breakfast-tiers-style">
-.bf-booking{padding:.8rem 0;border-bottom:1px solid rgba(30,58,47,.16);scroll-margin-top:100px}
-.bf-booking [hidden],#breakfast-request{display:none!important}
-.bf-booking label{display:block;margin:0 0 .4rem}
-.bf-booking select,.bf-booking input[type=number]{box-sizing:border-box;width:100%;border-radius:10px}
-#breakfast-details{margin-top:.7rem}
-#breakfast-details .field-hint{margin:0 0 .8rem}
-#breakfast_mornings{max-width:120px;margin-bottom:.7rem}
-.bf-booking-price{margin:.2rem 0 .4rem;font-size:1.1rem;font-weight:700;color:#1e3a2f}
+.bf-booking{padding:.9rem 0;border-bottom:1px solid rgba(30,58,47,.16);scroll-margin-top:100px}
+.bf-booking [hidden]{display:none!important}
+.bf-booking .bf-choice{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.bf-booking .bf-choice label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.45rem .3rem;text-align:center;line-height:1.25}
+.bf-booking .bf-choice label small{font-size:.8rem;font-weight:400;opacity:.85}
+.bf-booking .bf-choice input:disabled+label{opacity:.55;cursor:not-allowed}
+#breakfast-details{margin-top:.8rem;display:grid;gap:.55rem}
+#breakfast-details .field-hint{margin:0}
+.bf-mornings{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.bf-mornings label{margin:0}
+.bf-mornings .stepper{grid-template-columns:48px 64px 48px;border-radius:8px;overflow:hidden}
+.bf-booking-price{margin:0;font-size:1.05rem;font-weight:600;color:#1e3a2f}
 .bf-booking .bf-booking-links{margin:.7rem 0 0;font-size:.95rem;line-height:1.6}
-.bf-payment-note{margin:.2rem 0 0;padding:.8rem 1rem;border:1px solid rgba(201,169,110,.7);border-radius:10px;background:#f8f4eb;color:#1e3a2f;line-height:1.5}
-.bf-payment-note[hidden]{display:none}
+#breakfast-unavailable{margin:0}
+.bf-paid-summary{margin:.9rem 0 0;padding:.7rem .9rem;border:1px solid rgba(201,169,110,.7);border-radius:10px;background:#f8f4eb;color:#1e3a2f}
+.bf-paid-summary p{margin:.15rem 0}
 </style>
 </head>
 <body class="book-page">
@@ -290,26 +295,34 @@
           <p class="field-hint">Dog-friendly lodge: £25 per dog, maximum 2 dogs. Please keep your dog off beds and sofas.</p>
           <fieldset class="extras" id="extra-choices">
             <legend>Little extras</legend>
-            <p class="field-hint">We’ll confirm it by email, and nothing is added until you agree the price. <a href="extras.html">See what’s included</a>.</p>
+            <p class="field-hint">Breakfast is paid with your stay. Other extras are confirmed by email, and nothing is added until you agree the price. <a href="extras.html">See what’s included</a>.</p>
             <div class="bf-booking" id="breakfast-booking">
               <div id="breakfast-controls">
-                <label for="breakfast_tier">Scottish breakfast</label>
-                <select id="breakfast_tier" name="breakfast_tier">
-                  <option value="none">None</option>
-                  <option value="standard">Standard</option>
-                  <option value="luxury">Luxury</option>
-                </select>
+                <fieldset class="choice bf-choice">
+                  <legend>Scottish breakfast</legend>
+                  <input type="radio" name="breakfast_tier" id="breakfast-none" value="none" checked>
+                  <label for="breakfast-none">None</label>
+                  <input type="radio" name="breakfast_tier" id="breakfast-standard" value="standard">
+                  <label for="breakfast-standard">Standard<small>from £35</small></label>
+                  <input type="radio" name="breakfast_tier" id="breakfast-luxury" value="luxury">
+                  <label for="breakfast-luxury">Luxury<small>from £75</small></label>
+                </fieldset>
                 <div id="breakfast-details" hidden>
                   <p class="field-hint" id="breakfast-description"></p>
-                  <label for="breakfast_mornings">How many mornings?</label>
-                  <input id="breakfast_mornings" name="breakfast_mornings" type="number" min="1" max="2" step="1" value="1" inputmode="numeric" disabled>
+                  <div class="bf-mornings">
+                    <label for="breakfast_mornings">How many mornings?</label>
+                    <div class="stepper">
+                      <button type="button" data-bf-step="-1" aria-label="Fewer breakfast mornings">−</button>
+                      <input id="breakfast_mornings" name="breakfast_mornings" type="number" min="1" max="2" step="1" value="1" inputmode="numeric" disabled>
+                      <button type="button" data-bf-step="1" aria-label="More breakfast mornings">+</button>
+                    </div>
+                  </div>
                   <p class="bf-booking-price" id="breakfast-price" aria-live="polite"></p>
-                  <p class="field-hint">This is a request. We’ll send a payment link for your breakfast.</p>
+                  <p class="field-hint">Added to your stay and paid together at checkout.</p>
                 </div>
               </div>
-              <p class="field-hint" id="breakfast-unavailable" hidden>We need at least 3 days’ notice to prepare breakfast. Arriving sooner? <a href="https://wa.me/447546379089?text=Hi%20SFR%20Stays%2C%20I%27d%20like%20to%20ask%20about%20breakfast%20for%20my%20soon-to-start%20stay">Message us on WhatsApp</a> and we’ll see what we can do.</p>
-              <p class="field-hint bf-booking-links"><a href="extras.html#breakfast">Compare Standard and Luxury</a> · <a id="breakfast-whatsapp" href="https://wa.me/447546379089?text=Hi%20SFR%20Stays%2C%20I%27d%20like%20to%20ask%20about%20adding%20a%20Scottish%20breakfast%20to%20my%20stay">Message us about breakfast</a></p>
-              <input type="checkbox" name="extras" id="breakfast-request" hidden disabled tabindex="-1" aria-hidden="true" value="">
+              <p class="field-hint" id="breakfast-unavailable" hidden><strong>Scottish breakfast</strong><br>Breakfast needs to be ordered at least 3 days before arrival, so it isn’t available for these dates.</p>
+              <p class="field-hint bf-booking-links"><a href="extras.html#breakfast">Compare Standard and Luxury</a></p>
             </div>
             <label class="extra"><input type="checkbox" name="extras" value="Stocked fridge (price on request)"> Stocked fridge (price on request)</label>
             <div class="extra-row"><label class="extra"><input type="checkbox" name="extras" value="Celebration setup (price on request)"> Celebration setup (price on request)</label> <a class="extra-cake" data-tasty-cakes href="https://www.instagram.com/tasty_cakes_abz/" target="_blank" rel="noopener" aria-label="Cakes by Tasty Cakes ABZ on Instagram"><span class="extra-cake-paren">(</span><picture><source type="image/webp" srcset="images/tasty-cakes-abz-logo.webp"><img src="images/tasty-cakes-abz-logo.jpg" alt="" width="26" height="26" decoding="async" loading="lazy"></picture><span>Tasty Cakes ABZ</span><span class="extra-cake-paren">)</span></a></div>
@@ -533,16 +546,26 @@
       '<p>Your dates at Tigh na Beinn are locked in. Stripe has emailed your receipt to the email address you used at checkout.</p>' +
       '<p>We\'ll be in touch with everything you need before you arrive. Any questions, WhatsApp us anytime on <a data-whatsapp href="' + WA + '">07546 379089</a>.</p>';
     try {
-      var savedBreakfast = sessionStorage.getItem("sfrBreakfastRequest");
-      if (savedBreakfast) {
-        var bfReminder = document.createElement("p");
-        bfReminder.textContent = "Your breakfast choice: " + savedBreakfast + ". ";
-        var bfLink = document.createElement("a");
-        bfLink.href = "https://wa.me/447546379089?text=" + encodeURIComponent("Hi SFR Stays, I'd like to request " + savedBreakfast + (ref ? " for booking " + ref : "") + ".");
-        bfLink.textContent = "Message us on WhatsApp to confirm your breakfast";
-        bfReminder.appendChild(bfLink);
-        b.appendChild(bfReminder);
+      var saved = JSON.parse(sessionStorage.getItem("sfrCheckoutSummary") || "null");
+      if (saved && typeof saved.totalGbp === "number") {
+        var sum = document.createElement("div");
+        sum.className = "bf-paid-summary";
+        var lines = ['<p>Stay ' + money(saved.stayTotalGbp) + '</p>'];
+        if (saved.breakfastGbp > 0) {
+          var bn = saved.breakfastTier === "luxury" ? "Luxury" : "Standard";
+          var bm = Number(saved.breakfastMornings) || 0;
+          lines.push('<p>' + bn + ' breakfast, ' + bm + (bm === 1 ? ' morning' : ' mornings') + ' ' + money(saved.breakfastGbp) + '</p>');
+        }
+        lines.push('<p><strong>Total ' + money(saved.totalGbp) + '</strong></p>');
+        lines.push('<p>Paid today ' + money(saved.amountDueTodayGbp) + '</p>');
+        if (saved.balanceDueGbp > 0) {
+          var bd = isDate(String(saved.balanceDueDate || "")) ? ', due by ' + esc(longDate(saved.balanceDueDate)) : '';
+          lines.push('<p>Balance ' + money(saved.balanceDueGbp) + bd + '</p>');
+        }
+        sum.innerHTML = lines.join("");
+        b.appendChild(sum);
       }
+      sessionStorage.removeItem("sfrCheckoutSummary");
     } catch (e) {}
     document.title = "Booking confirmed | Tigh na Beinn";
     setTimeout(function () { b.scrollIntoView({ block: "start", behavior: "auto" }); }, 150);
@@ -670,7 +693,7 @@
       }
     }
     var g = Number(val("guests"));
-    var bfTier = document.getElementById("breakfast_tier"), bfMornings = document.getElementById("breakfast_mornings");
+    var bfTier = form.querySelector("[name='breakfast_tier']:checked"), bfMornings = document.getElementById("breakfast_mornings");
     if (bfTier && !bfTier.disabled && bfTier.value !== "none") {
       var bfN = Number(bfMornings.value);
       if (!Number.isInteger(bfN) || bfN < 1 || bfN > nights) return ["Please choose between 1 and " + nights + " breakfast mornings for your stay.", bfMornings];
@@ -710,26 +733,12 @@
       name: val("name"), email: val("email"), phone: val("phone")
     };
     var breakfast = typeof window.sfrBreakfastRequest === "function" ? window.sfrBreakfastRequest() : null;
-    if (breakfast) {
-      payload.breakfast = {
-        status: "request",
-        tier: breakfast.tier,
-        mornings: breakfast.mornings,
-        guests: breakfast.guests,
-        quotedAmount: breakfast.total,
-        chargeNow: 0
-      };
-      payload.extras = [].map.call(form.querySelectorAll("[name='extras']:checked"), function (c) { return c.value; })
-        .filter(function (v) { return v.indexOf("Breakfast request:") !== 0; });
-      payload.extras.unshift("Breakfast request: " + breakfast.label + " — send a payment link");
-    }
+    payload.breakfast_tier = breakfast ? breakfast.tier : "none";
+    if (breakfast) payload.breakfast_mornings = breakfast.mornings;
     var code = info && info.promoCode ? info.promoCode : "";
     if (code) payload.promoCode = code;
     setBusy(true);
-    try {
-      if (breakfast) sessionStorage.setItem("sfrBreakfastRequest", breakfast.label);
-      else sessionStorage.removeItem("sfrBreakfastRequest");
-    } catch (e) {}
+    try { sessionStorage.removeItem("sfrCheckoutSummary"); } catch (e) {}
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
     var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) };
@@ -740,6 +749,27 @@
       if (timer) clearTimeout(timer);
       var j = res.body || {};
       if (res.status === 200 && typeof j.checkoutUrl === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.checkoutUrl)) {
+        var num = function (v) { return typeof v === "number" && isFinite(v) ? v : null; };
+        if (breakfast) {
+          var serverTier = typeof j.breakfastTier === "string" ? j.breakfastTier : null;
+          var serverBf = num(j.breakfastGbp);
+          if (serverTier !== breakfast.tier || serverBf === null || serverBf <= 0) {
+            setBusy(false);
+            showError("Sorry, we couldn't add breakfast to your payment just now, so nothing has been charged. Please try again with breakfast set to None, or WhatsApp us on <a data-whatsapp href=\"" + WA + "\">07546 379089</a>.");
+            return;
+          }
+        }
+        var summary = {
+          bookingRef: typeof j.bookingRef === "string" ? j.bookingRef : "",
+          stayTotalGbp: num(j.stayTotalGbp), breakfastTier: j.breakfastTier, breakfastMornings: j.breakfastMornings,
+          breakfastGbp: num(j.breakfastGbp), totalGbp: num(j.totalGbp), amountDueTodayGbp: num(j.amountDueTodayGbp),
+          balanceDueGbp: num(j.balanceDueGbp), balanceDueDate: j.balanceDueDate
+        };
+        if (summary.totalGbp !== null && summary.amountDueTodayGbp !== null) {
+          try { sessionStorage.setItem("sfrCheckoutSummary", JSON.stringify(summary)); } catch (e) {}
+          if (typeof window.sfrShowServerTotals === "function") window.sfrShowServerTotals(summary);
+          amtEl.textContent = money(summary.amountDueTodayGbp) + " due today";
+        }
         window.location.assign(j.checkoutUrl);
         return;
       }
