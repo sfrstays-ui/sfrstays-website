@@ -547,21 +547,14 @@
   function guests() {
     var g = document.getElementById("guests"); return Math.max(1, Number(g && g.value) || 2);
   }
-  var BF_PRICES = { standard: [35, 45, 60, 75], luxury: [75, 85, 115, 130] };
-  var BF_DESC = {
-    standard: "A full Scottish breakfast waiting in the fridge when you arrive, with all the trimmings, toast and orange juice. Cook it whenever you're ready and enjoy a slow morning.",
-    luxury: "A full Scottish breakfast with meat from H M Sheridan, our local Banchory butcher, plus fresh bread, free-range eggs, butter, jam and juice from Finzean Estate Farm Shop. A lovely local treat to start your day."
-  };
   function bfDay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !isNaN(Date.parse(s + "T00:00:00Z")); }
   function bfLate() {
     var c = document.getElementById("check_in");
     return !!(c && bfDay(c.value) && c.value < addDays(today(), 3));
   }
   function bfTierValue() {
-    var c = document.querySelector("[name='breakfast_tier']:checked");
-    if (c) return c.disabled ? "none" : c.value;
-    var sel = document.getElementById("breakfast_tier");
-    return sel && !sel.disabled ? sel.value : "none";
+    var c = document.getElementById("breakfast_tier");
+    return c && c.checked && !c.disabled ? "standard" : "none";
   }
   function bfNights() {
     var a = document.getElementById("check_in"), b = document.getElementById("check_out");
@@ -572,17 +565,15 @@
     var m = document.getElementById("breakfast_mornings");
     var gEl = document.getElementById("guests");
     var tier = bfTierValue();
-    if (!m || bfLate() || !Object.prototype.hasOwnProperty.call(BF_PRICES, tier)) return null;
+    if (!m || bfLate() || tier !== "standard") return null;
     var n = bfNights();
     var mornings = Math.max(1, Math.floor(Number(m.value) || 1));
     if (n) mornings = Math.min(mornings, n);
     var g = Number(gEl && gEl.value);
     var valid = Number.isInteger(g) && g >= 1 && g <= 8;
-    var band = g <= 2 ? 0 : g <= 4 ? 1 : g <= 6 ? 2 : 3;
-    var unit = valid ? BF_PRICES[tier][band] : 0;
-    var name = tier === "luxury" ? "Luxury" : "Standard";
-    return { tier: tier, name: name, mornings: mornings, guests: g, valid: valid, unitPrice: unit, total: unit * mornings,
-      label: name + " Scottish breakfast, " + mornings + (mornings === 1 ? " morning" : " mornings") + (valid ? " for " + g + (g === 1 ? " guest" : " guests") + " (" + money(unit * mornings) + ")" : "") };
+    var unit = valid ? Math.max(30, 12 * g) : 0;
+    return { tier: tier, mornings: mornings, guests: g, valid: valid, unitPrice: unit, total: unit * mornings,
+      label: "Scottish breakfast, " + mornings + (mornings === 1 ? " morning" : " mornings") + " × " + money(unit) + (valid ? " for " + g + (g === 1 ? " guest" : " guests") : "") + ", " + money(unit * mornings) };
   }
   function syncBreakfast() {
     var radios = document.querySelectorAll("[name='breakfast_tier']");
@@ -593,7 +584,7 @@
     controls.hidden = late;
     unavailable.hidden = !late;
     radios.forEach(function (r) { r.disabled = late; });
-    if (late) { var none = document.getElementById("breakfast-none"); if (none) none.checked = true; }
+    if (late) { document.getElementById("breakfast_tier").checked = false; }
     var n = bfNights();
     var max = n || 30;
     m.max = String(max);
@@ -607,10 +598,7 @@
     if (minus) minus.disabled = !r || Number(m.value) <= 1;
     if (plus) plus.disabled = !r || Number(m.value) >= max;
     if (r) {
-      document.getElementById("breakfast-description").textContent = BF_DESC[r.tier];
-      document.getElementById("breakfast-price").textContent = r.valid
-        ? r.name + " breakfast: " + r.mornings + (r.mornings === 1 ? " morning" : " mornings") + " × " + money(r.unitPrice) + " = " + money(r.total) + (r.guests === 1 ? " (one guest is priced as 2 guests)" : "")
-        : "Please enter the number of guests (1 to 8).";
+      document.getElementById("breakfast-price").textContent = r.valid ? r.label : "Please enter the number of guests (1 to 8).";
     }
   }
   window.sfrBreakfastRequest = function () { syncBreakfast(); return breakfastRequest(); };
@@ -620,8 +608,8 @@
     if (!form || !radios.length) return;
     var m = document.getElementById("breakfast_mornings");
     var ex = (new URLSearchParams(window.location.search).get("extras") || "").toLowerCase().split(",").map(function (s) { return s.trim(); });
-    var want = ex.indexOf("breakfast-luxury") !== -1 ? "luxury" : ex.some(function (s) { return ["breakfast-standard","breakfast-hamper","welcome-hamper","breakfast-pack"].indexOf(s) !== -1; }) ? "standard" : "";
-    if (want) radios.forEach(function (r) { r.checked = r.value === want; });
+    var want = ex.some(function (s) { return ["breakfast","breakfast-standard","breakfast-luxury","breakfast-hamper","welcome-hamper","breakfast-pack"].indexOf(s) !== -1; });
+    if (want) document.getElementById("breakfast_tier").checked = true;
     function update() {
       syncBreakfast();
       if (quoteRefreshFn) quoteRefreshFn();
@@ -721,7 +709,7 @@
       var bf = breakfastRequest();
       if (bf && bf.valid) {
         total += bf.total;
-        rows.push('<div class="lq-row" data-breakfast-row><span>' + bf.name + ' Scottish breakfast <small>' + bf.mornings + (bf.mornings === 1 ? " morning" : " mornings") + ' × ' + money(bf.unitPrice) + ' for ' + bf.guests + (bf.guests === 1 ? " guest" : " guests") + '</small></span><strong>' + money(bf.total) + '</strong></div>');
+        rows.push('<div class="lq-row" data-breakfast-row><span>Scottish breakfast, <span class="bf-summary-detail">' + bf.mornings + (bf.mornings === 1 ? " morning" : " mornings") + ' × ' + money(bf.unitPrice) + ' for ' + bf.guests + (bf.guests === 1 ? " guest" : " guests") + '</span></span><strong>' + money(bf.total) + '</strong></div>');
       }
     } else if (promoOn) {
       total = promo.applied.final;
@@ -1115,7 +1103,9 @@
     if (typeof sv.stayTotalGbp === "number") rows.push('<div class="lq-row"><span>Stay</span><strong>' + money(sv.stayTotalGbp) + '</strong></div>');
     if (sv.breakfastGbp > 0) {
       var bm = Number(sv.breakfastMornings) || 0;
-      rows.push('<div class="lq-row"><span>' + (sv.breakfastTier === "luxury" ? "Luxury" : "Standard") + ' Scottish breakfast <small>' + bm + (bm === 1 ? " morning" : " mornings") + '</small></span><strong>' + money(sv.breakfastGbp) + '</strong></div>');
+      var bper = typeof sv.breakfastPerMorningGbp === "number" ? " × " + money(sv.breakfastPerMorningGbp) : "";
+      var bg = typeof sv.guests === "number" ? " for " + sv.guests + (sv.guests === 1 ? " guest" : " guests") : "";
+      rows.push('<div class="lq-row"><span>Scottish breakfast, <span class="bf-summary-detail">' + bm + (bm === 1 ? " morning" : " mornings") + bper + bg + '</span></span><strong>' + money(sv.breakfastGbp) + '</strong></div>');
     }
     rows.push('<div class="lq-row lq-total"><span>Total <small>cleaning included</small></span><strong>' + money(sv.totalGbp) + '</strong></div>');
     var bal = typeof sv.balanceDueGbp === "number" ? sv.balanceDueGbp : 0;

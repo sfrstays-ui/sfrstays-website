@@ -20,11 +20,11 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=breakfastpay1"></script>
+  <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=breakfaststd1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix3">
   <link rel="stylesheet" href="./assets/brand-refresh.css?v=drive1">
   <script src="./assets/egg.js?v=homelogo1" defer></script>
-  <script src="./assets/brand-refresh.js?v=breakfastpay1" defer></script>
+  <script src="./assets/brand-refresh.js?v=breakfaststd1" defer></script>
   <style>
   /* Today marker on the availability calendar (pine ring with a gold halo) */
   #calendar, #diary { scroll-margin-top: 5rem; }
@@ -175,20 +175,33 @@
 <style id="breakfast-tiers-style">
 .bf-booking{padding:.9rem 0;border-bottom:1px solid rgba(30,58,47,.16);scroll-margin-top:100px}
 .bf-booking [hidden]{display:none!important}
-.bf-booking .bf-choice{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-.bf-booking .bf-choice label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.45rem .3rem;text-align:center;line-height:1.25}
-.bf-booking .bf-choice label small{font-size:.8rem;font-weight:400;opacity:.85}
-.bf-booking .bf-choice input:disabled+label{opacity:.55;cursor:not-allowed}
+.bf-booking .bf-toggle{display:flex;align-items:flex-start;gap:.75rem;margin:0;padding:.85rem;min-height:48px;border:1px solid rgba(30,58,47,.28);border-radius:10px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;color:#1e3a2f;line-height:1.35}
+.bf-booking .bf-toggle:has(input:checked){border-color:#1e3a2f;background:#f4f0e6;box-shadow:inset 0 0 0 1px #1e3a2f}
+.bf-booking .bf-toggle input{width:1.3rem;height:1.3rem;min-height:0;margin:.15rem 0 0;flex:0 0 auto;accent-color:#1e3a2f}
+.bf-toggle-text{display:flex;flex-direction:column;gap:.1rem;min-width:0;font-size:1rem;font-weight:400}
+.bf-toggle-text strong{font-size:1.08rem;font-weight:600}
+.bf-booking .bf-intro-text{margin:.8rem 0 0;font-size:1rem;line-height:1.5}
 #breakfast-details{margin-top:.8rem;display:grid;gap:.55rem}
 #breakfast-details .field-hint{margin:0}
-.bf-mornings{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.bf-mornings{display:flex;align-items:center;justify-content:space-between;gap:.5rem .8rem;flex-wrap:wrap}
 .bf-mornings label{margin:0}
 .bf-mornings .stepper{grid-template-columns:48px 64px 48px;border-radius:8px;overflow:hidden}
 .bf-booking-price{margin:0;font-size:1.05rem;font-weight:600;color:#1e3a2f}
-.bf-booking .bf-booking-links{margin:.7rem 0 0;font-size:.95rem;line-height:1.6}
+.bf-summary-detail{display:inline}
 #breakfast-unavailable{margin:0}
 .bf-paid-summary{margin:.9rem 0 0;padding:.7rem .9rem;border:1px solid rgba(201,169,110,.7);border-radius:10px;background:#f8f4eb;color:#1e3a2f}
 .bf-paid-summary p{margin:.15rem 0}
+@media(max-width:380px){
+ .bf-mornings label{font-size:.78rem}
+ details.bf-included>ul{gap:.35rem 1.1rem;padding-left:1.8rem;font-size:.94rem}
+}
+details.bf-included{margin:.8rem 0 0;padding:0;border:0;color:#1e3a2f}
+details.bf-included,.section details.bf-included:not(.footer-col){padding:0;border:0;margin:.8rem 0 0}
+details.bf-included>summary{min-height:46px;box-sizing:border-box;font-size:1rem;letter-spacing:0;line-height:1.3}
+.section details.bf-included>ul,details.bf-included>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.4rem;margin:.65rem 0 0;padding:.75rem .6rem .8rem 1.85rem;list-style:disc;background:#f8f4eb;border-radius:10px;color:#24312b;font-size:.98rem;line-height:1.4}
+@media(max-width:440px){details.bf-included>ul,.section details.bf-included>ul{gap:.4rem 1.2rem;grid-template-columns:1.12fr .88fr;padding-left:1.65rem;font-size:.92rem}}
+details.bf-included li{margin:0;padding:0;overflow-wrap:break-word}
+.bf-booking .bf-minimum,.bf-extra-minimum{display:block;margin:.1rem 0 0;font-size:.82rem;font-weight:400;line-height:1.4;color:#4a564f}
 </style>
 </head>
 <body class="book-page">
@@ -298,17 +311,31 @@
             <p class="field-hint">Breakfast is paid with your stay. Other extras are confirmed by email, and nothing is added until you agree the price. <a href="extras.html">See what’s included</a>.</p>
             <div class="bf-booking" id="breakfast-booking">
               <div id="breakfast-controls">
-                <fieldset class="choice bf-choice">
-                  <legend>Scottish breakfast</legend>
-                  <input type="radio" name="breakfast_tier" id="breakfast-none" value="none" checked>
-                  <label for="breakfast-none">None</label>
-                  <input type="radio" name="breakfast_tier" id="breakfast-standard" value="standard">
-                  <label for="breakfast-standard">Standard<small>from £35</small></label>
-                  <input type="radio" name="breakfast_tier" id="breakfast-luxury" value="luxury">
-                  <label for="breakfast-luxury">Luxury<small>from £75</small></label>
-                </fieldset>
+                <label class="bf-toggle" for="breakfast_tier">
+                  <input type="checkbox" id="breakfast_tier" name="breakfast_tier" value="standard">
+                  <span class="bf-toggle-text"><strong>Add a Scottish breakfast</strong><span>£12 a head per morning</span><small class="bf-minimum">£30 minimum for 1–2 guests</small></span>
+                </label>
+                <p class="bf-intro-text">A full Scottish breakfast waiting in the fridge when you arrive. Cook it whenever you're ready and enjoy a slow morning.</p>
+                <details class="bf-included">
+                  <summary>What's included</summary>
+                  <ul>
+                    <li>Pork sausages</li>
+                    <li>Back bacon</li>
+                    <li>Black pudding</li>
+                    <li>Haggis</li>
+                    <li>Lorne sausage</li>
+                    <li>Tattie scones</li>
+                    <li>Free-range eggs</li>
+                    <li>Baked beans</li>
+                    <li>Mushrooms</li>
+                    <li>Tomatoes</li>
+                    <li>Bread for toast</li>
+                    <li>Butter</li>
+                    <li>Jam</li>
+                    <li>Orange juice</li>
+                  </ul>
+                </details>
                 <div id="breakfast-details" hidden>
-                  <p class="field-hint" id="breakfast-description"></p>
                   <div class="bf-mornings">
                     <label for="breakfast_mornings">How many mornings?</label>
                     <div class="stepper">
@@ -318,11 +345,9 @@
                     </div>
                   </div>
                   <p class="bf-booking-price" id="breakfast-price" aria-live="polite"></p>
-                  <p class="field-hint">Added to your stay and paid together at checkout.</p>
                 </div>
               </div>
               <p class="field-hint" id="breakfast-unavailable" hidden><strong>Scottish breakfast</strong><br>Breakfast needs to be ordered at least 3 days before arrival, so it isn’t available for these dates.</p>
-              <p class="field-hint bf-booking-links"><a href="extras.html#breakfast">Compare Standard and Luxury</a></p>
             </div>
             <label class="extra"><input type="checkbox" name="extras" value="Stocked fridge (price on request)"> Stocked fridge (price on request)</label>
             <div class="extra-row"><label class="extra"><input type="checkbox" name="extras" value="Celebration setup (price on request)"> Celebration setup (price on request)</label> <a class="extra-cake" data-tasty-cakes href="https://www.instagram.com/tasty_cakes_abz/" target="_blank" rel="noopener" aria-label="Cakes by Tasty Cakes ABZ on Instagram"><span class="extra-cake-paren">(</span><picture><source type="image/webp" srcset="images/tasty-cakes-abz-logo.webp"><img src="images/tasty-cakes-abz-logo.jpg" alt="" width="26" height="26" decoding="async" loading="lazy"></picture><span>Tasty Cakes ABZ</span><span class="extra-cake-paren">)</span></a></div>
@@ -396,7 +421,7 @@
         <span class="extras-teaser-body">
           <span class="kicker">Make it extra special</span>
           <span class="extras-teaser-title">Little extras</span>
-          <span class="extras-teaser-text">A Standard or Luxury Scottish breakfast, a stocked fridge or a celebration setup. Choose what you’d like above, or see what’s included.</span>
+          <span class="extras-teaser-text">A full Scottish breakfast, a stocked fridge or a celebration setup. Choose what you’d like above, or see what’s included.</span>
           <span class="lx-btn">See the little extras</span>
         </span>
       </a>
@@ -552,9 +577,10 @@
         sum.className = "bf-paid-summary";
         var lines = ['<p>Stay ' + money(saved.stayTotalGbp) + '</p>'];
         if (saved.breakfastGbp > 0) {
-          var bn = saved.breakfastTier === "luxury" ? "Luxury" : "Standard";
           var bm = Number(saved.breakfastMornings) || 0;
-          lines.push('<p>' + bn + ' breakfast, ' + bm + (bm === 1 ? ' morning' : ' mornings') + ' ' + money(saved.breakfastGbp) + '</p>');
+          var bper = typeof saved.breakfastPerMorningGbp === "number" ? ' × ' + money(saved.breakfastPerMorningGbp) : '';
+          var bg = typeof saved.guests === "number" ? ' for ' + saved.guests + (saved.guests === 1 ? ' guest' : ' guests') : '';
+          lines.push('<p>Scottish breakfast, ' + bm + (bm === 1 ? ' morning' : ' mornings') + bper + bg + ', ' + money(saved.breakfastGbp) + '</p>');
         }
         lines.push('<p><strong>Total ' + money(saved.totalGbp) + '</strong></p>');
         lines.push('<p>Paid today ' + money(saved.amountDueTodayGbp) + '</p>');
@@ -755,14 +781,14 @@
           var serverBf = num(j.breakfastGbp);
           if (serverTier !== breakfast.tier || serverBf === null || serverBf <= 0) {
             setBusy(false);
-            showError("Sorry, we couldn't add breakfast to your payment just now, so nothing has been charged. Please try again with breakfast set to None, or WhatsApp us on <a data-whatsapp href=\"" + WA + "\">07546 379089</a>.");
+            showError("Sorry, we couldn't add breakfast to your payment just now, so nothing has been charged. Please try again, or untick breakfast to book just your stay, or WhatsApp us on <a data-whatsapp href=\"" + WA + "\">07546 379089</a>.");
             return;
           }
         }
         var summary = {
           bookingRef: typeof j.bookingRef === "string" ? j.bookingRef : "",
           stayTotalGbp: num(j.stayTotalGbp), breakfastTier: j.breakfastTier, breakfastMornings: j.breakfastMornings,
-          breakfastGbp: num(j.breakfastGbp), totalGbp: num(j.totalGbp), amountDueTodayGbp: num(j.amountDueTodayGbp),
+          breakfastGbp: num(j.breakfastGbp), breakfastPerMorningGbp: num(j.breakfastPerMorningGbp), guests: payload.guests, totalGbp: num(j.totalGbp), amountDueTodayGbp: num(j.amountDueTodayGbp),
           balanceDueGbp: num(j.balanceDueGbp), balanceDueDate: j.balanceDueDate
         };
         if (summary.totalGbp !== null && summary.amountDueTodayGbp !== null) {
