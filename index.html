@@ -77,11 +77,15 @@
   }
   </style>
   <style>
-  /* Homepage hero carousel: five slides with a slow crossfade (19 Dec 2026).
+  /* Homepage hero carousel: six slides with a slow crossfade (19 Dec 2026).
      Slide 1 (sunset hot tub) is the eager cover; the others load lazily after the page load and fade in one at a time. */
   .cine-media picture:has(> img.cine-slide) { z-index: 0; }
   .cine-media img.cine-slide { opacity: 0; animation: none !important; transition: opacity 1.8s ease-in-out; }
   .cine-media img.cine-slide.is-on { opacity: 1; }
+  /* Landscape views of Clachnaben: show the full height on phones so the summit stays visible. */
+  @media (max-width: 899px) {
+    .cine-media picture img.cine-slide.cine-view { top: 0; bottom: 0; height: 100%; }
+  }
   @media (prefers-reduced-motion: reduce) { .cine-media img.cine-slide { display: block; transition: none; } }
   </style>
   <script>
@@ -141,7 +145,7 @@
           Array.prototype.forEach.call(pic.querySelectorAll("source"), function (so) { if (so.srcset) { so.setAttribute("data-srcset", so.srcset); so.removeAttribute("srcset"); } });
         }
         if (img.getAttribute("srcset")) { img.setAttribute("data-srcset", img.getAttribute("srcset")); img.removeAttribute("srcset"); }
-        img.setAttribute("data-src", img.getAttribute("src")); img.removeAttribute("src");
+        if (img.getAttribute("src")) { img.setAttribute("data-src", img.getAttribute("src")); img.removeAttribute("src"); }
       });
       var go = function () { setTimeout(step, HOLD); };
       if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
@@ -668,8 +672,13 @@
           <img class="cine-slide" data-pos-d="center 65%" data-pos-m="62% 50%" data-src="images/lodge/lodge-43-1600.jpg" data-srcset="images/lodge/lodge-43-480.jpg 480w, images/lodge/lodge-43-640.jpg 640w, images/lodge/lodge-43-800.jpg 800w, images/lodge/lodge-43-1600.jpg 1600w" sizes="100vw" alt="The lodge and a birch tree on a frosty morning" width="1200" height="1600" decoding="async">
         </picture>
         <picture>
-          <source type="image/webp" data-srcset="images/lodge/sunbeams-480.webp 480w, images/lodge/sunbeams-640.webp 640w, images/lodge/sunbeams-800.webp 800w, images/lodge/sunbeams-1600.webp 1600w" sizes="100vw">
-          <img class="cine-slide" data-pos-d="center 62%" data-pos-m="center 30%" data-src="images/lodge/sunbeams-1600.jpg" data-srcset="images/lodge/sunbeams-480.jpg 480w, images/lodge/sunbeams-640.jpg 640w, images/lodge/sunbeams-800.jpg 800w, images/lodge/sunbeams-1600.jpg 1600w" sizes="100vw" alt="Sun breaking through the clouds over the hills across the valley" width="1200" height="1600" decoding="async">
+          <source media="(max-width: 899px)" type="image/webp" data-srcset="images/lodge/clachnaben-sunburst-mobile-480.webp 480w, images/lodge/clachnaben-sunburst-mobile-640.webp 640w, images/lodge/clachnaben-sunburst-mobile-800.webp 800w, images/lodge/clachnaben-sunburst-mobile-1200.webp 1200w" sizes="(max-width: 899px) 250vw, 100vw">
+          <source type="image/webp" data-srcset="images/lodge/clachnaben-sunburst-480.webp 480w, images/lodge/clachnaben-sunburst-640.webp 640w, images/lodge/clachnaben-sunburst-800.webp 800w, images/lodge/clachnaben-sunburst-1600.webp 1600w" sizes="(max-width: 899px) 300vw, 100vw">
+          <img class="cine-slide cine-view" data-pos-d="center 75%" data-pos-m="48% 50%" data-src="images/lodge/clachnaben-sunburst-1600.jpg" data-srcset="images/lodge/clachnaben-sunburst-480.jpg 480w, images/lodge/clachnaben-sunburst-640.jpg 640w, images/lodge/clachnaben-sunburst-800.jpg 800w, images/lodge/clachnaben-sunburst-1600.jpg 1600w" sizes="(max-width: 899px) 300vw, 100vw" alt="Sun shining through clouds over Clachnaben, seen from Castlewood Holiday Park, near the lodge" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/webp" data-srcset="images/lodge/clachnaben-fields-480.webp 480w, images/lodge/clachnaben-fields-640.webp 640w, images/lodge/clachnaben-fields-800.webp 800w, images/lodge/clachnaben-fields-1600.webp 1600w" sizes="(max-width: 899px) 300vw, 100vw">
+          <img class="cine-slide cine-view" data-pos-d="center 55%" data-pos-m="0% 50%" data-src="images/lodge/clachnaben-fields-1600.jpg" data-srcset="images/lodge/clachnaben-fields-480.jpg 480w, images/lodge/clachnaben-fields-640.jpg 640w, images/lodge/clachnaben-fields-800.jpg 800w, images/lodge/clachnaben-fields-1600.jpg 1600w" sizes="(max-width: 899px) 300vw, 100vw" alt="Fields and hills towards Clachnaben from Castlewood Holiday Park, near the lodge" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
           <source type="image/webp" data-srcset="images/lodge/lodge-xmas-480.webp 480w, images/lodge/lodge-xmas-640.webp 640w, images/lodge/lodge-xmas-800.webp 800w, images/lodge/lodge-xmas-1600.webp 1600w" sizes="100vw">
