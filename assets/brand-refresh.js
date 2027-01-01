@@ -357,6 +357,15 @@
     if (box.nextElementSibling !== p) box.insertAdjacentElement("afterend", p);
   }
 
+  /* Direct midweek offer: one cheapest night free for Sunday–Thursday arrivals, 1 Jan–31 Mar 2027. */
+  var MIDWEEK_LABEL = "4th night free (midweek offer)";
+  function midweekFree(cin, nights) {
+    if (!cin || cin < "2027-01-01" || cin > "2027-03-31" || nights.length < 4) return 0;
+    var day = dow(cin);
+    if (day === 5 || day === 6) return 0;
+    return Math.min.apply(null, nights.map(rate));
+  }
+
   function promoAdjustedTotal() {
     if (!promo.applied || !quoteState || !promoMatches(quoteState)) return null;
     return Math.round((promo.applied.final + (quoteState.extras || 0)) * 100) / 100;
@@ -598,7 +607,12 @@
       // Promo applied: show one accommodation line at the promo price (no "was" price, no discount wording).
       rows = ['<div class="lq-row"><span>' + nights.length + (nights.length === 1 ? " night" : " nights") + ' <small>' + longDate(cin) + ' – ' + longDate(cout) + '</small></span><strong>' + money(promo.applied.adjusted) + '</strong></div>'];
     }
-    var total = promoOn ? promo.applied.adjusted : lodging;
+    var freeNight = promoOn ? 0 : midweekFree(cin, nights);
+    quoteState.freeNight = freeNight;
+    if (freeNight) {
+      rows.push('<div class="lq-row lq-midweek"><span>4th night free <small>Midweek offer</small></span><strong>−' + money(freeNight) + '</strong></div>');
+    }
+    var total = promoOn ? promo.applied.adjusted : lodging - freeNight;
     if (opts.form) {
       var dogs = dogsNow;
       if (dogs) {
@@ -632,6 +646,7 @@
     box.hidden = false;
     promoMount(box);
     promoAfterRender();
+    if (opts.form) syncEstimate(document.getElementById("price-estimate"), cin, cout, dogsNow);
   }
 
   /* Older estimate line (main bundle) under the form / calendar: the main bundle prices each night by season.
@@ -648,6 +663,20 @@
     }
     if (want !== null && text.textContent !== want) text.textContent = want;
     if (hideNote && note && !note.hidden) note.hidden = true;
+    if (est.id !== "price-estimate") return;
+    var cur = text.textContent, saved = est._sfrMidweek;
+    var original = saved && cur === saved.updated ? saved.original : cur;
+    var next = original;
+    var freeNight = midweekFree(cin, nights);
+    if (freeNight && nights.length >= need && quoteState && quoteState.bookable && quoteState.cin === cin && quoteState.cout === cout) {
+      var match = original.match(/^(\d+ nights?, .*?: )£[\d,.]+( · cleaning included.*)$/);
+      if (match) {
+        var updatedTotal = lodgingTotal(nights) - freeNight + dogCount() * DOG_FEE;
+        next = match[1] + money(updatedTotal) + match[2] + " · " + MIDWEEK_LABEL;
+      }
+    }
+    est._sfrMidweek = next !== original ? { original: original, updated: next } : null;
+    if (next !== cur) text.textContent = next;
   }
   function watchEstimate(est, getState) {
     if (!est) return;
@@ -982,7 +1011,7 @@
     var st = quoteState;
     if (!st || !st.bookable || !quoteIsBook) return null;
     var promoOn = promoMatches(st);
-    var total = promoOn ? Number(promo.applied.final) : st.base + st.dogs * DOG_FEE;
+    var total = promoOn ? Number(promo.applied.final) : st.base - (st.freeNight || 0) + st.dogs * DOG_FEE;
     total = Math.round(total * 100) / 100;
     var full = st.cin <= addDays(today(), BALANCE_DAYS);
     var due = full ? total : Math.round(total * 25) / 100;
@@ -1094,6 +1123,13 @@
         var enqP = document.getElementById("cal-enquire");
         if (enqP && enqP.parentElement) enqP.parentElement.insertAdjacentElement("afterend", box);
         else cal.append(box);
+        if (isBook) {
+          var offerNote = document.createElement("p");
+          offerNote.id = "midweek-offer-note";
+          offerNote.className = "cal-midweek-offer";
+          offerNote.textContent = "Stay 4 midweek nights, pay for 3: Sun–Thu arrivals, Jan–Mar, applied automatically.";
+          box.insertAdjacentElement("beforebegin", offerNote);
+        }
         var refresh = function () {
           var d = formDates();
           if (!isBook) {
