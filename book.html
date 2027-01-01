@@ -171,6 +171,15 @@
 .sfr-cancel-card p{margin:.35rem 0 0;line-height:1.5}
 .sfr-cancel-title{margin:0!important;font-weight:600;font-size:1.2rem;color:var(--pine,#1e3a2f)}
 @media(max-width:420px){.sfr-pay-now{font-size:1.02rem;padding:.8rem .7rem}.sfr-paid-card,.sfr-cancel-card{padding:1rem}}
+/* Payment choice directly above Pay now */
+.sfr-pay-separator{white-space:pre}
+@media(max-width:560px){.sfr-pay-now-main{display:flex;flex-direction:column}.sfr-pay-now-main .sfr-pay-methods{font-size:.92rem;font-weight:400}.sfr-pay-now-main .sfr-pay-separator{display:none}}
+#enquiry-form .sfr-payment-choice{display:grid;gap:.45rem;grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;margin:.2rem 0 .35rem;padding:0;border:0;background:none}
+#enquiry-form .sfr-payment-choice>legend{float:left;width:100%;box-sizing:border-box;padding:0;margin:0;font:inherit;font-size:.95rem;font-weight:600;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--pine,#1e3a2f)}
+#enquiry-form .sfr-payment-choice label.sfr-payment-option{display:flex;align-items:flex-start;gap:.65rem;width:100%;min-height:44px;box-sizing:border-box;margin:0;padding:.6rem .75rem;border:1px solid rgba(30,56,47,.3);border-radius:8px;background:#fff;color:var(--ink,#142018);font:inherit;font-size:.96rem;font-weight:400;line-height:1.4;letter-spacing:0;text-transform:none;cursor:pointer}
+#enquiry-form .sfr-payment-choice label.sfr-payment-option:has(input:checked){border-color:var(--pine,#1e3a2f);background:#f3f6f1;box-shadow:inset 0 0 0 1px var(--pine,#1e3a2f)}
+#enquiry-form .sfr-payment-choice input[type=radio]{appearance:auto;position:static;display:block;flex:0 0 18px;width:18px!important;min-width:18px;max-width:18px;height:18px;min-height:0;margin:.12rem 0 0;padding:0;accent-color:var(--pine,#1e3a2f);opacity:1;clip:auto;clip-path:none;box-shadow:none;cursor:pointer}
+#enquiry-form .sfr-payment-choice label.sfr-payment-option span{display:block;flex:1;min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body class="book-page">
@@ -199,7 +208,7 @@
   <header class="page-intro wrap book-slim">
     <h1>Book your stay</h1>
     <p class="lede book-best-price">Our best price is always here: book direct from £255 a night, no booking fees</p>
-    <p class="lede book-payment-rule" id="book-payment-rule">25% deposit to book, with the balance due 6 weeks before arrival. If you arrive within 6 weeks, pay in full.</p>
+    <p class="lede book-payment-rule" id="book-payment-rule">Pay a 25% deposit or pay in full. Any balance is due 6 weeks before arrival. If you arrive within 6 weeks, pay in full.</p>
   </header>
   <section class="section book-block" id="diary">
     <div class="wrap book-layout">
@@ -554,6 +563,70 @@
     '<p class="sfr-pay-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure card payment by Stripe. You’ll get a confirmation straight away.</p>' +
     '<p class="sfr-pay-error" id="sfr-pay-error" role="alert" hidden></p>';
   send.parentElement.insertBefore(panel, send);
+  var paymentChoice = "deposit";
+  var choiceBox = document.createElement("fieldset");
+  choiceBox.className = "sfr-payment-choice";
+  choiceBox.id = "sfr-payment-choice";
+  choiceBox.hidden = true;
+  choiceBox.innerHTML =
+    '<legend>How would you like to pay?</legend>' +
+    '<label class="sfr-payment-option" for="sfr-payment-deposit"><input type="radio" name="paymentChoice" id="sfr-payment-deposit" value="deposit" checked><span id="sfr-payment-deposit-text"></span></label>' +
+    '<label class="sfr-payment-option" for="sfr-payment-full"><input type="radio" name="paymentChoice" id="sfr-payment-full" value="full"><span id="sfr-payment-full-text"></span></label>';
+  panel.parentElement.insertBefore(choiceBox, panel);
+
+  function currentInfo() {
+    var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
+    return info && info.cin === val("check_in") && info.cout === val("check_out") ? info : null;
+  }
+  function canDeposit(info) { return !!info && !info.full && info.due > 0; }
+  function selectedPayment(info) {
+    if (!info) return "";
+    if (info.full) return "full";
+    return canDeposit(info) ? paymentChoice : "deposit";
+  }
+  function dueDate(info) {
+    var d = new Date(Date.parse(info.cin + "T00:00:00Z") - 42 * 864e5).toISOString().slice(0, 10);
+    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+  }
+  function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function refreshChoice(info) {
+    var show = canDeposit(info);
+    choiceBox.hidden = !show;
+    var depositRadio = document.getElementById("sfr-payment-deposit");
+    var fullRadio = document.getElementById("sfr-payment-full");
+    if (info && info.full) paymentChoice = "deposit";
+    depositRadio.checked = paymentChoice === "deposit";
+    fullRadio.checked = paymentChoice === "full";
+    depositRadio.disabled = !show || busy;
+    fullRadio.disabled = !show || busy;
+    if (!show) return;
+    setText(document.getElementById("sfr-payment-deposit-text"),
+      "Pay 25% deposit now (" + money(info.due) + "), balance " + money(Math.round((info.total - info.due) * 100) / 100) + " due by " + dueDate(info));
+    setText(document.getElementById("sfr-payment-full-text"), "Pay in full now (" + money(info.total) + ")");
+  }
+  function refreshQuote(info) {
+    if (!canDeposit(info)) return;
+    var q = document.getElementById("live-quote");
+    if (!q) return;
+    var pay = q.querySelector(".lq-payfull");
+    var balance = q.querySelector(".lq-balance");
+    if (!pay || !balance) return;
+    var payText = pay.querySelector("span"), payAmount = pay.querySelector("strong");
+    var full = paymentChoice === "full";
+    if (payText && payText.firstChild && payText.firstChild.nodeType === 3) {
+      var label = full ? "Pay in full to book " : "25% to book ";
+      if (payText.firstChild.nodeValue !== label) payText.firstChild.nodeValue = label;
+    }
+    setText(payAmount, money(full ? info.total : info.due));
+    balance.hidden = full;
+    var notes = q.querySelectorAll(".lq-note");
+    notes.forEach(function (note) {
+      if (note.textContent === "Your dates are booked as soon as you pay the 25% deposit." || note.textContent === "Your dates are booked as soon as you pay in full.") {
+        setText(note, full ? "Your dates are booked as soon as you pay in full." : "Your dates are booked as soon as you pay the 25% deposit.");
+      }
+    });
+    balance.querySelectorAll("strong").forEach(function (el) { setText(el, money(Math.round((info.total - info.due) * 100) / 100)); });
+  }
   // Website bookings are card, Apple Pay or Google Pay only, so dates block automatically on payment.
   send.hidden = true;
   send.setAttribute("aria-hidden", "true");
@@ -572,32 +645,61 @@
   function refreshHeader() {
     var headerRule = document.getElementById("book-payment-rule");
     if (!headerRule) return;
-    var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
-    var text = "25% deposit to book, with the balance due 6 weeks before arrival. If you arrive within 6 weeks, pay in full.";
-    if (info && info.cin === val("check_in") && info.cout === val("check_out")) {
-      text = info.full
-        ? "Full payment to book, as you arrive within 6 weeks. Pay by card, Apple Pay or Google Pay."
-        : "25% deposit to book, with the balance due 6 weeks before arrival.";
+    var info = currentInfo();
+    var text = "Pay a 25% deposit or pay in full. Any balance is due 6 weeks before arrival. If you arrive within 6 weeks, pay in full.";
+    if (info) {
+      if (info.full) text = "Full payment to book, as you arrive within 6 weeks. Pay by card, Apple Pay or Google Pay.";
+      else if (selectedPayment(info) === "full") text = "Pay in full now (" + money(info.total) + "). There will be no balance to pay later.";
+      else text = "25% deposit to book, with the balance due by " + dueDate(info) + ".";
     }
-    if (headerRule.textContent !== text) headerRule.textContent = text;
+    setText(headerRule, text);
   }
   function refreshAmount() {
+    var info = currentInfo();
+    refreshChoice(info);
     refreshHeader();
+    refreshQuote(info);
     if (busy) return;
-    var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
+    var main = panel.querySelector(".sfr-pay-now-main");
     if (!info) {
       amtEl.textContent = "";
       payBtn.classList.remove("is-complimentary");
-      panel.querySelector(".sfr-pay-now-main").textContent = "Pay now — Card, Apple Pay or Google Pay";
+      main.textContent = "Pay now — Card, Apple Pay or Google Pay";
       return;
     }
     if (info.due <= 0) {
-      panel.querySelector(".sfr-pay-now-main").textContent = "Pay now — Card, Apple Pay or Google Pay";
+      main.textContent = "Pay now — Card, Apple Pay or Google Pay";
       amtEl.textContent = "Nothing to pay online with this promo code — WhatsApp us on 07546 379089 to confirm your stay";
       return;
     }
-    amtEl.textContent = money(info.due) + (info.full ? " due today · full payment" : " due today · 25% deposit");
+    var payFull = selectedPayment(info) === "full";
+    var action = payFull ? "Pay in full now" : "Pay deposit now";
+    var existingMethods = main.querySelector(".sfr-pay-methods");
+    if (!existingMethods || !main.firstChild || main.firstChild.nodeValue !== action) {
+      main.textContent = action;
+      var methods = document.createElement("span");
+      methods.className = "sfr-pay-methods";
+      var separator = document.createElement("span");
+      separator.className = "sfr-pay-separator";
+      separator.textContent = " \u2014 ";
+      main.appendChild(separator);
+      main.appendChild(methods);
+      methods.textContent = "Card, Apple Pay or Google Pay";
+    }
+    if (payFull) {
+      amtEl.textContent = money(info.total) + " due today · full payment";
+    } else {
+      amtEl.textContent = money(info.due) + " due today · 25% deposit";
+    }
   }
+  choiceBox.addEventListener("change", function (e) {
+    if (busy) return;
+    var t = e.target;
+    if (t && t.name === "paymentChoice" && t.checked) {
+      paymentChoice = t.value === "full" ? "full" : "deposit";
+      refreshAmount();
+    }
+  });
   var lq = document.getElementById("live-quote");
   function watchQuote() {
     lq = document.getElementById("live-quote");
@@ -682,6 +784,12 @@
     };
     var code = info && info.promoCode ? info.promoCode : "";
     if (code) payload.promoCode = code;
+    var current = currentInfo();
+    if (current && current.due > 0) payload.paymentChoice = selectedPayment(current);
+    payload.extras = Array.prototype.map.call(form.querySelectorAll("input[name='extras']:checked"), function (el) { return el.value; });
+    payload.message = val("message");
+    payload.heard_about = val("heard_about");
+    payload.extra_note = val("extra_note");
     setBusy(true);
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
@@ -713,7 +821,7 @@
   });
 
   // Coming back from Stripe with the browser Back button can restore the page from cache with the button still loading.
-  window.addEventListener("pageshow", function (e) { if (e.persisted && busy) setBusy(false); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted && busy) setBusy(false); else refreshAmount(); });
 })();
 </script>
 <script>
