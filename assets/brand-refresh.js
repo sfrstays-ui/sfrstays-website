@@ -110,6 +110,7 @@
       .catch(function () { return null; })
       .then(function (j) { if (timer) clearTimeout(timer); return j; });
   }
+  var bookedKnown = false;
   function loadBooked() {
     return Promise.all([
       readBooked(LIVE_BOOKED_URL + "?v=" + Date.now(), 5000),
@@ -120,6 +121,7 @@
         var merged = new Set();
         results.forEach(function (j) { expandBooked(j).forEach(function (d) { merged.add(d); }); });
         booked = merged;
+        bookedKnown = results.some(function (j) { return !!j; });
       })
       .catch(function () { booked = new Set(); });
   }
@@ -366,6 +368,47 @@
     return Math.min.apply(null, nights.map(rate));
   }
 
+  function canAddFreeNight(cin, cout) {
+    if (!cin || !cout || !bookedKnown || !booked || cin < today()) return false;
+    var end = addDays(cout, 1);
+    var extended = nightsBetween(cin, end);
+    if (extended.length !== 4) return false;
+    var free = midweekFree(cin, extended);
+    if (!free) return false;
+    if (extended.some(function (n) { return booked.has(n); })) return false;
+    if (lodgingTotal(extended) - free !== lodgingTotal(nightsBetween(cin, cout))) return false;
+    if (promo.applied || promo.busy) return false;
+    var cal = document.getElementById("calendar");
+    if (cal) {
+      var check = new CustomEvent("sfr:check-extension", { cancelable: true, detail: { checkIn: cin, checkOut: end } });
+      cal.dispatchEvent(check);
+      if (check.defaultPrevented) return false;
+    }
+    var out = document.getElementById("check_out");
+    if (out && out.max && end > out.max) return false;
+    return true;
+  }
+
+  function addFreeNight() {
+    var d = formDates(), st = quoteState;
+    if (!st || !st.bookable || d[0] !== st.cin || d[1] !== st.cout) return;
+    if (!canAddFreeNight(d[0], d[1])) {
+      if (quoteRefreshFn) quoteRefreshFn();
+      return;
+    }
+    var end = addDays(d[1], 1);
+    var cal = document.getElementById("calendar");
+    var ev = new CustomEvent("sfr:extend-stay", { cancelable: true, detail: { checkIn: d[0], checkOut: end } });
+    if (cal) cal.dispatchEvent(ev);
+    var out = document.getElementById("check_out");
+    if (out) {
+      out.value = end;
+      out.dispatchEvent(new Event("input", { bubbles: true }));
+      out.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (quoteRefreshFn) quoteRefreshFn();
+  }
+
   function promoAdjustedTotal() {
     if (!promo.applied || !quoteState || !promoMatches(quoteState)) return null;
     return Math.round((promo.applied.final + (quoteState.extras || 0)) * 100) / 100;
@@ -400,6 +443,12 @@
       }
     });
     // Keep the cancellation link and the carried code in place if the quote is hidden or moved.
+    box.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-add-free-night]") : null;
+      if (!t) return;
+      e.preventDefault();
+      addFreeNight();
+    });
     new MutationObserver(function () { ensureCancelLink(box); promoCarry(); }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
     var enq = document.getElementById("cal-enquire");
     if (enq && !quoteIsBook) new MutationObserver(function () { promoCarry(); }).observe(enq, { attributes: true, attributeFilter: ["href"] });
@@ -629,6 +678,9 @@
       total = promo.applied.final;
     }
     rows.push('<div class="lq-row lq-total"><span>Total <small>cleaning included</small></span><strong>' + money(total) + '</strong></div>');
+    if (opts.form && !promoOn && nights.length === 3 && canAddFreeNight(cin, cout)) {
+      rows.push('<div class="lq-add-night"><span>Add a 4th night for free</span><button type="button" data-add-free-night aria-label="Add a 4th night for free">Add night</button></div>');
+    }
     // Payment: 25% by bank transfer within 48 hours of our quote books the dates; balance due six weeks
     // (42 days) before arrival. Stays arriving within six weeks of today are paid in full to book.
     var balanceDue = addDays(cin, -BALANCE_DAYS);
@@ -1089,16 +1141,16 @@
       var arrivalLabel = arrivalIdx >= 0 ? (days[arrivalIdx].getAttribute("aria-label") || "").split(",")[0] : "";
       var arrivalTime = arrivalLabel ? Date.parse(arrivalLabel + " UTC") : NaN;
       days.forEach(function (d) {
-        if (!d.classList.contains("is-checkout-am")) { d.classList.remove("is-checkout-option"); return; }
+        if (!d.classList.contains("is-checkout-am")) { if (d.classList.contains("is-checkout-option")) d.classList.remove("is-checkout-option"); return; }
         var label = (d.getAttribute("aria-label") || "").split(",")[0];
         var t = Date.parse(label + " UTC");
         var dayIso = "";
         if (!isNaN(t)) { var dd = new Date(t); dayIso = dd.getUTCFullYear() + "-" + String(dd.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dd.getUTCDate()).padStart(2, "0"); }
         var ok = pickingDeparture && (arrivalIso ? dayIso > arrivalIso : (!isNaN(arrivalTime) && !isNaN(t) && t > arrivalTime));
-        d.classList.toggle("is-checkout-option", ok);
+        if (d.classList.contains("is-checkout-option") !== !!ok) d.classList.toggle("is-checkout-option", ok);
         if (ok) d.removeAttribute("aria-disabled");
       });
-      grid.classList.toggle("is-picking-departure", pickingDeparture);
+      if (grid.classList.contains("is-picking-departure") !== !!pickingDeparture) grid.classList.toggle("is-picking-departure", pickingDeparture);
     }
     new MutationObserver(function () { setTimeout(paint, 0); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     paint();
