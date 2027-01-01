@@ -414,3 +414,11 @@ html,body{overflow-x:clip}
 .pv-short{display:none}
 @media (max-width:600px){.pv-short{display:inline}.pv-long{display:none}.pv-ribbon{justify-content:center;font-size:.7rem}}
 @media (min-width:900px){.hero-cta-row .hero-price{max-width:none;white-space:nowrap}}
+
+/* Readable hero ratings and a seamless sticky guide navigation */
+.hero .rating-line{justify-self:start;width:fit-content;max-width:100%;padding:8px 14px;border-radius:var(--r-pill);background:rgba(10,22,17,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:0 1px 2px rgba(0,0,0,.65)}
+.hero .rating-line b,.hero .rating-line [aria-hidden=true]{color:#f3dfb8;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.45)}
+@media (max-width:420px){.hero .rating-line{font-size:.76rem;letter-spacing:.08em;gap:6px;padding:7px 10px}}
+body.pv-inner .hd{background:var(--pine-deep);box-shadow:none}
+.chips{box-shadow:0 -4px 0 var(--paper)}
+.chips::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:8px;background:var(--paper);pointer-events:none}
