@@ -409,6 +409,95 @@
     if (quoteRefreshFn) quoteRefreshFn();
   }
 
+  function paintFreeNight() {
+    var grid = document.getElementById("cal-grid");
+    var summary = document.getElementById("cal-summary");
+    var quote = document.getElementById("live-quote");
+    if (!grid || !summary || !quote) return;
+    var d = formDates(), st = quoteState;
+    var show = !!(st && st.bookable && st.cin === d[0] && st.cout === d[1] &&
+      !quote.hidden && quote.querySelector("[data-add-free-night]") &&
+      !/selected\.\s*Now choose the morning/i.test(summary.textContent || ""));
+    var end = show ? addDays(st.cout, 1) : "";
+    var dateLabel = show ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(parse(end)) : "";
+    [].slice.call(grid.querySelectorAll(".day")).forEach(function (day) {
+      var originalLabel = day._sfrFreeOriginal ? day._sfrFreeOriginal.label : (day.getAttribute("aria-label") || "");
+      var matches = show && (day.hasAttribute("data-date") ? day.getAttribute("data-date") === end : originalLabel.split(",")[0] === dateLabel);
+      if (matches && !day._sfrFreeOriginal) {
+        var rateEl = day.querySelector(".day-rate");
+        if (!rateEl) {
+          rateEl = document.createElement("span");
+          rateEl.className = "day-rate";
+          day.appendChild(rateEl);
+        }
+        day._sfrFreeOriginal = {
+          label: originalLabel,
+          text: rateEl.textContent,
+          visibility: rateEl.style.visibility,
+          disabled: day.getAttribute("aria-disabled")
+        };
+        day.classList.add("is-free-night");
+        day.removeAttribute("aria-disabled");
+        day.setAttribute("aria-label", dateLabel + ", free night. Add a 4th night for free");
+        rateEl.textContent = "FREE";
+        rateEl.style.visibility = "visible";
+      } else if (!matches && day._sfrFreeOriginal) {
+        var old = day._sfrFreeOriginal, oldRate = day.querySelector(".day-rate");
+        day.classList.remove("is-free-night");
+        day.setAttribute("aria-label", old.label);
+        if (old.disabled !== null) day.setAttribute("aria-disabled", old.disabled);
+        if (oldRate) {
+          oldRate.textContent = old.text;
+          oldRate.style.visibility = old.visibility;
+        }
+        delete day._sfrFreeOriginal;
+      }
+    });
+
+    var hint = document.getElementById("cal-free-night-hint");
+    var legend = document.querySelector("#calendar .legend");
+    var item = document.getElementById("legend-free-night");
+    if (show && !hint) {
+      hint = document.createElement("p");
+      hint.id = "cal-free-night-hint";
+      summary.insertAdjacentElement("afterend", hint);
+    }
+    if (show && !item && legend) {
+      item = document.createElement("li");
+      item.id = "legend-free-night";
+      item.innerHTML = '<span class="swatch swatch-free-night" aria-hidden="true"></span> <span>Free night</span>';
+      legend.appendChild(item);
+    }
+    if (hint) {
+      if (show) {
+        var title = document.getElementById("cal-title");
+        var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        var short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(parse(end)).replace("Sept", "Sep");
+        var month = months[Number(end.slice(5, 7)) - 1] + " " + end.slice(0, 4);
+        var visibleMonth = !title || title.textContent.trim() === month;
+        var text = visibleMonth ? "Tap " + short + " to add a 4th night for free" : "Go to " + months[Number(end.slice(5, 7)) - 1] + " and tap " + short + " to add a 4th night for free";
+        if (hint.textContent !== text) hint.textContent = text;
+      }
+      if (hint.hidden !== !show) hint.hidden = !show;
+    }
+    if (item && item.hidden !== !show) item.hidden = !show;
+  }
+
+  function setupFreeNightCalendar(grid) {
+    if (!grid) return;
+    grid.addEventListener("click", function (e) {
+      var day = e.target && e.target.closest ? e.target.closest(".day") : null;
+      if (!day || !grid.contains(day) || !day.classList.contains("is-free-night")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      addFreeNight();
+    }, true);
+    // Repaint newly drawn tiles before the browser displays them.
+    new MutationObserver(function (changes) {
+      if (changes.some(function (c) { return c.type === "childList" && c.target === grid; })) paintFreeNight();
+    }).observe(grid, { childList: true });
+  }
+
   function promoAdjustedTotal() {
     if (!promo.applied || !quoteState || !promoMatches(quoteState)) return null;
     return Math.round((promo.applied.final + (quoteState.extras || 0)) * 100) / 100;
@@ -1189,7 +1278,7 @@
             d = availDates();
           }
           renderQuote(box, d[0], d[1], { form: isBook });
-          if (isBook) applyTypedBooked();
+          if (isBook) { applyTypedBooked(); paintFreeNight(); }
         };
         if (isBook) {
           ["check_in", "check_out", "guests", "dogs"].forEach(function (id) {
@@ -1213,6 +1302,7 @@
         setupNextAvailable();
         setupInitialMonth();
         setupCheckoutMornings();
+        if (isBook) { setupFreeNightCalendar(grid); paintFreeNight(); }
       }
       if (isBook) { setupChauffeurExtra(); setupExtraNote(); moveRates(); setupHeardAbout(); setupConfirmation(); setupTypedBooked(); }
     });
