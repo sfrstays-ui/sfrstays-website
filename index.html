@@ -623,6 +623,13 @@
     .hero-reviews { order: -1; margin: 0 0 .55rem; }
     .book-cta-slot.is-past-hero .hero-reviews { display: none; }
   }
+  .hero-reviews .hrs-mobile { display: none; }
+  @media (max-width: 699px) {
+    .hero-reviews li + li { display: none; }
+    .hero-reviews .hrs-q { white-space: normal; overflow: visible; text-overflow: clip; -webkit-line-clamp: unset; line-clamp: unset; line-height: 1.2; text-wrap: pretty; }
+    .hero-reviews .hrs-desktop { display: none; }
+    .hero-reviews .hrs-mobile { display: inline; }
+  }
   @media (max-width: 339px) { .hrs-q { font-size: 1.08rem; } }
   @media (min-width: 900px) {
     .hero-reviews { grid-template-columns: auto auto; gap: 0; width: auto; max-width: none; padding: .7rem 0; }
@@ -705,7 +712,7 @@
         <a class="btn book-cta-btn" href="book.html?open=today#calendar">Check Availability &amp; Prices</a>
         <p class="book-cta-price">Our best price is always here:<span class="hero-price-space"> </span><br class="hero-price-break">book direct from £255 a night, no booking fees</p>
         <ul class="hero-reviews" aria-label="What guests say">
-          <li><span class="hrs-q">“Best hot tub lodge we have had…”</span><span class="hrs-m"><b>10/10</b> Booking.com · Scott</span></li>
+          <li><span class="hrs-q"><span class="hrs-desktop">“Best hot tub lodge we have had…”</span><span class="hrs-mobile">“Best hot tub lodge we have had. Really comfortable and clean. The views are completely unparalleled.”</span></span><span class="hrs-m"><b>10/10</b> Booking.com · Scott</span></li>
           <li><span class="hrs-q">“Amazing from start to finish…”</span><span class="hrs-m"><b>10/10</b> Booking.com · Rachel</span></li>
         </ul>
       </div>
