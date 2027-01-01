@@ -22,7 +22,7 @@
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=breakfastpoa1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix3">
-  <link rel="stylesheet" href="./assets/brand-refresh.css?v=drive1">
+  <link rel="stylesheet" href="./assets/brand-refresh.css?v=direct20270101">
   <script src="./assets/egg.js?v=homelogo1" defer></script>
   <script src="./assets/brand-refresh.js?v=breakfastpoa1" defer></script>
   <style>
@@ -198,7 +198,8 @@
 <main id="main">
   <header class="page-intro wrap book-slim">
     <h1>Book your stay</h1>
-    <p class="lede">Instant confirmation · 25% deposit by card, Apple Pay, or Google Pay</p>
+    <p class="lede book-best-price">Our best price is always here: book direct from £255 a night, no booking fees</p>
+    <p class="lede book-payment-rule" id="book-payment-rule">25% deposit to book, with the balance due 6 weeks before arrival. If you arrive within 6 weeks, pay in full.</p>
   </header>
   <section class="section book-block" id="diary">
     <div class="wrap book-layout">
@@ -250,6 +251,9 @@
             <p class="price-estimate-text" data-estimate-text></p>
             <p class="price-estimate-note" data-estimate-note hidden></p>
           </div>
+          <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" inputmode="text" required><p class="field-error" id="name-error" hidden></p></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required oninput="this.form.elements._replyto.value=this.value"><p class="field-error" id="email-error" hidden></p></div>
+          <div><label for="phone">Phone <span class="optional">needed to pay online</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="field-error" id="phone-error" hidden></p></div>
           <div>
             <label for="guests">Guests</label>
             <div class="stepper">
@@ -275,6 +279,9 @@
             </div>
           </div>
           <p class="field-hint">Dog-friendly lodge: £25 per dog, maximum 2 dogs. Please keep your dog off beds and sofas.</p>
+          <details class="booking-optional" id="booking-optional">
+            <summary><span>Little extras and optional details <span class="optional-count" id="booking-optional-count" hidden></span></span></summary>
+            <div class="booking-optional-body">
           <fieldset class="extras" id="extra-choices">
             <legend>Little extras</legend>
             <p class="field-hint">We’ll confirm it by email, and nothing is added until you agree the price. <a href="extras.html">See what’s included</a>.</p>
@@ -287,9 +294,6 @@
             <label for="extra_note">Something else: details</label>
             <textarea id="extra_note" name="extra_note" rows="3" placeholder="A later check-out, help with tee times, or anything else"></textarea>
           </fieldset>
-          <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" inputmode="text" required><p class="field-error" id="name-error" hidden></p></div>
-          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required oninput="this.form.elements._replyto.value=this.value"><p class="field-error" id="email-error" hidden></p></div>
-          <div><label for="phone">Phone <span class="optional">needed to pay online</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="field-error" id="phone-error" hidden></p></div>
           <div><label for="message">Message <span class="optional">optional</span></label><textarea id="message" name="message" rows="4"></textarea></div>
           <div><label for="heard_about">How did you hear about us? <span class="optional">optional</span></label>
             <select id="heard_about" name="heard_about">
@@ -303,6 +307,8 @@
               <option>Local business</option>
               <option>Other</option>
             </select></div>
+            </div>
+          </details>
           <label class="agree" for="agree_terms"><input id="agree_terms" name="agree_terms" type="checkbox" value="Yes" required> <span>I agree to the <a href="terms.html">booking terms</a>.</span></label>
           <p class="field-hint"><a href="privacy.html">See our privacy notice</a></p>
           <p class="field-error" id="agree_terms-error" hidden></p>
@@ -545,7 +551,7 @@
   panel.id = "sfr-pay";
   panel.innerHTML =
     '<button type="button" class="sfr-pay-now" id="sfr-pay-now"><span class="sfr-pay-now-main">Pay now — Card, Apple Pay or Google Pay</span><span class="sfr-pay-now-amt" id="sfr-pay-amt"></span></button>' +
-    '<p class="sfr-pay-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure checkout by Stripe. Your dates are booked as soon as you pay.</p>' +
+    '<p class="sfr-pay-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure card payment by Stripe. You’ll get a confirmation straight away.</p>' +
     '<p class="sfr-pay-error" id="sfr-pay-error" role="alert" hidden></p>';
   send.parentElement.insertBefore(panel, send);
   // Website bookings are card, Apple Pay or Google Pay only, so dates block automatically on payment.
@@ -563,7 +569,20 @@
   var errEl = document.getElementById("sfr-pay-error");
   var busy = false;
 
+  function refreshHeader() {
+    var headerRule = document.getElementById("book-payment-rule");
+    if (!headerRule) return;
+    var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
+    var text = "25% deposit to book, with the balance due 6 weeks before arrival. If you arrive within 6 weeks, pay in full.";
+    if (info && info.cin === val("check_in") && info.cout === val("check_out")) {
+      text = info.full
+        ? "Full payment to book, as you arrive within 6 weeks. Pay by card, Apple Pay or Google Pay."
+        : "25% deposit to book, with the balance due 6 weeks before arrival.";
+    }
+    if (headerRule.textContent !== text) headerRule.textContent = text;
+  }
   function refreshAmount() {
+    refreshHeader();
     if (busy) return;
     var info = typeof window.sfrCheckoutInfo === "function" ? window.sfrCheckoutInfo() : null;
     if (!info) {
@@ -695,6 +714,46 @@
 
   // Coming back from Stripe with the browser Back button can restore the page from cache with the button still loading.
   window.addEventListener("pageshow", function (e) { if (e.persisted && busy) setBusy(false); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var d = document.getElementById("booking-optional");
+  var form = document.getElementById("enquiry-form");
+  if (!d || !form) return;
+  var count = document.getElementById("booking-optional-count");
+  function selected() { return d.querySelectorAll("[name='extras']:checked").length; }
+  function hasContent() {
+    if (selected()) return true;
+    return ["extra_note", "message", "heard_about"].some(function (id) {
+      var el = document.getElementById(id);
+      return el && String(el.value || "").trim() !== "";
+    });
+  }
+  function update() {
+    var n = selected();
+    count.hidden = !n;
+    count.textContent = n ? "(" + n + (n === 1 ? " extra selected)" : " extras selected)") : "";
+  }
+  function reveal() { update(); if (hasContent()) d.open = true; }
+  d.addEventListener("change", update);
+  d.addEventListener("invalid", function () { d.open = true; }, true);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-add-extra], [data-extra-key='something-else'], [data-extra-key='birthday-cake']")) {
+      d.open = true;
+      setTimeout(update, 0);
+    }
+  }, true);
+  function anchor() { if (location.hash === "#extra-choices" || location.hash === "#booking-optional") d.open = true; }
+  window.addEventListener("hashchange", anchor);
+  var touched = false;
+  d.querySelector("summary").addEventListener("click", function () { touched = true; });
+  function initialReveal() { if (touched) update(); else reveal(); }
+  window.addEventListener("load", function () { initialReveal(); anchor(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reveal(); });
+  setTimeout(initialReveal, 1500);
+  anchor();
 })();
 </script>
 </body></html>

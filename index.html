@@ -28,7 +28,7 @@
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="./assets/main-DMT9t7zi.js?v=breakfastpoa1"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CRSchcbF.css?v=hero4fix3">
-  <link rel="stylesheet" href="./assets/brand-refresh.css?v=drive1">
+  <link rel="stylesheet" href="./assets/brand-refresh.css?v=direct20270101">
   <script src="./assets/egg.js?v=homelogo1" defer></script>
   <style>
   /* Homepage: single Check Availability & Prices button in place of the booking bar (19 Dec 2026) */
@@ -193,7 +193,13 @@
     .book-cta-slot.is-scrolling:not(.is-away) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease, visibility 0s linear .18s; }
     .book-cta-price { white-space: nowrap; font-size: .84rem; }
   }
-  @media (max-width: 339px) { .book-cta-price { white-space: normal; } }
+  .hero-price-break { display: none; }
+  @media (max-width: 899px) {
+    .cine .book-cta-price { white-space: normal; text-wrap: balance; line-height: 1.35; margin-top: .4rem; }
+    .hero-price-break { display: inline; }
+    .hero-price-space { display: none; }
+    body:has(.book-cta-slot) { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  }
   /* Homepage section titles "Gallery" and "Explore your stay": same look as "Book direct with us" (Steve, 23 Dec 2026).
      Clear space above each title, a smaller gap between the title and its pictures. */
   .home-title { margin: 0 0 1.1rem; text-align: center; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--ink); }
@@ -697,7 +703,7 @@
     <div class="bookbar-slot book-cta-slot">
       <div class="book-cta wrap">
         <a class="btn book-cta-btn" href="book.html?open=today#calendar">Check Availability &amp; Prices</a>
-        <p class="book-cta-price">Book direct from £255 a night, with no booking fees</p>
+        <p class="book-cta-price">Our best price is always here:<span class="hero-price-space"> </span><br class="hero-price-break">book direct from £255 a night, no booking fees</p>
         <ul class="hero-reviews" aria-label="What guests say">
           <li><span class="hrs-q">“Best hot tub lodge we have had…”</span><span class="hrs-m"><b>10/10</b> Booking.com · Scott</span></li>
           <li><span class="hrs-q">“Amazing from start to finish…”</span><span class="hrs-m"><b>10/10</b> Booking.com · Rachel</span></li>
@@ -758,8 +764,9 @@
     </section>
     <section class="home-cta">
       <div class="wrap">
-        <h2>Book direct from £255 a night</h2>
-        <p class="home-cta-sub">No booking fees · Self check-in from 3pm · Royal Deeside, 4 miles from Banchory.</p>
+        <h2>Our best price is always here</h2>
+        <p class="home-cta-sub">Book direct from £255 a night, no booking fees.</p>
+        <p class="home-cta-sub">Self check-in from 3pm · Royal Deeside, 4 miles from Banchory.</p>
         <p class="home-winter-rate"><strong>Winter Midweek: £255 a night</strong><span>Sunday to Thursday, January to March · 2 nights or more · Book direct online</span></p>
         <p><a class="btn" href="book.html">Check dates &amp; book direct</a></p>
 </div>
