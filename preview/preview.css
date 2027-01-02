@@ -422,3 +422,28 @@ html,body{overflow-x:clip}
 body.pv-inner .hd{background:var(--pine-deep);box-shadow:none}
 .chips{box-shadow:0 -4px 0 var(--paper)}
 .chips::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:8px;background:var(--paper);pointer-events:none}
+
+/* Calm, photo-led homepage hero */
+.pv-home .hero{min-height:calc(100svh - 30px)}
+.pv-home .hero::after{background:linear-gradient(180deg,rgba(10,22,17,.48) 0%,rgba(10,22,17,.08) 22%,rgba(10,22,17,0) 42%,rgba(10,22,17,.38) 62%,rgba(10,22,17,.78) 100%)}
+.pv-home .hero-in{display:block;padding:112px 0 40px}
+.pv-home .hero .hero-main{display:grid;gap:0;max-width:900px}
+.pv-home .hero h1{max-width:none;font-size:clamp(3.4rem,4.8vw,4.6rem);line-height:1.04;font-weight:400;text-shadow:0 1px 18px rgba(10,22,17,.3)}
+.hero-title-line{display:block}
+.hero-nowrap{white-space:nowrap}
+.pv-home .hero h1 em{font-weight:400}
+.pv-home .hero .hero-sub{margin-top:18px;max-width:none;font-size:1.125rem;line-height:1.45;color:rgba(255,255,255,.92)}
+.pv-home .hero .hero-cta-row{margin-top:28px;gap:12px}
+.pv-home .hero .hero-cta-row .hero-price{max-width:none;font-size:.85rem;line-height:1.4;font-weight:400;color:rgba(255,255,255,.76)}
+@media (min-width:900px){
+ .pv-home .hero{min-height:calc(100svh - 34px)}
+ .pv-home .hero-in{padding:112px 0 64px}
+}
+@media (max-width:899px){
+ .pv-home .hero h1{font-size:clamp(1.875rem,8.7vw,3.4rem);letter-spacing:-.03em}
+ .pv-home .hero .hero-sub{margin-top:14px;font-size:.9375rem}
+ .pv-home .hero .hero-cta-row{margin-top:24px;gap:10px}
+}
+@media (max-width:420px){
+ .pv-home .hero .hero-sub{font-size:.85rem;letter-spacing:-.01em;text-wrap:balance}
+}
