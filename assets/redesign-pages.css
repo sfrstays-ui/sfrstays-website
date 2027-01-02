@@ -72,3 +72,10 @@ body.book-page .bookbar{display:none!important}
   body .bookbar.bookbar .bookbar-wa{width:46px;height:46px;flex:none}
   body .bookbar.bookbar .btn{flex:none;min-height:48px;padding:0 14px;letter-spacing:0}
 }
+
+/* Inner pages: the new booking bar must not inherit the old two-column grid */
+body.rd-page:not(.book-page) aside.bookbar{display:block}
+body.rd-page:not(.book-page) aside.bookbar .bookbar-in{width:100%}
+@media (max-width:899px){
+ body.rd-page:not(.book-page) aside.bookbar .bookbar-wa{grid-template-columns:1fr}
+}
