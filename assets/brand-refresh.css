@@ -642,6 +642,7 @@ picture:has(> img){display:contents}
 .lux-kicker-gap{margin-top:2rem}
 .lux-more{margin:.2rem 0 0}
 @media (min-width:700px){.lux-grid.lux-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.lux-grid.lux-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}}
+@media (min-width:700px){.lux-grid.lux-2>.lux-card:last-child:nth-child(odd){grid-column:1/-1}}
 .lux-list{list-style:none;margin:.6rem 0 1rem;padding:0;display:grid;gap:.55rem}
 .lux-list li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:.7rem;align-items:start;margin:0;padding:.7rem .8rem;background:#fffdf9;border:1px solid rgba(201,169,110,.45);border-radius:14px;box-shadow:0 4px 14px rgba(18,36,28,.05);line-height:1.45}
 .lux-list .lux-ico{width:38px;height:38px;margin:0;border-radius:12px}
