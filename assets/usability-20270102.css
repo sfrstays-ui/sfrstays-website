@@ -1,0 +1,150 @@
+/* Small usability improvements, 2 Jan 2027 */
+@media (min-width: 601px) {
+  .site-header .header-tools .header-wa,
+  .site-header .header-tools .ig,
+  .site-header .header-tools .nav-toggle {
+    box-sizing: border-box;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .site-header .header-tools .btn-book {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+@media (max-width: 600px) {
+  /* Instagram and Facebook remain available in the footer and on the contact page. */
+  .site-header .header-tools .ig { display: none !important; }
+  .site-header .header-tools { gap: 4px; }
+  .site-header .header-tools .header-wa,
+  .site-header .header-tools .nav-toggle {
+    box-sizing: border-box;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+  }
+  .site-header .header-wa svg { width: 20px; height: 20px; }
+  .site-header .header-tools .btn-book {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: .72rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+  }
+  .site-header .header-bar { min-height: 60px; }
+
+  body.book-page .cal-panel {
+    width: calc(100% + 20px);
+    margin-left: -10px;
+    margin-right: -10px;
+    box-sizing: border-box;
+  }
+  #calendar #cal-grid {
+    margin-left: 6px;
+    margin-right: 6px;
+    gap: 3px;
+  }
+  #calendar #cal-grid .day {
+    box-sizing: border-box;
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 48px;
+    align-self: stretch;
+  }
+  #calendar #cal-grid .day::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+}
+.spot-card a.spot-link,
+a.spot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.lp-crumbs a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 44px;
+  vertical-align: middle;
+}
+@media (min-width: 700px) {
+  .lp-crumbs a { min-width: 0; min-height: 32px; }
+}
+
+#quote-dots.quote-dots { gap: 0; margin-top: .35rem; align-items: center; }
+#quote-dots.quote-dots button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+#quote-dots.quote-dots button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%,-50%);
+  border-radius: 99px;
+  background: #d5cbb8;
+}
+#quote-dots.quote-dots button.is-on { width: 44px; background: transparent; }
+#quote-dots.quote-dots button.is-on::after { width: 18px; background: #1e3a2f; }
+
+.score > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.extra-cake,
+.contact-social a {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.contact-social a {
+  display: inline-flex;
+  align-items: center;
+}
+#enquiry-form label.extra,
+#enquiry-form label.agree {
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  padding-top: .35rem;
+  padding-bottom: .35rem;
+}
+#enquiry-form button.btn,
+#enquiry-form .lq-add-night button {
+  min-height: 44px;
+}
+a.context-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-footer .footer-links a {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+#quote-cancel-link a { display: inline-flex; align-items: center; min-height: 44px; }
