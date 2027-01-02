@@ -52,3 +52,12 @@ body.book-page .bookbar{display:none!important}
 .book-page .date-face{border-radius:14px}
 .book-page .btn-send{background:var(--gold,#c9a96e);color:var(--pine-deep,#12241c);border-radius:999px;min-height:56px}
 .book-page .btn-send:hover{background:#d4b77f}
+
+/* Pay button: gold pill, the main action on the booking page */
+.book-page .sfr-pay-now{background:var(--gold,#c9a96e);color:var(--pine-deep,#12241c);border-radius:999px}
+.book-page .sfr-pay-now:hover{background:#d4b77f}
+.book-page .sfr-pay-now .sfr-pay-now-amt{color:var(--pine-deep,#12241c)}
+
+/* Desktop: keep the floating book bar clear of the footer small print */
+@media (min-width:900px){ .ft{padding-bottom:150px} }
+@media (max-width:899px){ body:not(.book-page) .ft{padding-bottom:104px} }

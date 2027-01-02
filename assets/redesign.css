@@ -447,3 +447,7 @@ body.pv-inner .hd{background:var(--pine-deep);box-shadow:none}
 @media (max-width:420px){
  .pv-home .hero .hero-sub{font-size:.85rem;letter-spacing:-.01em;text-wrap:balance}
 }
+
+/* Keep the floating book bar clear of the footer small print */
+@media (min-width:900px){ .ft{padding-bottom:150px} }
+@media (max-width:899px){ .ft{padding-bottom:104px} }
