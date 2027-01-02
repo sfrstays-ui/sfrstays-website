@@ -1,0 +1,54 @@
+/* Redesign, 2 Jan 2027: inner pages and the booking page matched to DESIGN.md.
+   Loaded after the existing stylesheets on every page except the homepage and guide. */
+
+/* ---------- Header ---------- */
+@media (min-width:1000px){ .hd .burger{display:none!important} }
+.hd .btn-book{text-transform:none;letter-spacing:.04em;font-size:.85rem;font-weight:600;border-radius:999px;padding:0 18px;min-height:44px}
+.hd .icon-btn, .sheet .icon-btn{border-radius:50%}
+
+/* ---------- Buttons: sentence case pills, as on the homepage ---------- */
+.rd-page .btn, .rd-page .btn-book, .rd-page .btn-send, .rd-page .btn-small, .rd-page .lx-btn, .rd-page .directions-btn, .rd-page .guest-reviews, .rd-page .sfr-wa-btn{
+  text-transform:none;letter-spacing:.04em;font-weight:600;border-radius:999px;
+}
+.rd-page main .btn:not(.btn-book):not(.book-cta-btn):not(#cal-enquire),
+.rd-page main .btn-book:not(.site-header *),
+.rd-page .btn-send{letter-spacing:.04em}
+.rd-page .btn-send{font-size:1rem}
+
+/* ---------- Footer accordions on phones ---------- */
+.ft .ft-col details > summary{
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  min-height:52px;margin:0;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0;
+  background:transparent;box-shadow:none;color:#fff;font-weight:500;font-size:1rem;letter-spacing:0;text-transform:none;cursor:pointer;
+}
+.ft .ft-col details > summary::-webkit-details-marker{display:none}
+.ft .ft-col details > summary::marker{content:""}
+.ft .ft-col details > summary::after{
+  content:"+";width:auto;height:auto;margin:0;border:0;transform:none;color:var(--gold);font-size:1.3rem;line-height:1;
+}
+.ft .ft-col details[open] > summary{background:transparent;border-color:rgba(255,255,255,.12);box-shadow:none}
+.ft .ft-col details[open] > summary::after{content:"\2013";transform:none}
+.ft .ft-col details > summary:hover{background:transparent;box-shadow:none}
+.ft .ft-col details a{color:rgba(255,255,255,.86)}
+
+/* ---------- Sticky book bar ---------- */
+.bookbar .btn{text-transform:none;letter-spacing:.04em;font-weight:600;border-radius:999px;background:var(--gold);color:var(--pine-deep);border:0}
+body.book-page .bookbar{display:none!important}
+.rd-page{padding-bottom:0}
+@media (max-width:899px){ .rd-page{padding-bottom:calc(84px + env(safe-area-inset-bottom))} }
+@media (max-width:899px){ body.book-page.rd-page{padding-bottom:0} }
+
+/* ---------- Page intros ---------- */
+.rd-page .page-intro h1{font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.rd-page .page-intro .kicker{color:var(--gold);letter-spacing:.18em}
+.rd-page h2{font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.rd-page h3{letter-spacing:-.01em}
+
+/* ---------- Booking page ---------- */
+.book-page .page-intro h1{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.05}
+.book-page .cal-panel{border-radius:24px;overflow:hidden;box-shadow:0 2px 6px rgba(18,36,28,.08),0 18px 40px rgba(18,36,28,.10)}
+.book-page .form-card{border-radius:24px;box-shadow:0 1px 2px rgba(18,36,28,.06),0 6px 18px rgba(18,36,28,.06)}
+.book-page #enquiry-form input[type=text], .book-page #enquiry-form input[type=email], .book-page #enquiry-form input[type=tel], .book-page #enquiry-form select, .book-page #enquiry-form textarea{border-radius:12px}
+.book-page .date-face{border-radius:14px}
+.book-page .btn-send{background:var(--gold,#c9a96e);color:var(--pine-deep,#12241c);border-radius:999px;min-height:56px}
+.book-page .btn-send:hover{background:#d4b77f}
