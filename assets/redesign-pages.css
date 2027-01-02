@@ -61,3 +61,14 @@ body.book-page .bookbar{display:none!important}
 /* Desktop: keep the floating book bar clear of the footer small print */
 @media (min-width:900px){ .ft{padding-bottom:150px} }
 @media (max-width:899px){ body:not(.book-page) .ft{padding-bottom:104px} }
+
+/* Phone booking bar: keep the full price readable without crowding the buttons */
+@media (max-width:420px){
+  body .bookbar.bookbar{padding-left:14px;padding-right:14px}
+  body .bookbar.bookbar .bookbar-in{gap:8px}
+  body .bookbar.bookbar .bookbar-txt{min-width:0}
+  body .bookbar.bookbar .bookbar-txt strong{display:block;font-size:.875rem;line-height:1.2;letter-spacing:-.01em;white-space:normal;overflow:visible;text-overflow:clip}
+  body .bookbar.bookbar .bookbar-txt small{display:block;font-size:.78rem;white-space:normal;overflow:visible;text-overflow:clip}
+  body .bookbar.bookbar .bookbar-wa{width:46px;height:46px;flex:none}
+  body .bookbar.bookbar .btn{flex:none;min-height:48px;padding:0 14px;letter-spacing:0}
+}

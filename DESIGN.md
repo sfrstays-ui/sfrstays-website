@@ -65,9 +65,10 @@ Tap targets are at least 44×44px, including header icons, calendar days and car
 ## 5. Cards
 
 - **Photo card** (Explore your stay): 4:5 image, 24px radius, bottom gradient, white title 1.45rem/500, small description, gold-soft uppercase link with arrow. Image zooms to 1.035–1.04 on hover over 0.8s.
-- **Magazine gallery**: asymmetric grid, 16px radius on phones and desktop, white caption bottom-left over a soft gradient. Desktop: one large image spanning two rows, two stacked beside it, then a row of three.
+- **Magazine gallery**: asymmetric grid, 16px radius on phones and desktop, clean photos with no overlaid caption or gradient; descriptions go in image alt text, and the full-screen lightbox may show a small caption. Desktop: one large image spanning two rows, two stacked beside it, then a row of three.
 - **Place card** (guide): white, 1px line, 24px radius, soft shadow. 112px square thumbnail on phones; on desktop the first card in a section becomes a wide feature with a large image.
-- **Idea card**: stone background, 24px radius, round icon badge with gold outline, title 1.3rem/600.
+- **Idea card**: standalone photo cards in the guide's "Ideas for your stay" section, before the section chips. Clean photo, title, one-line idea and existing text link. Phones: vertical stack with a photo on the left and text on the right. Desktop: three-column grid.
+- Avoid sideways-scrolling carousels on phones; stack cards vertically instead. The guide's section chip bar may scroll sideways.
 - **Review card**: on pine-deep, rgba(255,255,255,.05) fill, rgba(255,255,255,.1) border, 24px radius, gold stars, quote 1.12rem upright. One large feature quote above the cards.
 - **Summary panel** (booking): white panel, 24px radius, stone date boxes with uppercase gold-deep labels, price lines, total 1.25rem/600 pine.
 
